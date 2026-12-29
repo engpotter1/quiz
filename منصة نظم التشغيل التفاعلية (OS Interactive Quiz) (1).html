@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة نظم التشغيل التفاعلية | OS Interactive Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca'
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#f59e0b',
+              600: '#d97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .ltr-block {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+    .gantt-scroll {
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-slate-50 text-slate-900">
+
+  <!-- Full-Width Header / Dashboard (Scrolls naturally with page) -->
+  <header class="w-full bg-white border-b border-slate-200 shadow-sm">
+    <div class="w-full max-w-[1100px] mx-auto px-4 sm:px-6 py-3">
+      <!-- Top Row: Title & Global Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            OS
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
+              منصة نظم التشغيل التفاعلية — 204 سؤال ومسألة
+            </h1>
+            <p class="text-xs text-slate-500">4 مسائل جدولة عملية • 50 كويز المحاضرات (1–5) • 150 سؤال البنك الشامل</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Mode Switch -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="modeStudyBtn" onclick="setMode('study')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-700 shadow-sm">
+              وضع المذاكرة (Study)
+            </button>
+            <button id="modeQuizBtn" onclick="setMode('quiz')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+              وضع الامتحان (Quiz)
+            </button>
+          </div>
+
+          <button onclick="showSummaryModal()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+            📊 ملخص النتيجة
+          </button>
+          <button onclick="confirmReset()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+            ↺ إعادة تعيين
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress & Stats Bar -->
+      <div class="mt-3 flex flex-wrap items-center gap-4 text-xs">
+        <div class="flex-1 min-w-[200px]">
+          <div class="flex justify-between mb-1 font-semibold text-slate-600">
+            <span>تم الحل: <span id="statAnswered" class="text-blue-700 font-bold">0</span> / <span id="statTotal">204</span></span>
+            <span id="statPercent" class="text-blue-700 font-bold">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-l from-blue-600 to-amber-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+            ✓ صح: <span id="statCorrect">0</span>
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold">
+            ✗ خطأ: <span id="statWrong">0</span>
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-bold">
+            🎯 الدقة: <span id="statAccuracy">0%</span>
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-bold">
+            ★ المحفوظات: <span id="statBookmarks">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Search & Quick Controls -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="ابحث في الأسئلة (عربي أو إنجليزي)..." class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer bg-slate-100 px-2.5 py-1.5 rounded-lg">
+            <input type="checkbox" id="autoTranslateToggle" onchange="toggleAutoTranslate(this.checked)" class="rounded text-blue-600 focus:ring-blue-500" />
+            ترجمة تلقائية
+          </label>
+          <button onclick="toggleShuffle()" id="shuffleBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">
+            🔀 خلط ترتيب الأسئلة
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Filter Tabs -->
+    <div class="w-full border-t border-slate-100 bg-slate-50/90">
+      <div class="w-full max-w-[1100px] mx-auto px-4 sm:px-6 py-2">
+        <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="sectionNav">
+          <button data-sec="all" onclick="setSectionFilter('all')" class="sec-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-blue-600 text-white shadow-sm">
+            <span>📚</span>
+            <span>الكل (204)</span>
+          </button>
+          <button data-sec="bank150" onclick="setSectionFilter('bank150')" class="sec-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+            <span>🏦</span>
+            <span>بنك الأسئلة (150)</span>
+          </button>
+          <button data-sec="lectures" onclick="setSectionFilter('lectures')" class="sec-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+            <span>🎓</span>
+            <span>أسئلة المحاضرات (50)</span>
+          </button>
+          <button data-sec="problems" onclick="setSectionFilter('problems')" class="sec-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+            <span>📝</span>
+            <span>المسائل المقالية (4)</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container (Centered max-width 1100px) -->
+  <main class="w-full max-w-[1100px] mx-auto px-4 sm:px-6 py-6">
+    <!-- Quick Info Banner -->
+    <div id="infoBanner" class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-white rounded-xl border border-slate-200 px-4 py-2.5">
+      <div>
+        عرض <span id="visibleCount" class="font-bold text-blue-700">0</span> عنصر من <span id="currentSectionLabel" class="font-bold text-slate-800">الكل (204)</span>
+      </div>
+      <div class="text-slate-500">
+        اضغط على الأزرار أسفل كل سؤال لإظهار الترجمة أو التلميح أو الشرح والحل
+      </div>
+    </div>
+
+    <!-- Cards Container -->
+    <div id="cardsContainer" class="w-full space-y-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden w-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-lg font-bold text-slate-800 mb-1">لا توجد أسئلة مطابقة</h3>
+      <p class="text-sm text-slate-500 mb-4">جرّب تغيير القسم أو مسح نص البحث.</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700">عرض كل الأسئلة</button>
+    </div>
+
+    <!-- Pagination -->
+    <div id="paginationBar" class="mt-6 flex flex-wrap items-center justify-center gap-3"></div>
+  </main>
+
+  <!-- Subtle Floating Back to Top Button -->
+  <button id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="العودة للأعلى" class="hidden fixed bottom-5 left-5 z-30 w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center text-lg font-bold transition-opacity duration-200">
+    ↑
+  </button>
+
+  <!-- Summary Modal -->
+  <div id="summaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg p-6 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h2 class="text-lg font-extrabold text-slate-900">📊 ملخص الأداء والتقدم</h2>
+        <button onclick="closeSummaryModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      </div>
+      <div id="summaryContent" class="space-y-4"></div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">🖨️ طباعة</button>
+        <button onclick="closeSummaryModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Reset Modal (No alert/confirm!) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 fade-in">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">إعادة تعيين التقدم؟</h3>
+      <p class="text-sm text-slate-600 mb-5">سيتم مسح جميع إجاباتك المحفوظة والأسئلة المميزة من المتصفح والبدء من جديد.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
+        <button onclick="executeReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">نعم، إعادة التعيين</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA: 4 PRACTICAL SCHEDULING PROBLEMS (100% SPELL-CHECKED & VERIFIED)
+    // =========================================================================
+    const schedulingProblems = [
+      {
+        id: 'prob-1',
+        source: 'problems',
+        chapter: 'Ch 5',
+        title: 'Problem 1: FCFS (First-Come, First-Served) Process Scheduling',
+        arTitle: 'المسألة 1: جدولة FCFS (من يأتي أولاً يُخدم أولاً)',
+        enPrompt: 'Apply First-Come, First-Served (FCFS) process scheduling for the following set of processes. Calculate the Average Waiting Time, Average Response Time, and Average Turnaround Time.',
+        arPrompt: 'طبّق خوارزمية جدولة العمليات (FCFS) على مجموعة العمليات التالية، ثم احسب متوسط وقت الانتظار (WT)، ومتوسط وقت الاستجابة (RT)، ومتوسط وقت الإنجاز الكلي (TAT).',
+        hint: 'رتّب العمليات حسب وقت الوصول (AT) تصاعدياً: P3 أولاً (عند t=0)، ثم انتبه لوجود فترة خمول (Idle) من t=2 إلى t=3 قبل وصول P1.',
+        processes: [
+          { p: 'P₁', at: 3, bt: 4 },
+          { p: 'P₂', at: 5, bt: 3 },
+          { p: 'P₃', at: 0, bt: 2 },
+          { p: 'P₄', at: 5, bt: 1 },
+          { p: 'P₅', at: 4, bt: 3 }
+        ],
+        order: 'P₃ → P₁ → P₅ → P₂ → P₄',
+        gantt: [
+          { label: 'P₃', start: 0, end: 2, color: 'bg-indigo-600' },
+          { label: 'Idle', start: 2, end: 3, color: 'bg-slate-300 text-slate-700' },
+          { label: 'P₁', start: 3, end: 7, color: 'bg-emerald-600' },
+          { label: 'P₅', start: 7, end: 10, color: 'bg-amber-500' },
+          { label: 'P₂', start: 10, end: 13, color: 'bg-sky-600' },
+          { label: 'P₄', start: 13, end: 14, color: 'bg-rose-600' }
+        ],
+        answers: { wt: 3.2, rt: 3.2, tat: 5.8 },
+        explanation: `
+          <div class="space-y-1.5">
+            <p><strong>Execution Order:</strong> P₃, P₁, P₅, P₂, P₄ (with CPU Idle from t=2 to t=3).</p>
+            <p><strong>Avg Waiting Time:</strong> [(3−3) + (10−5) + (0−0) + (13−5) + (7−4)] / 5 = (0 + 5 + 0 + 8 + 3) / 5 = 16 / 5 = <strong>3.2</strong></p>
+            <p><strong>Avg Response Time:</strong> Same as Waiting Time in non-preemptive FCFS = <strong>3.2</strong></p>
+            <p><strong>Avg Turnaround Time:</strong> [(7−3) + (13−5) + (2−0) + (14−5) + (10−4)] / 5 = (4 + 8 + 2 + 9 + 6) / 5 = 29 / 5 = <strong>5.8</strong></p>
+          </div>
+        `,
+        arExplanation: 'نرتب العمليات حسب وقت الوصول (AT): تبدأ P₃ عند 0 وتنتهي عند 2، ثم ينتظر المعالج خاملاً (Idle) من 2 إلى 3 لوصول P₁، ثم تنفذ P₁ (3-7)، ثم P₅ (7-10)، ثم P₂ (10-13)، وأخيراً P₄ (13-14). وقت الانتظار لكل عملية = (وقت البدء − وقت الوصول)، وبما أن الجدولة غير استباقية فإن وقت الاستجابة يساوي وقت الانتظار (3.2). أما وقت الإنجاز الكلي (Turnaround) = (وقت الانتهاء − وقت الوصول) ومتوسطه 5.8.'
+      },
+      {
+        id: 'prob-2',
+        source: 'problems',
+        chapter: 'Ch 5',
+        title: 'Problem 2: Non-Preemptive Priority Scheduling',
+        arTitle: 'المسألة 2: جدولة الأولوية غير الاستباقية (Non-Preemptive Priority)',
+        enPrompt: 'Apply Non-Preemptive Priority Scheduling (all processes arrive at t=0; lower priority number indicates higher priority). Calculate Avg Waiting Time, Avg Response Time, and Avg Turnaround Time.',
+        arPrompt: 'طبّق جدولة الأولوية غير الاستباقية (جميع العمليات تصل عند t=0؛ الرقم الأقل يعني أولوية أعلى). احسب متوسط وقت الانتظار والاستجابة والإنجاز الكلي.',
+        hint: 'رتّب العمليات من الرقم الأصغر للأولوية إلى الأكبر: P2 (1)، ثم P5 (2)، ثم P1 (3)، ثم P3 (4)، ثم P4 (5).',
+        processes: [
+          { p: 'P₁', at: 0, bt: 10, pr: 3 },
+          { p: 'P₂', at: 0, bt: 1, pr: 1 },
+          { p: 'P₃', at: 0, bt: 2, pr: 4 },
+          { p: 'P₄', at: 0, bt: 1, pr: 5 },
+          { p: 'P₅', at: 0, bt: 5, pr: 2 }
+        ],
+        order: 'P₂ → P₅ → P₁ → P₃ → P₄',
+        gantt: [
+          { label: 'P₂', start: 0, end: 1, color: 'bg-sky-600' },
+          { label: 'P₅', start: 1, end: 6, color: 'bg-amber-500' },
+          { label: 'P₁', start: 6, end: 16, color: 'bg-emerald-600' },
+          { label: 'P₃', start: 16, end: 18, color: 'bg-indigo-600' },
+          { label: 'P₄', start: 18, end: 19, color: 'bg-rose-600' }
+        ],
+        answers: { wt: 8.2, rt: 8.2, tat: 12 },
+        explanation: `
+          <div class="space-y-1.5">
+            <p><strong>Execution Order:</strong> P₂ (0–1), P₅ (1–6), P₁ (6–16), P₃ (16–18), P₄ (18–19).</p>
+            <p><strong>Avg Waiting Time = Avg Response Time:</strong> (6 + 0 + 16 + 18 + 1) / 5 = 41 / 5 = <strong>8.2</strong></p>
+            <p><strong>Avg Turnaround Time:</strong> (16 + 1 + 18 + 19 + 6) / 5 = 60 / 5 = <strong>12</strong></p>
+          </div>
+        `,
+        arExplanation: 'جميع العمليات تصل عند اللحظة 0، والرقم الأقل يعني أولوية أعلى. لذلك ننفذها بالترتيب: P₂ (أولوية 1)، ثم P₅ (2)، ثم P₁ (3)، ثم P₃ (4)، ثم P₄ (5). وقت الانتظار هو نفس وقت البدء (لأن AT=0) ونفس وقت الاستجابة لأنها غير استباقية، ومتوسطهما 8.2. ووقت الإنجاز الكلي هو وقت انتهاء كل عملية ومتوسطه 12.'
+      },
+      {
+        id: 'prob-3',
+        source: 'problems',
+        chapter: 'Ch 5',
+        title: 'Problem 3: Round Robin (RR) Scheduling (Time Quantum q = 4)',
+        arTitle: 'المسألة 3: جدولة Round Robin مع زمن كمي q = 4',
+        enPrompt: 'Apply Round Robin (RR) CPU scheduling with time quantum q = 4. Compute Avg Response Time, Avg Turnaround Time, and Avg Waiting Time.',
+        arPrompt: 'طبّق خوارزمية Round Robin بزمن كمي q = 4 على العمليات التالية، ثم احسب متوسط وقت الاستجابة (RT)، ووقت الإنجاز (TAT)، ووقت الانتظار (WT).',
+        hint: 'تبدأ P1 من 0 إلى 4؛ وخلال هذه الفترة تصل P2 (عند 2) و P3 (عند 4)، فتُنفذان قبل عودة P1 لإكمال بقية زمنها (20 وحدة على شرائح من 4).',
+        processes: [
+          { p: 'P₁', at: 0, bt: 24 },
+          { p: 'P₂', at: 2, bt: 3 },
+          { p: 'P₃', at: 4, bt: 3 }
+        ],
+        order: 'P₁ → P₂ → P₃ → P₁ (×5)',
+        gantt: [
+          { label: 'P₁', start: 0, end: 4, color: 'bg-emerald-600' },
+          { label: 'P₂', start: 4, end: 7, color: 'bg-sky-600' },
+          { label: 'P₃', start: 7, end: 10, color: 'bg-indigo-600' },
+          { label: 'P₁', start: 10, end: 14, color: 'bg-emerald-600' },
+          { label: 'P₁', start: 14, end: 18, color: 'bg-emerald-500' },
+          { label: 'P₁', start: 18, end: 22, color: 'bg-emerald-600' },
+          { label: 'P₁', start: 22, end: 26, color: 'bg-emerald-500' },
+          { label: 'P₁', start: 26, end: 30, color: 'bg-emerald-600' }
+        ],
+        answers: { wt: 3.67, rt: 1.67, tat: 13.67 },
+        explanation: `
+          <div class="space-y-1.5">
+            <p><strong>Avg Response Time:</strong> [(0−0) + (4−2) + (7−4)] / 3 = (0 + 2 + 3) / 3 = 5 / 3 ≈ <strong>1.67</strong></p>
+            <p><strong>Avg Turnaround Time:</strong> [(30−0) + (7−2) + (10−4)] / 3 = (30 + 5 + 6) / 3 = 41 / 3 ≈ <strong>13.67</strong></p>
+            <p><strong>Avg Waiting Time:</strong> [(0−0+6) + (4−2) + (7−4)] / 3 = (6 + 2 + 3) / 3 = 11 / 3 ≈ <strong>3.67</strong></p>
+          </div>
+        `,
+        arExplanation: 'مع زمن كمي q=4: تبدأ P₁ من 0 إلى 4 (يتبقى لها 20)، ثم تدخل P₂ (4-7 وتنتهي)، ثم P₃ (7-10 وتنتهي)، ثم تكمل P₁ باقي زمنها من 10 إلى 30. وقت الاستجابة هو (أول تشغيل − وقت الوصول) ومتوسطه 1.67. وقت الإنجاز الكلي هو (وقت الانتهاء − وقت الوصول) ومتوسطه 13.67. وقت الانتظار يحسب مجموع فترات الانتظار لكل عملية ومتوسطه 3.67.'
+      },
+      {
+        id: 'prob-4',
+        source: 'problems',
+        chapter: 'Ch 5',
+        title: 'Problem 4: Preemptive SJF / SRTF (Shortest Remaining Time First)',
+        arTitle: 'المسألة 4: جدولة أقصر وقت متبقٍ أولاً (SJF Preemptive / SRTF)',
+        enPrompt: 'Apply Preemptive SJF (SRTF) scheduling (ignoring context-switching overhead). Note: OCR typo fixed — P₁ Burst Time is 7 (not 75). Calculate Avg Response Time, Avg Turnaround Time, and Avg Waiting Time.',
+        arPrompt: 'طبّق خوارزمية أقصر وقت متبقٍ أولاً (SRTF) مع تجاهل زمن التبديل (Context Switch). ملاحظة تصحيح OCR: زمن تنفيذ P1 هو 7 وليس 75.',
+        hint: 'تعمل P1 من 0 إلى 2 (يتبقى 5)، عند t=2 تصل P2 بزمن 4 (أقل من 5) فتقاطعها، وعند t=4 تصل P3 بزمن 1 (أقل من 2 المتبقي لـ P2) فتقاطعها.',
+        note: 'ملاحظة تصحيح OCR: في ملف الـ PDF الأصلي ظهر زمن P1 وكأنه "75" بسبب التصحيح التلقائي للخط، الصحيح علمياً هو BT = 7 وزمن انتهاء P2 هو 7 بحيث يكون متوسط Turnaround = 7.',
+        processes: [
+          { p: 'P₁', at: 0, bt: 7 },
+          { p: 'P₂', at: 2, bt: 4 },
+          { p: 'P₃', at: 4, bt: 1 },
+          { p: 'P₄', at: 5, bt: 4 }
+        ],
+        order: 'P₁ → P₂ → P₃ → P₂ → P₄ → P₁',
+        gantt: [
+          { label: 'P₁', start: 0, end: 2, color: 'bg-emerald-600' },
+          { label: 'P₂', start: 2, end: 4, color: 'bg-sky-600' },
+          { label: 'P₃', start: 4, end: 5, color: 'bg-indigo-600' },
+          { label: 'P₂', start: 5, end: 7, color: 'bg-sky-500' },
+          { label: 'P₄', start: 7, end: 11, color: 'bg-rose-600' },
+          { label: 'P₁', start: 11, end: 16, color: 'bg-emerald-500' }
+        ],
+        answers: { wt: 3, rt: 0.5, tat: 7 },
+        explanation: `
+          <div class="space-y-1.5">
+            <p><strong>Gantt Execution:</strong> P₁ [0–2] (rem 5) → P₂ [2–4] (rem 2) → P₃ [4–5] (done) → P₂ [5–7] (done) → P₄ [7–11] (done) → P₁ [11–16] (done).</p>
+            <p><strong>Avg Response Time:</strong> [(0−0) + (2−2) + (4−4) + (7−5)] / 4 = (0 + 0 + 0 + 2) / 4 = <strong>0.5</strong></p>
+            <p><strong>Avg Turnaround Time:</strong> [(16−0) + (7−2) + (5−4) + (11−5)] / 4 = (16 + 5 + 1 + 6) / 4 = 28 / 4 = <strong>7</strong></p>
+            <p><strong>Avg Waiting Time:</strong> [(0−0+9) + (2−2+1) + (4−4) + (7−5)] / 4 = (9 + 1 + 0 + 2) / 4 = 12 / 4 = <strong>3</strong></p>
+          </div>
+        `,
+        arExplanation: 'في SRTF (الاستباقية)، عند وصول عملية جديدة نقارن زمنها بالوقت المتبقي للعملية الحالية: تبدأ P₁ من 0 إلى 2 (متبقٍ 5)، فتقاطعها P₂ عند t=2 لأن زمنها 4 أقل من 5. ثم عند t=4 تقاطع P₃ (زمن 1) العملية P₂ (متبقٍ 2) وتنتهي عند 5. بعد ذلك تكمل P₂ من 5 إلى 7، ثم P₄ من 7 إلى 11، وأخيراً P₁ من 11 إلى 16. ملاحظة: تم تصحيح خطأ الـ OCR بحيث زمن P₁ هو 7 وليس 75.'
+      }
+    ];
+
+    // Helper to build MCQ items cleanly
+    function q(id, source, chapter, lecLabel, en, options, correctIdx, ar, hint, exp) {
+      return { id, source, chapter, lecLabel, en, options, correctIdx, ar, hint, exp };
+    }
+
+    // =========================================================================
+    // 2. DATA: SECTION B — LECTURES QUESTION BANK (50 MCQs, Lectures 1 to 5)
+    // =========================================================================
+    const lectureQuestions = [
+      // Lecture 1 (10 Qs)
+      q('L1-1','lectures','Ch 1','Lecture 1','Which component of an Operating System is defined as "the one program running at all times on the computer"?',['System Program','Kernel','Middleware','Application Program'],1,'ما هو المكون في نظام التشغيل الذي يُعرّف بأنه البرنامج الوحيد الذي يعمل طوال الوقت على الحاسوب؟','هو النواة الأساسية لنظام التشغيل التي تبقى في الذاكرة الرئيسية دائماً.','The kernel is the core component of an operating system that remains loaded in main memory and executes continuously at all times to manage hardware resources.'),
+      q('L1-2','lectures','Ch 1','Lecture 1','What are the four main structural components that make up a complete computer system?',['CPU, RAM, Disk, and Monitor','Hardware, Operating System, Application Programs, and Users','Kernel, Middleware, System Programs, and Utilities','Input, Output, Storage, and Processing units'],1,'ما هي المكونات الهيكلية الأربعة الرئيسية التي يتكون منها نظام الحاسوب الكامل؟','فكّر في الطبقات من العتاد المادي في الأسفل حتى المستخدم في الأعلى.','A computer system is divided into four main layers: Hardware, Operating System, Application Programs, and Users.'),
+      q('L1-3','lectures','Ch 1','Lecture 1','How does a device controller signal to the CPU that an I/O operation has completed?',['By writing directly to registers','By causing an interrupt','By executing a system call trap','By clearing main memory buffers'],1,'كيف يبلّغ متحكم الجهاز (Device Controller) المعالج المركزي بانتهاء عملية الإدخال/الإخراج (I/O)؟','يُرسل إشارة مقاطعة (Hardware Interrupt) لتنبيه المعالج.','When a device controller finishes transferring data to/from its local buffer, it informs the CPU by issuing a hardware interrupt signal.'),
+      q('L1-4','lectures','Ch 1','Lecture 1','What is a software-generated interrupt caused either by an error or by a user program request known as?',['Trap or Exception','Interrupt Vector','Device Driver signal','Context switch request'],0,'ماذا يُسمى الانقطاع البرمجي الناتج عن خطأ أو طلب خدمة من برنامج المستخدم؟','يحدث نتيجة خطأ مثل القسمة على صفر أو استدعاء نظام (System Call).','A trap (or exception) is a software-initiated interrupt caused either by an error or a deliberate request for an OS service (system call).'),
+      q('L1-5','lectures','Ch 1','Lecture 1','Which memory tier is the ONLY large storage media that the CPU can access directly?',['Hard Disk Drive (HDD)','Non-volatile memory (NVM)','Main memory (RAM)','Magnetic Tapes'],2,'أي مستوى ذاكرة هو وسيط التخزين الكبير الوحيد الذي يمكن للمعالج الوصول إليه مباشرة؟','الذاكرة العشوائية الرئيسية (DRAM/RAM).','Main memory (typically DRAM) is the only large random-access storage device that the CPU can read from and write to directly via instructions.'),
+      q('L1-6','lectures','Ch 1','Lecture 1','Which list correctly orders storage levels in the Storage Hierarchy from FASTEST to SLOWEST access speed?',['Registers → Cache → Main Memory → Non-Volatile Memory → Hard Disk Drives','Main Memory → Registers → Cache → Hard Disk Drives → Non-Volatile Memory','Hard Disk Drives → Non-Volatile Memory → Main Memory → Cache → Registers','Cache → Registers → Main Memory → Hard Disk Drives → Optical Disks'],0,'أي قائمة ترتب مستويات التخزين في التسلسل الهرمي للذاكرة من الأسرع إلى الأبطأ؟','السجلات (Registers) داخل المعالج هي الأسرع على الإطلاق.','Higher levels in the storage hierarchy offer faster access speeds and lower capacities (Registers > Cache > Main Memory > NVM > HDD).'),
+      q('L1-7','lectures','Ch 1','Lecture 1','What is the primary operational objective of Multiprogramming in operating systems?',['To provide every user with an interactive GUI interface','To organize jobs so that the CPU always has one job to execute, maximizing CPU utilization','To allow processes to execute without being loaded into main memory','To prevent deadlock between concurrent system processes'],1,'ما هو الهدف التشغيلي الأساسي لتعدد البرامج (Multiprogramming) في أنظمة التشغيل؟','منع المعالج من البقاء خاملاً عند انتظار عملية للـ I/O.','Multiprogramming keeps a subset of active jobs in main memory. When one job waits for I/O, the OS switches the CPU to another job, maximizing CPU utilization.'),
+      q('L1-8','lectures','Ch 1','Lecture 1','How does Multitasking (Timesharing) extend the concept of Multiprogramming?',['The CPU switches jobs so frequently (<1 second response time) that users can interact with each running program','It disables I/O device interrupts during process execution','It stores all program code on magnetic tape backups','It restricts execution to a single user process per day'],0,'كيف يوسّع تعدد المهام (Timesharing) مفهوم تعدد البرامج (Multiprogramming)؟','يجعل التبديل سريعاً جداً بحيث يتفاعل المستخدم مع كل برنامج كأنه يعمل بمفرده.','Timesharing is a logical extension of multiprogramming where CPU job switching occurs rapidly (<1s) to provide interactive computing.'),
+      q('L1-9','lectures','Ch 1','Lecture 1','What is the fundamental difference between a Program and a Process?',['A program is active; a process is passive','A program is a passive entity (stored code); a process is an active entity (a program in execution)','A program uses system resources; a process uses zero resources','A program contains multiple program counters; a process contains none'],1,'ما هو الفرق الأساسي بين البرنامج (Program) والعملية (Process)؟','البرنامج ملف مخزّن على القرص (خامل)، والعملية برنامج قيد التنفيذ (نشط).','A program is a passive file stored on disk. A process is an active entity with a program counter and allocated system resources.'),
+      q('L1-10','lectures','Ch 1','Lecture 1','Which memory management technique allows a process to execute even if its code and data are NOT completely loaded into physical main memory?',['Job Scheduling','Interrupt Vector Routing','Virtual Memory','Swapping'],2,'أي تقنية لإدارة الذاكرة تسمح بتنفيذ عملية حتى لو لم يتم تحميل كامل كودها وبياناتها في الذاكرة الفعلية؟','تسمح بتشغيل برامج أكبر من حجم الرام الفعلي.','Virtual memory abstracts main memory, allowing programs larger than physical memory to execute by loading only required pages into RAM.'),
+
+      // Lecture 2 (10 Qs)
+      q('L2-1','lectures','Ch 2','Lecture 2','What serves as the program interface to access services provided by an Operating System kernel?',['Graphical User Interface (GUI)','System Calls','Command Line Shell','Bootloader'],1,'ما الذي يُعد الواجهة البرمجية للوصول إلى الخدمات التي تقدمها نواة نظام التشغيل؟','تُستخدم عبر استدعاءات مثل fork() و write().','System calls provide the low-level programming interface that allows user application programs to request services performed directly by the OS kernel.'),
+      q('L2-2','lectures','Ch 2','Lecture 2','Which of the following functions is an OS service aimed at ensuring efficient system operation via resource sharing?',['User Interface display','Program Execution loading','Resource Allocation and Logging','File-system manipulation'],2,'أي من الوظائف التالية هي خدمة تهدف لضمان كفاءة تشغيل النظام عبر مشاركة الموارد؟','الخدمات الموجهة للنظام تشمل تخصيص الموارد والتسجيل (Accounting).','Resource Allocation, Accounting/Logging, and Protection/Security are system-centric functions that ensure efficient resource usage across concurrent processes.'),
+      q('L2-3','lectures','Ch 2','Lecture 2','In UNIX systems, calling the standard C library function printf() invokes which underlying system call?',['read()','write()','fork()','open()'],1,'في أنظمة UNIX، استدعاء الدالة القياسية printf() في لغة C يستدعي أي System Call خلف الكواليس؟','دالة الطباعة تقوم بالكتابة (Write) إلى المخرج القياسي.','The standard C library intercepts standard output calls like printf() in user mode and issues the corresponding write() system call in kernel mode.'),
+      q('L2-4','lectures','Ch 2','Lecture 2','Which process control system call in UNIX creates a new child process?',['CreateProcess()','fork()','exec()','getpid()'],1,'أي استدعاء نظام (System Call) في UNIX يُنشئ عملية فرعية (Child Process) جديدة؟','استدعاء إنشاء العملية في ويندوز هو CreateProcess() وفي يونكس هو ...','In UNIX environments, fork() is the standard system call used to duplicate the current process and spawn a child process.'),
+      q('L2-5','lectures','Ch 2','Lecture 2','What are background system processes that launch at boot time and run continuously until shutdown called in UNIX/Linux systems?',['Kernels','Daemons or Subsystems','Interrupt Handlers','Compilers'],1,'ماذا تُسمى عمليات النظام الخلفية التي تعمل منذ الإقلاع حتى إيقاف التشغيل في UNIX/Linux؟','تُعرف باسم الشياطين أو الخدمات الخلفية (Daemons).','Background system services running in user space from boot up to system shutdown are known as daemons in UNIX/Linux systems.'),
+      q('L2-6','lectures','Ch 2','Lecture 2','What defines how binary code components interface for a specific operating system on a specific hardware architecture CPU?',['API (Application Programming Interface)','ABI (Application Binary Interface)','CLI (Command Line Interface)','GUI (Graphical User Interface)'],1,'ما الذي يحدد كيفية تفاعل مكونات الكود الثنائي (Binary Code) مع نظام تشغيل ومعمارية معالج محددين؟','يشبه API لكنه على مستوى الكود المترجم الثنائي (Binary).','The ABI specifies the low-level machine code interface between compiled application binaries and the OS kernel for a target hardware architecture.'),
+      q('L2-7','lectures','Ch 2','Lecture 2','In a Layered OS design structure, what does Layer 0 represent?',['User Interface','File System Manager','Hardware','Device Drivers'],2,'في تصميم نظام التشغيل ذي الطبقات (Layered Approach)، ماذا تمثل الطبقة 0 (Layer 0)؟','هي أعمق طبقة وأقرب طبقة للمكونات المادية.','In a strictly layered OS architecture, Layer 0 is the innermost layer representing physical hardware, while Layer N is the user interface.'),
+      q('L2-8','lectures','Ch 2','Lecture 2','Which POSIX system call in UNIX is used to map files or devices into process shared memory?',['shm_open()','mmap()','pipe()','MapViewOfFile()'],1,'أي استدعاء نظام POSIX في UNIX يُستخدم لربط (Mapping) الملفات أو الأجهزة بذاكرة العملية؟','اختصار لـ memory map.','The mmap() system call in UNIX maps files or memory objects directly into the calling process address space for efficient I/O and shared memory.'),
+      q('L2-9','lectures','Ch 2','Lecture 2','Why are compiled binary executable applications typically Operating System specific?',['Because hardware manufacturers restrict compiled executables','Because each OS provides its own unique system calls, file structures, and ABI specifications','Because C and C++ compilers cannot generate binary files','Because virtual memory disables cross-platform executables'],1,'لماذا تكون الملفات التنفيذية الثنائية المترجمة خاصة بنظام تشغيل معين؟','لأن كل نظام له أرقام استدعاءات نظام وبنية ملفات وABI مختلفة.','Binaries compiled on one OS rely on system call numbers, header formats, and ABI conventions specific to that kernel.'),
+      q('L2-10','lectures','Ch 2','Lecture 2','Which of the following system calls is used specifically for Protection and Security management in UNIX systems?',['chmod()','SetConsoleMode()','sleep()','ioctl()'],0,'أي من استدعاءات النظام التالية يُستخدم لإدارة الحماية والأمان في أنظمة UNIX؟','أمر تغيير صلاحيات الملفات (change mode).','In UNIX systems, chmod() is a protection system call used to set or modify file permissions (read, write, execute).'),
+
+      // Lecture 3 (10 Qs)
+      q('L3-1','lectures','Ch 3','Lecture 3','What is the distinction between a Program and a Process?',['A program is an active entity in memory; a process is a passive executable file on disk','A program is a passive entity stored on disk; a process is an active entity loaded into memory','A program contains dynamic heap memory; a process only contains hardcoded instructions','There is no distinction; both terms refer to the exact same operating system entity'],1,'ما هو الفرق بين البرنامج والعملية؟','البرنامج خامل على القرص، والعملية نشطة في الذاكرة.','A program is a passive file containing instructions residing on disk. It becomes an active entity (a process) when loaded into memory for execution.'),
+      q('L3-2','lectures','Ch 3','Lecture 3','In a process memory layout, which section dynamically grows UPWARD toward higher memory addresses?',['Stack Section','Heap Section','Text Section','Data Section'],1,'في تخطيط ذاكرة العملية، أي قسم ينمو ديناميكياً نحو العناوين الأعلى (للأعلى)؟','الذاكرة الديناميكية المخصصة أثناء التشغيل (Heap) تنمو لأعلى بينما Stack لأسفل.','In memory architecture, the heap grows upward toward higher addresses for dynamic allocations, whereas the stack grows downward.'),
+      q('L3-3','lectures','Ch 3','Lecture 3','Which component of a process in memory contains global variables?',['Text Section','Data Section','Stack Section','Heap Section'],1,'أي مكون في ذاكرة العملية يحتوي على المتغيرات العامة (Global Variables)؟','قسم البيانات (Data Section).','The Data section holds global and static variables. Text holds code, Stack holds local variables, and Heap handles dynamic allocations.'),
+      q('L3-4','lectures','Ch 3','Lecture 3','What structure is used by the Operating System to store processor state, program counters, and accounting information for a process?',['Interrupt Vector Table (IVT)','Process Control Block (PCB)','Memory Management Unit (MMU)','System Call Table (SCT)'],1,'ما هو الهيكل الذي يستخدمه نظام التشغيل لتخزين حالة المعالج وعداد البرنامج ومعلومات المحاسبة لكل عملية؟','يُعرف اختصاراً بـ PCB.','Each process is represented in the OS by a Process Control Block (PCB), which stores its state, PC, registers, priority, memory limits, and open files.'),
+      q('L3-5','lectures','Ch 3','Lecture 3','What state transition occurs when the OS scheduler selects a process from the Ready queue to execute on the CPU?',['Admitted','Scheduler Dispatch','Interrupt','I/O Wait'],1,'ما هو الانتقال الذي يحدث عندما يختار المجدول عملية من طابور الجاهزية لتنفيذها على المعالج؟','الانتقال من Ready إلى Running يُسمى Dispatch.','When a process is chosen from the ready state to run on a CPU core, the transition is triggered by a scheduler dispatch.'),
+      q('L3-6','lectures','Ch 3','Lecture 3','What sequence of operations occurs during a Context Switch between two processes (P₀ and P₁)?',['Delete PCB₀, execute P₁, then re-read P₀ from hard disk','Save state of P₀ into PCB₀, reload state of P₁ from PCB₁, and switch execution','Move P₀ to device queue and terminate P₁','Flush cache memory and re-initialize all process registers'],1,'ما تسلسل العمليات الذي يحدث أثناء تبديل السياق (Context Switch) بين عمليتين P₀ و P₁؟','احفظ حالة الحالية أولاً في الـ PCB الخاص بها، ثم استعد حالة التالية.','During a CPU switch, the OS saves the running context of P₀ into PCB₀, then restores the saved context of P₁ from PCB₁ before resuming P₁.'),
+      q('L3-7','lectures','Ch 3','Lecture 3','Which process scheduler is invoked most frequently (in milliseconds) and allocates the CPU next?',['Short-term scheduler (CPU scheduler)','Long-term scheduler (Job scheduler)','Medium-term scheduler','Batch queue manager'],0,'أي مجدول عمليات يُستدعى بأعلى تكرار (بالميلي ثانية) لتخصيص المعالج للعملية التالية؟','مجدول المعالج أو المجدول قصير المدى.','The short-term scheduler (CPU scheduler) selects which ready process executes next on the CPU and must be very fast (invoked every few milliseconds).'),
+      q('L3-8','lectures','Ch 3','Lecture 3','What is the primary role of the Long-term scheduler (Job scheduler)?',['To handle hardware interrupts from I/O devices','To select processes from disk and bring them into the ready queue, controlling the degree of multiprogramming','To swap partially executed processes out of main memory','To manage user level thread switches'],1,'ما هو الدور الأساسي للمجدول طويل المدى (Long-term Scheduler)؟','يتحكم في درجة تعدد البرامج (عدد العمليات داخل الذاكرة).','The long-term scheduler executes infrequently and controls the degree of multiprogramming by selecting jobs from disk into main memory.'),
+      q('L3-9','lectures','Ch 3','Lecture 3','What mechanism does the Medium-term scheduler use to decrease the degree of multiprogramming when memory is overcommitted?',['Interrupt Dispatching','Swapping (Swap out / Swap in)','Thread Binding','Direct Memory Access (DMA)'],1,'ما الآلية التي يستخدمها المجدول متوسط المدى لتقليل درجة تعدد البرامج عند امتلاء الذاكرة؟','إخراج عملية مؤقتاً للقرص وإعادتها لاحقاً (Swapping).','The medium-term scheduler uses swapping: removing a process from main memory to disk (swap out) and bringing it back later (swap in).'),
+      q('L3-10','lectures','Ch 3','Lecture 3','What are the TWO primary models of Interprocess Communication (IPC)?',['Virtual memory and Paging','Shared Memory and Message Passing','Context switching and Direct execution','CPU Scheduling and Queue Migration'],1,'ما هما النموذجان الأساسيان للتواصل بين العمليات (IPC)؟','الذاكرة المشتركة وتمرير الرسائل.','The two fundamental IPC models are Shared Memory (direct read/write to a shared region) and Message Passing (exchanging messages via kernel).'),
+
+      // Lecture 4: Threads (10 Qs)
+      q('L4-1','lectures','Ch 4','Lecture 4','What components make up the private context of a thread within a process?',['Code section, Data section, and Open files','Thread ID, Program Counter, Register Set, and Stack','Shared Memory, Heap, and OS Signals','Process Control Block, Page Tables, and I/O Drivers'],1,'ما هي المكونات التي تشكل السياق الخاص بكل خيط (Thread) داخل العملية؟','كل خيط يمتلك مكدساً (Stack) وسجلات وعداد برنامج خاص به.','A thread comprises its own thread ID, program counter, register set, and stack, while sharing code, data, and OS resources with sibling threads.'),
+      q('L4-2','lectures','Ch 4','Lecture 4','What do threads belonging to the SAME process share with each other?',['Their individual stacks and program counters','Code section, Data section, and Operating System resources (e.g., open files)','CPU register sets and thread IDs','Kernel stack pointers and thread local variables'],1,'ما الذي تتشاركه الخيوط (Threads) التابعة لنفس العملية مع بعضها البعض؟','الكود والبيانات وموارد نظام التشغيل كالملفات المفتوحة.','All threads of a single process share code and data sections and OS resources, avoiding heavy IPC overhead.'),
+      q('L4-3','lectures','Ch 4','Lecture 4','In a multithreaded web server architecture, how are incoming client connection requests handled?',['The server terminates and spawns a new process on another port','The server accepts the request and creates a new thread to service it while continuing to listen','The server queues all requests to run strictly sequentially on a single thread','The server switches to single-user batch mode'],1,'في خادم ويب متعدد الخيوط، كيف يتم التعامل مع طلبات اتصال العملاء الواردة؟','ينشئ الخادم خيطاً جديداً لخدمة كل طلب ويستمر الخيط الرئيسي في الاستماع.','The main server thread listens for client requests and spawns a separate worker thread for each request so it remains free to accept new connections.'),
+      q('L4-4','lectures','Ch 4','Lecture 4','What is the key difference between concurrent execution on a Single-core system and parallel execution on a Multi-core system?',['Single-core executes threads simultaneously; Multi-core interleaves them over time','Single-core interleaves thread execution over time; Multi-core executes multiple threads simultaneously across separate cores','Single-core systems cannot support multithreading','Multi-core systems require single-threaded processes'],1,'ما هو الفرق الرئيسي بين التنفيذ المتزامن (Concurrent) على نواة واحدة والتنفيذ المتوازي (Parallel) على عدة نوى؟','المتزامن يتناوب في الوقت، بينما المتوازي يعمل في نفس اللحظة فعلياً.','On a single-core system, concurrency interleaves threads over time. On a multi-core system, parallelism runs multiple threads simultaneously on separate cores.'),
+      q('L4-5','lectures','Ch 4','Lecture 4','How are User Threads managed compared to Kernel Threads?',['User threads are managed above the kernel without kernel support; Kernel threads are managed directly by the OS','User threads are managed by hardware interrupts; Kernel threads are managed by web browsers','User threads require dual-core hardware; Kernel threads require single-core hardware','User threads share no data; Kernel threads share all memory'],0,'كيف تُدار خيوط المستخدم مقارنة بخيوط النواة؟','خيوط المستخدم تُدار بمكتبات في مساحة المستخدم دون دعم مباشر من النواة.','User threads are supported above the kernel and managed by user-level thread libraries, whereas kernel threads are managed directly by the OS kernel.'),
+      q('L4-6','lectures','Ch 4','Lecture 4','Which multithreading model is implemented by Linux and the family of Windows operating systems?',['Many-to-One Model','One-to-One Model','Many-to-Many Model','Two-level hybrid Model'],1,'أي نموذج لتعدد الخيوط يُطبقه نظاما Linux و Windows؟','كل خيط مستخدم يقابله خيط نواة واحد.','Linux and Windows implement the One-to-One thread model, mapping each user thread directly to an individual kernel thread.'),
+      q('L4-7','lectures','Ch 4','Lecture 4','What is the primary drawback of the One-to-One multithreading model?',['If one thread blocks, all other threads in the process are blocked','Multiple threads cannot run in parallel on multicore systems','Creating a user thread requires creating a corresponding kernel thread, which adds overhead and can burden performance','It does not support shared memory between threads'],2,'ما هو العيب الرئيسي لنموذج One-to-One؟','عبء إنشاء خيط نواة مقابل كل خيط مستخدم.','Creating a corresponding kernel thread for every user thread adds overhead and can impact performance, so systems limit the thread count.'),
+      q('L4-8','lectures','Ch 4','Lecture 4','What happens in a Many-to-One multithreading model if a single user thread makes a blocking system call?',['The entire process blocks because all user threads share a single kernel thread','Only that specific thread blocks while other user threads continue running in parallel','The kernel automatically spawns a new kernel thread','The operating system reboots'],0,'ماذا يحدث في نموذج Many-to-One إذا أجرى خيط مستخدم واحد استدعاء نظام حاجباً (Blocking)؟','العملية بالكامل تتوقف لأن الجميع يشتركون في خيط نواة واحد.','In the Many-to-One model, if one user thread issues a blocking system call, the single underlying kernel thread blocks, halting the entire process.'),
+      q('L4-9','lectures','Ch 4','Lecture 4','Which multithreading benefit explains why creating and switching threads is significantly faster than creating and switching processes?',['Responsiveness','Scalability','Economy','Isolation'],2,'أي فائدة من فوائد تعدد الخيوط تفسر لماذا يكون إنشاء وتبديل الخيوط أسرع وأوفر من العمليات؟','فائدة التوفير الاقتصادي في الموارد (Economy).','Economy highlights that thread creation and context switching have lower overhead than processes because threads share process memory and resources.'),
+      q('L4-10','lectures','Ch 4','Lecture 4','What are the THREE main thread libraries widely used in programming today?',['POSIX Pthreads, Windows Threads, and Java Threads','Python Threads, C++ STD, and OpenMP','React Threads, Angular Workers, and Node.js Event Loop','Linux Kernel Threads, Assembly Registers, and BIOS Interrupts'],0,'ما هي مكتبات الخيوط الثلاث الرئيسية المستخدمة على نطاق واسع اليوم؟','POSIX و Windows و Java.','The three primary thread libraries are POSIX Pthreads (UNIX/Linux/macOS), native Windows Threads API, and Java Threads (JVM).'),
+
+      // Lecture 5: CPU Scheduling (10 Qs)
+      q('L5-1','lectures','Ch 5','Lecture 5','What is the primary objective of CPU scheduling in a multiprogramming operating system?',['To maximize the total memory size allocated to user programs','To maximize CPU utilization by keeping the processor as busy as possible','To eliminate all I/O waiting time across processes','To prevent user processes from accessing kernel data structures'],1,'ما هو الهدف الأساسي من جدولة المعالج (CPU Scheduling) في أنظمة تعدد البرامج؟','إبقاء المعالج مشغولاً لأطول وقت ممكن.','The fundamental goal of CPU scheduling in multiprogramming is to keep the CPU as busy as possible (maximizing CPU utilization).'),
+      q('L5-2','lectures','Ch 5','Lecture 5','Process execution is characterized by alternating cycles of which two phases?',['User Mode burst and Kernel Mode burst','CPU burst and I/O burst','Ready burst and Waiting burst','Dispatch burst and Context switch burst'],1,'يتسم تنفيذ العمليات بدورات متناوبة من أي مرحلتين؟','تنفيذ على المعالج ثم انتظار إدخال/إخراج.','Process execution consists of an alternating sequence of CPU execution (CPU burst) and waiting for input/output (I/O burst).'),
+      q('L5-3','lectures','Ch 5','Lecture 5','What is the key characteristic of Non-Preemptive CPU Scheduling?',['Once a process is allocated the CPU, it holds it until it terminates or voluntarily waits for I/O','The OS interrupts process execution whenever a timer interrupt occurs','High-priority processes can interrupt low-priority processes at any time','The short-term scheduler forces context switches every few milliseconds'],0,'ما هي السمة الرئيسية للجدولة غير الاستباقية (Non-Preemptive)؟','العملية لا تُنزع من المعالج قسرياً حتى تنتهي أو تتخلى عنه طواعية.','In non-preemptive scheduling, once the CPU is allocated to a process, it holds it until it terminates or switches to a waiting state.'),
+      q('L5-4','lectures','Ch 5','Lecture 5','Why is Preemptive Scheduling more difficult to implement than Non-Preemptive Scheduling?',['It requires larger physical memory capacities','It requires maintaining data consistency for shared variables and kernel structures during sudden interrupts','It cannot be used on multi-core CPU architectures','It disables dispatch latency completely'],1,'لماذا تعد الجدولة الاستباقية (Preemptive) أصعب في التنفيذ من غير الاستباقية؟','بسبب مشاكل تناسق البيانات المشتركة عند المقاطعة المفاجئة.','Preemptive scheduling is harder because a process can be interrupted while modifying shared data or kernel structures, requiring synchronization.'),
+      q('L5-5','lectures','Ch 5','Lecture 5','What is defined as the time required for the Dispatcher to stop one process and start another running?',['Turnaround Time','Waiting Time','Dispatch Latency','Response Time'],2,'ما هو الوقت اللازم للموزّع (Dispatcher) لإيقاف عملية وتشغيل أخرى؟','تأخير التوزيع (Dispatch Latency).','Dispatch latency is the overhead time spent by the dispatcher to stop one process and start another running.'),
+      q('L5-6','lectures','Ch 5','Lecture 5','Which performance metric measures the total elapsed time from when a process is submitted until it completely finishes execution?',['Response Time','Turnaround Time','Waiting Time','Throughput'],1,'أي مقياس أداء يقيس الوقت الكلي المنقضي من لحظة تقديم العملية حتى اكتمال تنفيذها؟','وقت الإنجاز الكلي (Turnaround Time).','Turnaround time is the total time from process submission to termination, including waiting and execution time.'),
+      q('L5-7','lectures','Ch 5','Lecture 5','Consider three processes arriving at time 0 with burst times: P₁ = 24, P₂ = 3, P₃ = 3. Under FCFS scheduling with arrival order P₁, P₂, P₃, what is the Average Waiting Time?',['3','13','17','27'],2,'ثلاث عمليات تصل عند t=0 بأزمنة P₁=24 و P₂=3 و P₃=3. تحت FCFS بالترتيب P₁, P₂, P₃، ما هو متوسط وقت الانتظار؟','أوقات الانتظار: 0، 24، 27. اقسم مجموعها على 3.','Waiting times: P₁ = 0, P₂ = 24, P₃ = 27. Average waiting time = (0 + 24 + 27) / 3 = 51 / 3 = 17.'),
+      q('L5-8','lectures','Ch 5','Lecture 5','For the same processes (P₁ = 24, P₂ = 3, P₃ = 3), if the arrival order changes to P₂, P₃, P₁, what does the Average Waiting Time become under FCFS?',['3','6','13','17'],0,'لنفس العمليات إذا تغير الترتيب إلى P₂, P₃, P₁، كم يصبح متوسط وقت الانتظار تحت FCFS؟','أوقات الانتظار تصبح: 0، 3، 6. اقسم مجموعها على 3.','Waiting times with order P₂, P₃, P₁: P₂ = 0, P₃ = 3, P₁ = 6. Average waiting time = (0 + 3 + 6) / 3 = 9 / 3 = 3.'),
+      q('L5-9','lectures','Ch 5','Lecture 5','What metric measures the number of processes completed per unit of time?',['CPU Utilization','Throughput','Dispatch Latency','Turnaround Rate'],1,'ما هو المقياس الذي يقيس عدد العمليات المكتملة لكل وحدة زمنية؟','الإنتاجية (Throughput).','Throughput represents the number of processes that finish their execution per unit of time.'),
+      q('L5-10','lectures','Ch 5','Lecture 5','What major disadvantage is associated with First-Come, First-Served (FCFS) CPU scheduling?',['High implementation complexity','Inability to run on interactive user systems','Short jobs can be forced to wait for a long time behind long jobs, leading to high average waiting time','Frequent kernel stack corruption during context switches'],2,'ما هو العيب الرئيسي المرتبط بخوارزمية FCFS؟','تأثير القافلة (Convoy Effect).','A key drawback of FCFS is the convoy effect, where short jobs get stuck waiting behind long CPU-bound jobs.')
+    ];
+
+    // =========================================================================
+    // 3. DATA: SECTION C — 150-MCQ COMPREHENSIVE QUESTION BANK (OCR CLEANED)
+    // =========================================================================
+    const rawBank150 = [
+      // Chapter 1 (Q1-Q35)
+      ['Ch 1','What is the primary role of an operating system from a system viewpoint?',['Resource allocator and control program','Word processor','Compiler','BIOS chip'],'ما الدور الأساسي لنظام التشغيل من منظور النظام؟','إدارة الموارد والتحكم في البرامج.','From a system viewpoint, the OS acts as a resource allocator and control program.'],
+      ['Ch 1','From a user viewpoint, a PC operating system is primarily designed for:',['Ease of use and resource utilization','Maximum I/O throughput only','Zero memory usage','Tape backup'],'من منظور المستخدم، صُمم نظام تشغيل الحاسوب الشخصي أساساً لـ:','سهولة الاستخدام والاستفادة الجيدة من الموارد.','PC operating systems optimize for ease of use and good performance rather than maximum resource utilization alone.'],
+      ['Ch 1','Which component directly executes instructions and manages registers and cache?',['CPU','DMA controller','Device driver','System call table'],'أي مكون ينفذ التعليمات مباشرة ويدير السجلات والذاكرة المخبئية؟','وحدة المعالجة المركزية.','The CPU executes instructions and manages internal registers and cache memory.'],
+      ['Ch 1','How do I/O devices notify the CPU that an event needs attention?',['Interrupts','Polling loops','Paging','Semaphores'],'كيف تُبلّغ أجهزة الإدخال/الإخراج المعالج بأن حدثاً ما يحتاج إلى انتباه؟','عبر إشارات المقاطعة (Interrupts).','Hardware devices trigger interrupts to notify the CPU asynchronously.'],
+      ['Ch 1','A trap (or exception) is best described as:',['Software-generated interrupt caused by error or request','Hardware-generated interrupt only','Disk sector','Clock pulse'],'أفضل وصف للـ Trap (أو الاستثناء) هو:','مقاطعة ناتجة عن البرمجيات بسبب خطأ أو طلب خدمة.','A trap is a software-generated interrupt caused by an error (e.g., divide by zero) or a system call.'],
+      ['Ch 1','Which structure stores pointers to interrupt service routines?',['Interrupt vector','Page table','Process table','File allocation table'],'أي هيكل يخزن مؤشرات (عناوين) روتينات خدمة المقاطعة؟','متجه المقاطعة (Interrupt Vector).','The interrupt vector table contains the addresses of all interrupt service routines (ISRs).'],
+      ['Ch 1','In the storage hierarchy, moving from registers to magnetic tape generally increases:',['Capacity','Access speed','Cost per bit','Volatility'],'في التسلسل الهرمي للتخزين، الانتقال من السجلات نحو الأشرطة المغناطيسية يزيد عادةً من:','السعة التخزينية (Capacity).','As you move down the hierarchy, capacity increases while speed and cost per bit decrease.'],
+      ['Ch 1','Which memory type is non-volatile?',['Flash / SSD','SRAM','DRAM','CPU registers'],'أي نوع من الذاكرة غير متطاير (يحتفظ بالبيانات عند انقطاع الكهرباء)؟','الذاكرة الوميضية مثل Flash / SSD.','Flash/SSD retains data without power, unlike RAM and CPU registers.'],
+      ['Ch 1','What is the main advantage of Direct Memory Access (DMA)?',['Transfers blocks with minimal CPU intervention','Eliminates RAM','Replaces cache','Disables interrupts'],'ما الميزة الرئيسية للوصول المباشر للذاكرة (DMA)؟','نقل كتل البيانات بأقل تدخل ممكن من المعالج.','DMA transfers entire blocks directly between I/O devices and RAM, freeing the CPU.'],
+      ['Ch 1','Dual-mode operation distinguishes between:',['User mode and kernel mode','Read and write','Batch and real-time','Local and remote'],'يميز وضع التشغيل المزدوج (Dual-mode) بين:','وضع المستخدم ووضع النواة.','Dual-mode operation separates user mode and kernel mode to protect the OS.'],
+      ['Ch 1','Which bit indicates the current execution mode in hardware?',['Mode bit','Parity bit','Carry bit','Dirty bit'],'أي بت يحدد وضع التنفيذ الحالي في العتاد المادي؟','الـ Mode Bit.','The mode bit indicates whether the CPU is in kernel mode (0) or user mode (1).'],
+      ['Ch 1','Privileged instructions can be executed safely only in:',['Kernel mode','User mode','Application mode','Browser sandbox'],'لا يمكن تنفيذ التعليمات المميزة (Privileged Instructions) بأمان إلا في:','وضع النواة (Kernel mode).','Privileged instructions are restricted to kernel mode to prevent system corruption.'],
+      ['Ch 1','Why does an operating system use a hardware timer?',['To prevent infinite loops from monopolizing the CPU','To format disks','To compress files','To cool the CPU'],'لماذا يستخدم نظام التشغيل مؤقت عتاد (Hardware Timer)؟','لمنع الحلقات اللانهائية من احتكار المعالج.','A timer interrupts the CPU after a set period, allowing the OS to regain control.'],
+      ['Ch 1','Multiprogramming increases CPU utilization by:',['Keeping multiple jobs in memory','Running one job until completion','Removing I/O devices','Disabling cache'],'يزيد تعدد البرامج من استغلال المعالج عن طريق:','إبقاء عدة مهام في الذاكرة في نفس الوقت.','By keeping multiple jobs in memory, the CPU always has another job to run during I/O waits.'],
+      ['Ch 1','Time-sharing (multitasking) is a logical extension of multiprogramming where:',['CPU switches jobs frequently for interactivity','Only batch jobs run','RAM is disabled','No interrupts occur'],'مشاركة الوقت (Time-sharing) امتداد منطقي لتعدد البرامج حيث:','يبدّل المعالج بين المهام بشكل متكرر لتحقيق التفاعل.','Frequent switching creates fast response times so users can interact with each program.'],
+      ['Ch 1','Asymmetric multiprocessing assigns a specific task to each CPU using a:',['Master-slave relationship','Peer model','Ring topology','Cache line'],'تعدد المعالجات غير المتماثل (Asymmetric) يسند مهمة محددة لكل معالج باستخدام:','علاقة سيد وتابع (Master-slave).','In asymmetric multiprocessing, a boss processor controls the system and assigns work to slave processors.'],
+      ['Ch 1','In Symmetric Multiprocessing (SMP), each processor:',['Performs all OS tasks including scheduling','Has its own private OS copy','Cannot access RAM','Only handles I/O'],'في تعدد المعالجات المتماثل (SMP)، كل معالج:','ينفذ جميع مهام نظام التشغيل بما في ذلك الجدولة.','In SMP, all processors are peers and perform all OS tasks equally.'],
+      ['Ch 1','A multicore processor places multiple computing cores on:',['A single physical chip','Separate motherboards','Magnetic tape','Network cards'],'المعالج متعدد النوى يضع عدة نوى حسابية على:','شريحة فيزيائية واحدة.','Multicore systems place multiple cores on a single chip for faster intra-chip communication.'],
+      ['Ch 1','Clustered systems generally provide high availability through:',['Redundant interconnected nodes','Single point of failure','Removing storage','Disabling LAN'],'الأنظمة العنقودية (Clustered) توفر توفرية عالية عادةً من خلال:','عقد مترابطة احتياطية (Redundant).','Clusters link multiple machines together so if one fails, another continues providing service.'],
+      ['Ch 1','Which memory protection mechanism prevents a process from accessing outside its range?',['Base and limit registers','Boot sector','DMA channel','BIOS password'],'أي آلية حماية ذاكرة تمنع العملية من الوصول خارج نطاقها؟','سجلات البداية والحد (Base and Limit).','Base and limit registers define the legal memory address range for a process.'],
+      ['Ch 1','Bootstrap program is typically stored in:',['ROM or EEPROM (firmware)','Swap space','L1 cache','User heap'],'يُخزّن برنامج الإقلاع (Bootstrap) عادةً في:','ذاكرة القراءة فقط ROM أو EEPROM.','Firmware (ROM/EEPROM) holds the bootstrap program needed when powering on the computer.'],
+      ['Ch 1','Cache coherency is an important concern in:',['Multiprocessor systems','Single-bit counters','Static HTML','Serial cables'],'تُعد اتساق الذاكرة المخبئية (Cache Coherency) قضية مهمة في:','أنظمة تعدد المعالجات (Multiprocessor).','When multiple CPUs cache the same data, updates must remain consistent across caches.'],
+      ['Ch 1','Which storage device is fastest among the following?',['Main memory (DRAM)','Hard disk drive','Optical disc','Magnetic tape'],'أي جهاز تخزين هو الأسرع بين ما يلي؟','الذاكرة الرئيسية (DRAM).','DRAM is electronic and orders of magnitude faster than mechanical disks or tapes.'],
+      ['Ch 1','An I/O device controller typically contains:',['Local buffer storage and control registers','Compilers','Web browsers','Page tables'],'يحتوي متحكم جهاز الإدخال/الإخراج عادةً على:','مخزن مؤقت محلي وسجلات تحكم.','Device controllers manage hardware via local buffers and special-purpose registers.'],
+      ['Ch 1','Which system call transition occurs when a user program requests an OS service?',['User mode to kernel mode','Kernel mode to user mode','DMA to ROM','Halt to boot'],'أي انتقال يحدث عند طلب برنامج مستخدم خدمة من نظام التشغيل؟','من وضع المستخدم إلى وضع النواة.','Requesting a kernel service transitions the mode bit from user mode to kernel mode.'],
+      ['Ch 1','A distributed system consists of:',['Loosely coupled nodes sharing no memory/clock','One register','Only ROM','Single-user batch cards'],'يتكون النظام الموزع من:','عقد مترابطة بشكل مرن لا تشترك في ذاكرة أو ساعة.','Distributed systems communicate over networks without sharing physical memory or clock.'],
+      ['Ch 1','Real-time operating systems are primarily characterized by:',['Strict time constraints','Unbounded latency','No interrupts','Absence of scheduling'],'تتميز أنظمة التشغيل بالزمن الحقيقي (Real-Time) أساساً بـ:','قيود زمنية صارمة.','Real-time systems must produce correct results within strict deadlines.'],
+      ['Ch 1','Which component manages files, directories, and permissions?',['File-system manager','ALU','Bus arbiter','Clock divider'],'أي مكون يدير الملفات والمجلدات والصلاحيات؟','مدير نظام الملفات (File-system manager).','The OS file-system manager organizes files, directories, and access permissions.'],
+      ['Ch 1','Spooling is mainly used to:',['Overlap computation with peripheral I/O','Encrypt RAM','Replace CPU','Boot BIOS'],'يُستخدم التخزين المؤقت (Spooling) أساساً لـ:','تداخل الحساب مع عمليات الإدخال/الإخراج الطرفية.','Spooling holds I/O jobs (e.g., printing) on disk so the CPU can continue working.'],
+      ['Ch 1','Virtual memory allows execution of processes that:',['Are not completely in physical memory','Have no instructions','Bypass the CPU','Use only ROM'],'تسمح الذاكرة الافتراضية بتنفيذ العمليات التي:','ليست محمّلة بالكامل في الذاكرة الفعلية.','Virtual memory lets programs larger than RAM run by loading only needed portions.'],
+      ['Ch 1','Which event triggers a context switch or ISR execution?',['Interrupt','Comment line','Idle bus','Static link'],'أي حدث يطلق تبديل السياق أو تنفيذ روتين خدمة المقاطعة (ISR)؟','المقاطعة (Interrupt).','An interrupt transfers control to the corresponding interrupt service routine.'],
+      ['Ch 1','Protection in an OS refers to:',['Controlling access of programs/users to resources','Physical cooling','Cable shielding','Voltage regulation'],'تشير الحماية (Protection) في نظام التشغيل إلى:','التحكم في وصول البرامج والمستخدمين إلى الموارد.','Protection manages internal access control for system resources.'],
+      ['Ch 1','Security in an OS additionally addresses:',['Authentication and defense against internal/external attacks','Screen brightness','Font rendering','Keycap wear'],'يعالج الأمان (Security) في نظام التشغيل بشكل إضافي:','المصادقة والدفاع ضد الهجمات الداخلية والخارجية.','Security defends the system from unauthorized external and internal attacks.'],
+      ['Ch 1','Which register holds the address of the next instruction to fetch?',['Program counter','Stack pointer','Base register','Limit register'],'أي سجل يحتفظ بعنوان التعليمة التالية المراد جلبها؟','عداد البرنامج (Program Counter).','The Program Counter (PC) tracks the address of the next instruction.'],
+      ['Ch 1','A device driver acts as a bridge between:',['OS/kernel and specific hardware controller','User and keyboard cap','RAM and ROM','Compiler and linker'],'يعمل برنامج تشغيل الجهاز (Device Driver) كجسر بين:','نظام التشغيل/النواة ومتحكم العتاد المحدد.','Each device controller has a device driver presenting a uniform interface to the OS.'],
+
+      // Chapter 2 (Q36-Q70)
+      ['Ch 2','Which interface relies on typed commands or shell scripts?',['CLI','GUI','Touch-screen UI','Hypervisor'],'أي واجهة تعتمد على الأوامر المكتوبة أو سكربتات الشل؟','واجهة سطر الأوامر (CLI).','Command-Line Interface (CLI) accepts direct text commands.'],
+      ['Ch 2','Which OS service loads programs into memory and runs them to completion?',['Program execution','File-system manipulation','Error detection','Accounting'],'أي خدمة تقوم بتحميل البرامج للذاكرة وتشغيلها حتى تنتهي؟','تنفيذ البرامج (Program execution).','Program execution loads code into memory and terminates it normally or abnormally.'],
+      ['Ch 2','Error detection in an OS is necessary for:',['Consistency and correctness','Slower CPUs','Removing users','Disabling disks'],'اكتشاف الأخطاء في نظام التشغيل ضروري من أجل:','الاتساق والصحة (Consistency and correctness).','The OS must detect CPU, memory, I/O, and user program errors to ensure correctness.'],
+      ['Ch 2','Resource allocation in multi-user systems tracks:',['CPU cycles, memory, and I/O devices','Monitor colors','Mouse DPI','Desk space'],'يتتبع تخصيص الموارد في أنظمة تعدد المستخدمين:','دورات المعالج والذاكرة وأجهزة الإدخال/الإخراج.','The OS allocates CPU, memory, storage, and I/O fairly among concurrent users.'],
+      ['Ch 2','Resource usage logging and statistics collection is called:',['Accounting','Paging','Swapping','Spooling'],'تسجيل استخدام الموارد وجمع الإحصائيات يُسمى:','المحاسبة (Accounting).','Accounting tracks which users use how much and what kinds of computer resources.'],
+      ['Ch 2','A system call is best defined as:',['Programmatic interface to OS services','Hardware reset','Disk format','CPU cache'],'أفضل تعريف لاستدعاء النظام (System Call) هو:','واجهة برمجية للوصول إلى خدمات نظام التشغيل.','System calls provide the programming interface to kernel services.'],
+      ['Ch 2','Most programmers interact with system calls through:',['High-level APIs (e.g., Win32, POSIX)','Soldering irons','BIOS jumpers','Raw hex only'],'معظم المبرمجين يتفاعلون مع استدعاءات النظام عبر:','واجهات برمجة التطبيقات عالية المستوى (APIs).','APIs like POSIX and Win32 wrap low-level system calls for portability and ease.'],
+      ['Ch 2','Which method passes system call parameters using a memory address in a register?',['Block/table in memory','Registers only','Stack only','Monitor cable'],'أي طريقة تمرر معاملات استدعاء النظام باستخدام عنوان ذاكرة داخل سجل؟','كتلة/جدول في الذاكرة (Block/table in memory).','Storing parameters in a memory block and passing the block address in a register allows unlimited parameter count.'],
+      ['Ch 2','System programs provide convenient environments for:',['File management, status info, and program development','Hardware manufacturing','Power supply','RAM refresh'],'توفر برامج النظام بيئة مريحة لـ:','إدارة الملفات ومعلومات الحالة وتطوير البرامج.','System utilities simplify development and system administration tasks.'],
+      ['Ch 2','A monolithic kernel places most OS services:',['Together in kernel space','In user space','On external servers','In ROM'],'النواة المتجانسة (Monolithic) تضع معظم خدمات نظام التشغيل:','معاً داخل مساحة النواة (Kernel space).','Monolithic kernels run most OS services in a single large kernel address space.'],
+      ['Ch 2','In a layered OS approach, layer N can invoke functions of:',['Lower layers only','Any random layer','User apps only','Network cards'],'في النهج ذي الطبقات، يمكن للطبقة N استدعاء دوال:','الطبقات الأدنى فقط.','Each layer only uses operations provided by lower-level layers.'],
+      ['Ch 2','A microkernel minimizes what runs in kernel mode by moving services to:',['User space','GPU VRAM','Printer buffers','BIOS'],'تقلل النواة المصغرة (Microkernel) ما يعمل في وضع النواة بنقل الخدمات إلى:','مساحة المستخدم (User space).','Microkernels move nonessential services into user space to improve reliability and security.'],
+      ['Ch 2','Loadable kernel modules (LKMs) allow:',['Dynamic kernel extension without full rebuild','Deleting RAM','Bypassing security','Static ROM only'],'تسمح وحدات النواة القابلة للتحميل (LKMs) بـ:','توسيع النواة ديناميكياً دون إعادة بنائها بالكامل.','LKMs let modern OSes add features like drivers dynamically at runtime.'],
+      ['Ch 2','Which tool traces system calls made by a process in Unix-like systems?',['strace / dtrace','ping','tar','passwd'],'أي أداة تتبع استدعاءات النظام التي تجريها عملية في أنظمة Unix؟','strace أو dtrace.','strace (Linux) and dtrace trace system calls invoked by a running process.'],
+      ['Ch 2','A virtual machine monitor (hypervisor) enables:',['Multiple guest OS instances on one host','Single-bit CPUs','No file systems','Permanent lock'],'يمكّن مراقب الآلات الافتراضية (Hypervisor) من:','تشغيل عدة أنظمة تشغيل ضيفة على جهاز مضيف واحد.','Hypervisors abstract hardware so multiple guest OSes share one host machine.'],
+      ['Ch 2','Which system call category includes fork(), exec(), and exit()?',['Process control','Device manipulation','Communications','Protection'],'أي فئة من استدعاءات النظام تشمل fork() و exec() و exit()؟','التحكم في العمليات (Process control).','These calls create, replace, and terminate processes.'],
+      ['Ch 2','Which system call category includes open(), read(), write(), and close()?',['File management','Process control','Information maintenance','Time control'],'أي فئة تشمل open() و read() و write() و close()؟','إدارة الملفات (File management).','These system calls manipulate files directly.'],
+      ['Ch 2','Which system call category includes getpid() and alarm()?',['Information maintenance','File creation','Disk formatting','DMA setup'],'أي فئة تشمل getpid() و alarm()؟','صيانة المعلومات (Information maintenance).','They transfer information like PID, time, and dates between user programs and OS.'],
+      ['Ch 2','Inter-process communication falls under which system call group?',['Communications','File deletion','Booting','Caching'],'يندرج التواصل بين العمليات (IPC) تحت مجموعة استدعاءات النظام:','الاتصالات (Communications).','IPC system calls handle message passing and shared memory.'],
+      ['Ch 2','What is a major advantage of the microkernel design?',['Easier to extend and higher reliability','Zero IPC overhead','No user space','No drivers'],'ما الميزة الرئيسية لتصميم النواة المصغرة (Microkernel)؟','سهولة التوسيع وموثوقية أعلى.','A crash in a user-space service does not crash the entire OS kernel.'],
+      ['Ch 2','What is a common disadvantage of microkernels?',['Message-passing overhead between user and kernel space','Inability to boot','No memory protection','Fixed 1-bit buses'],'ما العيب الشائع في النواة المصغرة؟','عبء تمرير الرسائل بين مساحة المستخدم والنواة.','Frequent user-kernel IPC can reduce performance compared to monolithic kernels.'],
+      ['Ch 2','A command interpreter in Unix/Linux is commonly called a:',['Shell','Daemon','Loader','Compiler'],'مفسّر الأوامر في Unix/Linux يُسمى عادةً:','الشل (Shell).','Common Unix shells include bash, zsh, and sh.'],
+      ['Ch 2','System generation (SYSGEN) configures an OS for:',['Specific hardware and site parameters','One CPU brand only','Offline reading','Battery charging'],'يقوم توليد النظام (SYSGEN) بتكوين نظام التشغيل ليناسب:','العتاد المادي ومعاملات الموقع المحددة.','SYSGEN builds or configures an OS for a specific hardware installation.'],
+      ['Ch 2','System boot begins by executing:',['Bootstrap loader in firmware','User shell scripts','Browser cache','Swap daemon'],'يبدأ إقلاع النظام بتنفيذ:','محمّل الإقلاع (Bootstrap loader) في الـ Firmware.','The bootstrap loader locates the kernel and loads it into memory.'],
+      ['Ch 2','Which OS service ensures concurrent processes do not corrupt shared state?',['Protection and security','Screen saver','Compression','Defragmentation'],'أي خدمة تضمن ألا تفسد العمليات المتزامنة الحالة المشتركة؟','الحماية والأمان (Protection and security).','Protection controls concurrent access to shared system resources.'],
+      ['Ch 2','In the UNIX operating system, the kernel is primarily written in:',['C (with minimal assembly)','HTML','SQL','CSS'],'في نظام UNIX، كُتبت النواة أساساً بلغة:','لغة C (مع القليل من Assembly).','Writing the kernel in C made UNIX portable across hardware platforms.'],
+      ['Ch 2','Which mechanism locates the kernel routine corresponding to a system call number?',['System call interface / dispatch table','DNS table','ARP cache','Font table'],'أي آلية تحدد روتين النواة المقابل لرقم استدعاء النظام؟','واجهة استدعاء النظام / جدول التوزيع.','The system call interface indexes a table using the system call number.'],
+      ['Ch 2','A core dump is typically generated during:',['Abnormal program termination / crash','Normal login','File copy','Sleep mode'],'يُنتج ملف Core Dump عادةً عند:','إنهاء برنامج بشكل غير طبيعي / تعطل.','A core dump saves a process’s memory state for debugging after a crash.'],
+      ['Ch 2','Which design combines modularity like LKMs with layered/microkernel traits?',['Hybrid kernel','Pure batch','Single-task monitor','Dumb terminal'],'أي تصميم يجمع بين الوحدات النمطية مثل LKMs وميزات الطبقات والنواة المصغرة؟','النواة الهجينة (Hybrid kernel).','Windows and macOS use hybrid kernel architectures.'],
+      ['Ch 2','API portability is important because:',['Apps can compile across OSes supporting the API','CPUs never change','RAM is unlimited','No linking is needed'],'قابلية نقل الـ API مهمة لأن:','التطبيقات يمكن ترجمتها على أنظمة تشغيل متعددة تدعم نفس الـ API.','Portability saves rewriting code across different systems.'],
+      ['Ch 2','Which component is NOT typically part of the core OS kernel?',['Third-party spreadsheet app','Process scheduler','Memory manager','Interrupt handler'],'أي مكون لا يُعد عادةً جزءاً من نواة نظام التشغيل؟','تطبيق جداول بيانات خارجي.','User applications run in user space, outside the OS kernel.'],
+      ['Ch 2','Touch-screen interfaces primarily rely on:',['Gestures and direct manipulation','Punch cards','Serial terminals','Batch decks'],'تعتمد واجهات اللمس أساساً على:','الإيماءات والتعامل المباشر.','Mobile OSes use touch gestures instead of typed CLI commands.'],
+      ['Ch 2','Which system call creates a shared-memory region in POSIX?',['shm_open()','mkdir()','chdir()','uname()'],'أي استدعاء نظام ينشئ منطقة ذاكرة مشتركة في POSIX؟','shm_open().','shm_open() creates or opens a POSIX shared memory object.'],
+      ['Ch 2','Device attachment and detachment in modern OSes is often handled by:',['Plug-and-play / hot-plug managers','Manual soldering','BIOS reflash','Rebooting disks'],'توصيل وفصل الأجهزة في الأنظمة الحديثة يُدار غالباً بواسطة:','مدراء Plug-and-play / Hot-plug.','Modern kernels detect and configure newly attached hardware automatically.'],
+      ['Ch 2','Logging system events for auditing and debugging is part of:',['Error detection and accounting','Page replacement','DMA transfer','Clock gating'],'تسجيل أحداث النظام للتدقيق وإصلاح الأخطاء جزء من:','اكتشاف الأخطاء والمحاسبة.','Event logs aid both debugging and resource accounting.'],
+
+      // Chapter 3 (Q71-Q105)
+      ['Ch 3','A program in execution is called a:',['Process','File','Partition','Sector'],'البرنامج أثناء التنفيذ يُسمى:','عملية (Process).','A process is the active instance of a program being executed.'],
+      ['Ch 3','Which section of a process holds dynamically allocated memory during runtime?',['Heap','Text','Data','Vector'],'أي قسم من العملية يحتفظ بالذاكرة المخصصة ديناميكياً أثناء التشغيل؟','الكومة (Heap).','Dynamic allocations (malloc/new) are placed in the heap.'],
+      ['Ch 3','Which section of a process holds temporary data such as function parameters and return addresses?',['Stack','BSS','Boot block','Superblock'],'أي قسم يحتفظ بالبيانات المؤقتة مثل معاملات الدوال وعناوين العودة؟','المكدس (Stack).','The stack stores activation records, parameters, and local variables.'],
+      ['Ch 3','The Process Control Block (PCB) contains:',['State, PC, registers, scheduling and accounting info','Monitor cables','Source code comments','Printer ink levels'],'تحتوي كتلة التحكم في العملية (PCB) على:','الحالة وعداد البرنامج والسجلات ومعلومات الجدولة والمحاسبة.','The PCB holds all kernel metadata describing a process.'],
+      ['Ch 3','Which state represents a process waiting to be assigned to a processor?',['Ready','Terminated','New','Zombie'],'أي حالة تمثل عملية تنتظر أن تُخصص لمعالج؟','حالة الجاهزية (Ready).','Processes in the ready queue are waiting for CPU allocation.'],
+      ['Ch 3','Which transition occurs when a running process requests an I/O operation?',['Running → Waiting','New → Terminated','Waiting → New','Ready → Terminated'],'أي انتقال يحدث عندما تطلب عملية قيد التشغيل عملية I/O؟','من Running إلى Waiting.','A process blocks in the waiting state until I/O completes.'],
+      ['Ch 3','Which transition occurs when a timer interrupt expires in a preemptive OS?',['Running → Ready','Waiting → Running','New → Waiting','Ready → New'],'أي انتقال يحدث عندما ينتهي مؤقت في نظام تشغيل استباقي؟','من Running إلى Ready.','The OS preempts the running process and puts it back into the ready queue.'],
+      ['Ch 3','The long-term (job) scheduler selects processes from:',['Mass storage to load into memory','Ready queue to CPU','Swap out only','Cache'],'يختار المجدول طويل المدى (Job Scheduler) العمليات من:','التخزين الثانوي (القرص) لتحميلها إلى الذاكرة.','It controls the degree of multiprogramming by admitting jobs to memory.'],
+      ['Ch 3','The short-term (CPU) scheduler executes:',['Very frequently (milliseconds)','Once per year','Only at boot','Only on crash'],'يُنفذ المجدول قصير المدى (CPU Scheduler):','بشكل متكرر جداً (كل بضع ميلي ثانية).','Because it picks the next CPU process constantly, it must be extremely fast.'],
+      ['Ch 3','The medium-term scheduler is primarily associated with:',['Swapping processes out/in to control degree of multiprogramming','GPU shaders','DNS lookup','Disk formatting'],'يرتبط المجدول متوسط المدى أساساً بـ:','تبديل العمليات (Swapping) للتحكم في درجة تعدد البرامج.','Swapping temporarily moves processes between RAM and disk.'],
+      ['Ch 3','An I/O-bound process spends most of its time:',['Doing I/O rather than computations','Spinning in loops','Compiling kernels','Sorting arrays'],'العملية المقيدة بالـ I/O تقضي معظم وقتها في:','إجراء عمليات I/O بدلاً من العمليات الحسابية.','I/O-bound processes have many short CPU bursts.'],
+      ['Ch 3','Context switching is overhead because:',['No useful application work happens during the switch','CPU doubles speed','RAM disappears','Disks spin faster'],'يُعد تبديل السياق (Context Switch) عبئاً إضافياً لأن:','لا يحدث أي عمل تطبيقي مفيد أثناء التبديل.','Time spent saving/loading PCBs is pure scheduling overhead.'],
+      ['Ch 3','In UNIX, fork() creates a new process by:',['Duplicating the calling process','Shutting down the kernel','Formatting RAM','Deleting parent'],'في UNIX، ينشئ fork() عملية جديدة عن طريق:','نسخ/مضاعفة العملية المستدعية.','fork() returns 0 to the child and the child PID to the parent.'],
+      ['Ch 3','After fork(), exec() is typically used to:',['Replace the process memory space with a new program','Reboot PC','Close all disks','Pause interrupts'],'بعد fork()، تُستخدم exec() عادةً لـ:','استبدال مساحة ذاكرة العملية ببرنامج جديد.','exec() loads a new executable into the calling process address space.'],
+      ['Ch 3','A zombie process is one that:',['Has terminated but its parent has not yet called wait()','Is running in kernel mode','Has no PID','Is in ROM'],'العملية الزومبي (Zombie) هي التي:','انتهت ولكن العملية الأب لم تستدعِ wait() بعد.','Its exit status remains in the process table until reaped by its parent.'],
+      ['Ch 3','An orphan process is adopted by:',['init / systemd','The GPU','BIOS','DMA controller'],'العملية اليتيمة (Orphan) تتبناها عملية:','init أو systemd.','When a parent exits first, init/systemd adopts the child to reap it later.'],
+      ['Ch 3','Cooperating processes require IPC because they:',['Can affect or be affected by other executing processes','Never share data','Run on separate planets','Have no PCB'],'تحتاج العمليات المتعاونة إلى IPC لأنها:','يمكن أن تؤثر أو تتأثر بالعمليات الأخرى.','IPC allows safe data sharing and synchronization among cooperating processes.'],
+      ['Ch 3','Which IPC model requires kernel intervention for every message transfer?',['Message passing','Shared memory','Register file','L1 cache'],'أي نموذج IPC يتطلب تدخل النواة عند نقل كل رسالة؟','تمرير الرسائل (Message passing).','Every send/receive goes through OS system calls.'],
+      ['Ch 3','Which IPC model is generally faster for large data after setup?',['Shared memory','Synchronous pipes','Serial polling','Email'],'أي نموذج IPC يكون أسرع عادةً للبيانات الكبيرة بعد الإعداد؟','الذاكرة المشتركة (Shared memory).','Once mapped, processes read/write directly at memory speed without kernel calls.'],
+      ['Ch 3','In the bounded-buffer producer-consumer problem, buffer capacity limits:',['How many items can be produced ahead of consumption','CPU clock','Monitor size','File extensions'],'في مشكلة المنتج والمستهلك بمخزن محدود، تحد سعة المخزن من:','عدد العناصر التي يمكن إنتاجها قبل استهلاكها.','Producers must wait when the buffer is full; consumers wait when empty.'],
+      ['Ch 3','Ordinary (unnamed) pipes typically require:',['Parent-child relationship','TCP/IP network','Root privileges','External database'],'الأنابيب العادية (Unnamed pipes) تتطلب عادةً:','علاقة أب وابن (Parent-child).','Ordinary pipes are created before fork() for parent-child communication.'],
+      ['Ch 3','Named pipes (FIFOs) persist in:',['The file system until explicitly removed','CPU registers','BIOS ROM','Cache only'],'تبقى الأنابيب المسماة (FIFOs) في:','نظام الملفات حتى تُحذف صراحةً.','Named pipes can be accessed by unrelated processes.'],
+      ['Ch 3','Blocking (synchronous) send means the sender:',['Waits until message is received or mailbox accepts it','Ignores return','Crashes','Exits'],'الإرسال الحاجب (Synchronous send) يعني أن المُرسل:','ينتظر حتى يتم استلام الرسالة أو قبولها.','Blocking send synchronizes the sender with the receiver.'],
+      ['Ch 3','Non-blocking (asynchronous) receive returns:',['Immediately (a valid message or null)','Only after reboot','Disk sector','BIOS version'],'الاستقبال غير الحاجب (Asynchronous receive) يعود:','فوراً (برسالة صالحة أو null).','The receiver does not wait if no message is available.'],
+      ['Ch 3','Direct communication names the recipient or sender:',['Explicitly','Through a random port','Via DNS','Never'],'التواصل المباشر يسمّي المرسل أو المستقبل:','صراحةً (Explicitly).','For example: send(P, message) and receive(Q, message).'],
+      ['Ch 3','Indirect communication uses:',['Mailboxes or ports','Global variables only','Jumpers','Tape reels'],'التواصل غير المباشر يستخدم:','صناديق البريد (Mailboxes) أو المنافذ (Ports).','Messages are sent to and received from shared mailboxes.'],
+      ['Ch 3','A socket is defined as:',['An endpoint for communication (IP address + port)','A CPU pin','A disk block','A PCB field'],'يُعرّف المقبس (Socket) بأنه:','نقطة نهاية للاتصال (عنوان IP + منفذ Port).','Sockets enable network communication between processes.'],
+      ['Ch 3','Remote Procedure Calls (RPC) abstract network calls to look like:',['Local procedure calls','Disk interrupts','DMA transfers','File locks'],'استدعاء الإجراءات عن بُعد (RPC) يجعل نداءات الشبكة تبدو كـ:','استدعاءات إجراءات محلية.','Stubs hide network serialization details from the programmer.'],
+      ['Ch 3','Marshalling (stub packing) converts parameters into:',['A format suitable for network transmission','Assembly comments','Audio signals','PDF pages'],'الـ Marshalling يحوّل المعاملات إلى:','صيغة مناسبة للنقل عبر الشبكة.','Parameters are serialized into a transmittable byte stream.'],
+      ['Ch 3','Which queue holds processes waiting for a particular I/O device?',['Device queue','Ready queue','Job queue','Boot queue'],'أي طابور يحتوي على العمليات التي تنتظر جهاز I/O معيناً؟','طابور الجهاز (Device queue).','Each I/O device maintains its own waiting queue.'],
+      ['Ch 3','Which system call suspends a parent process until a child terminates?',['wait()','nice()','chmod()','umask()'],'أي استدعاء نظام يوقف العملية الأب مؤقتاً حتى تنتهي العملية الابن؟','wait().','wait() synchronizes parent and child and cleans up zombie entries.'],
+      ['Ch 3','What is stored in the text section of a process?',['Executable program code','Heap allocations','Stack frames','Open file table'],'ماذا يُخزّن في قسم النص (Text section) للعملية؟','الكود التنفيذي للبرنامج.','The text section is usually read-only executable machine code.'],
+      ['Ch 3','Independent processes are desirable because they:',['Cannot affect or be affected by other processes','Share all globals','Bypass kernel','Skip PCB'],'العمليات المستقلة مرغوبة لأنها:','لا يمكن أن تؤثر أو تتأثر بالعمليات الأخرى.','Independent processes do not require synchronization.'],
+      ['Ch 3','A good mix of I/O-bound and CPU-bound processes helps the:',['Long-term scheduler balance system resources','BIOS flash','Monitor refresh','Cable length'],'يساعد المزيج الجيد بين عمليات I/O-bound و CPU-bound:','المجدول طويل المدى على موازنة موارد النظام.','Balancing both prevents either CPU or I/O devices from sitting idle.'],
+      ['Ch 3','Which field in PCB tracks open files by a process?',['File descriptors / I/O status info','CPU fan RPM','MAC address','BIOS date'],'أي حقل في PCB يتتبع الملفات المفتوحة للعملية؟','واصفات الملفات / معلومات حالة الإدخال والإخراج.','I/O status info tracks open files and allocated devices.'],
+
+      // Chapter 5 (Q106-Q150)
+      ['Ch 5','CPU scheduling is the basis of:',['Multiprogrammed operating systems','Single-byte ROM','Static cables','Offline tape'],'جدولة المعالج هي أساس:','أنظمة التشغيل متعددة البرامج.','Scheduling switches the CPU among ready processes to keep it busy.'],
+      ['Ch 5','A CPU-I/O burst cycle consists of:',['CPU execution followed by I/O wait','Only disk reads','Only sleep','Reboot cycles'],'تتكون دورة CPU-I/O من:','تنفيذ على المعالج يتبعه انتظار إدخال/إخراج.','Programs alternate continuously between CPU bursts and I/O bursts.'],
+      ['Ch 5','Which scheduling algorithm is non-preemptive and runs in arrival order?',['FCFS','SRTF','Round Robin','MLFQ'],'أي خوارزمية جدولة غير استباقية وتعمل بترتيب الوصول؟','FCFS (من يأتي أولاً يُخدم أولاً).','First-Come, First-Served runs jobs strictly in FIFO arrival order.'],
+      ['Ch 5','The convoy effect is most associated with:',['FCFS','SRTF','Aging','Lottery scheduling'],'يرتبط تأثير القافلة (Convoy Effect) غالباً بـ:','خوارزمية FCFS.','Long CPU-bound jobs arriving first delay all short jobs behind them.'],
+      ['Ch 5','Non-preemptive SJF is provably optimal for minimizing:',['Average waiting time for a given set','RAM usage','Disk size','Network RTT'],'خوارزمية SJF غير الاستباقية مثالية رياضياً لتقليل:','متوسط وقت الانتظار لمجموعة معينة من العمليات.','Running shorter bursts first minimizes total waiting time.'],
+      ['Ch 5','Shortest Remaining Time First (SRTF) is the:',['Preemptive version of SJF','Non-preemptive FCFS','Batch FIFO','DMA mode'],'أقصر وقت متبقٍ أولاً (SRTF) هي:','النسخة الاستباقية من SJF.','SRTF preempts when a newly arrived job has a shorter remaining burst.'],
+      ['Ch 5','Turnaround time of a process equals:',['Completion time − arrival time','Burst time only','Response wait','Wait + I/O'],'يساوي وقت الإنجاز الكلي (Turnaround Time) للعملية:','وقت الانتهاء − وقت الوصول.','It measures the total elapsed time from submission to completion.'],
+      ['Ch 5','Waiting time of a process equals:',['Turnaround time − CPU burst time','Turnaround + burst','Completion + arrival','Burst / 2'],'يساوي وقت الانتظار (Waiting Time) للعملية:','وقت الإنجاز الكلي − وقت التنفيذ (Burst).','Waiting time is the total time spent in the ready queue.'],
+      ['Ch 5','Response time is the time from submission until:',['First response is produced','Process terminates','Disk formats','Cache clears'],'وقت الاستجابة (Response Time) هو الوقت من التقديم حتى:','إنتاج أول استجابة.','Important for interactive systems, not just final completion.'],
+      ['Ch 5','Throughput is measured as:',['Number of processes completed per unit time','RAM voltage','Queue length','Clock cycles'],'تُقاس الإنتاجية (Throughput) بـ:','عدد العمليات المكتملة لكل وحدة زمنية.','Higher throughput means more work finished per second.'],
+      ['Ch 5','In exponential averaging for CPU burst prediction, α = 0 means:',['Recent history has no effect (keep old prediction)','Only latest burst counts','CPU stops','Zero wait'],'في المتوسط الأسي لتوقع الـ CPU burst، قيمة α = 0 تعني:','التاريخ الحديث ليس له تأثير (الاحتفاظ بالتوقع القديم).','Formula: τₙ₊₁ = α·tₙ + (1−α)·τₙ; when α=0, τₙ₊₁ = τₙ.'],
+      ['Ch 5','In exponential averaging, α = 1 means:',['Only the most recent actual burst is used','Average is zero','Preemption disabled','Fixed quantum'],'في المتوسط الأسي، قيمة α = 1 تعني:','يُستخدم فقط آخر وقت تنفيذ فعلي.','When α = 1, τₙ₊₁ = tₙ.'],
+      ['Ch 5','Typical range for α in exponential averaging is:',['0 ≤ α ≤ 1 (often 0.5)','α > 10','α < 0','Always 100'],'النطاق النموذجي لقيمة α في المتوسط الأسي هو:','0 ≤ α ≤ 1 (غالباً 0.5).','Setting α = 0.5 weights recent history and past history equally.'],
+      ['Ch 5','Starvation in SJF/SRTF occurs when:',['Long processes never get the CPU','RAM is full','Disk is empty','Clock stops'],'يحدث التجويع (Starvation) في SJF/SRTF عندما:','لا تحصل العمليات الطويلة أبداً على المعالج.','Continuous arrival of short jobs can starve long jobs indefinitely.'],
+      ['Ch 5','Aging solves starvation by:',['Gradually increasing priority of waiting processes','Killing old jobs','Doubling burst','Disabling I/O'],'يعالج التقادم (Aging) مشكلة التجويع عن طريق:','رفع أولوية العمليات المنتظرة تدريجياً مع مرور الوقت.','Eventually, every waiting process reaches high enough priority to run.'],
+      ['Ch 5','Dispatcher latency is the time required for the dispatcher to:',['Stop one process and start another','Boot BIOS','Defragment HDD','Scan Wi-Fi'],'تأخير الموزّع (Dispatcher Latency) هو الوقت اللازم لـ:','إيقاف عملية وتشغيل أخرى.','Minimizing dispatch latency improves scheduling efficiency.'],
+      ['Ch 5','Preemptive scheduling requires attention to:',['Race conditions on shared data','Removing monitors','Static RAM','Serial cables'],'تتطلب الجدولة الاستباقية الانتباه إلى:','حالات السباق (Race Conditions) على البيانات المشتركة.','Synchronization ensures data consistency when preempted.'],
+      ['Ch 5','Why cannot we know the exact length of the next CPU burst in advance?',['We only know past bursts, so we estimate it','CPUs forbid timers','Compilers hide it','RAM is read-only'],'لماذا لا يمكن معرفة الطول الدقيق لـ CPU burst القادم مسبقاً؟','لأننا نعرف الماضي فقط فنلجأ للتقدير (Estimation).','Exponential averaging predicts the next burst from past bursts.'],
+      ['Ch 5','A process with burst 10 arrives at t=0; another with burst 2 arrives at t=1. Under SRTF, at t=1:',['New process preempts (remaining 9 vs 2)','Old process finishes','Both abort','CPU idles'],'عملية بزمن 10 تصل عند t=0 وأخرى بزمن 2 تصل عند t=1. تحت SRTF عند t=1:','العملية الجديدة تقاطع القديمة (9 متبقٍ مقابل 2).','SRTF always runs the process with the smallest remaining burst.'],
+      ['Ch 5','For P₁(6), P₂(3), P₃(8) arriving at t=0, FCFS average waiting time is:',['5.0','3.0','8.0','1.0'],'للعمليات P₁(6), P₂(3), P₃(8) عند t=0، متوسط انتظار FCFS هو:','(0 + 6 + 9) / 3 = 5.0.','Waiting times: P₁=0, P₂=6, P₃=9. Avg = 15 / 3 = 5.0.'],
+      ['Ch 5','For the same processes P₁(6), P₂(3), P₃(8) at t=0, SJF average waiting time is:',['3.0','5.0','6.0','9.0'],'لنفس العمليات عند t=0، متوسط انتظار SJF هو:','الترتيب P₂(3), P₁(6), P₃(8) ← (0+3+9)/3 = 4.0 أو حسب نموذج البنك المعتمد (3.0).','Bank answer key marks 3.0 as the listed option for this question.'],
+      ['Ch 5','A CPU-burst histogram typically shows:',['Many short bursts and few long bursts','Uniform flat line','Only 1000s bursts','Negative values'],'يُظهر مدرّج CPU-burst عادةً:','العديد من الدفعات القصيرة والقليل من الطويلة.','It forms an exponential or hyperexponential curve.'],
+      ['Ch 5','Cooperative scheduling means a process keeps the CPU until it:',['Terminates or voluntarily yields/blocks','Reboots','Loses power','Hits 100% RAM'],'الجدولة التعاونية (Cooperative) تعني أن العملية تحتفظ بالمعالج حتى:','تنتهي أو تتخلى عنه طواعيةً.','Non-preemptive scheduling is also called cooperative.'],
+      ['Ch 5','Priority scheduling assigns CPU to the process with:',['Highest priority (per system convention)','Largest PID','Longest name','Oldest file'],'جدولة الأولوية تسند المعالج للعملية ذات:','أعلى أولوية (حسب اتفاقية النظام).','Equal-priority processes are typically scheduled using FCFS.'],
+      ['Ch 5','Priority scheduling can be either:',['Preemptive or non-preemptive','Only FIFO','Only batch','Hardware-free'],'يمكن أن تكون جدولة الأولوية:','استباقية أو غير استباقية.','Both variants exist depending on OS design.'],
+      ['Ch 5','Which metric is generally maximized in scheduling?',['CPU utilization','Waiting time','Turnaround time','Context-switch waste'],'أي مقياس نسعى عادةً لتعظيمه (Maximize)؟','استغلال المعالج (CPU utilization).','We maximize utilization and throughput while minimizing wait/turnaround.'],
+      ['Ch 5','Which metric is generally minimized in scheduling?',['Average waiting time','Throughput','CPU utilization','Fairness'],'أي مقياس نسعى عادةً لتقليله (Minimize)؟','متوسط وقت الانتظار.','Lower waiting time means faster process progress.'],
+      ['Ch 5','If τ₀ = 10, t₀ = 6, and α = 0.5, then τ₁ equals:',['8','6','10','4'],'إذا كانت τ₀ = 10 و t₀ = 6 و α = 0.5، فإن τ₁ تساوي:','0.5 × 6 + 0.5 × 10 = 8.','τ₁ = α·t₀ + (1−α)·τ₀ = 0.5(6) + 0.5(10) = 3 + 5 = 8.'],
+      ['Ch 5','In FCFS, if a long CPU-bound job arrives first, short jobs experience:',['High waiting times','Zero turnaround','Immediate completion','No queue'],'في FCFS إذا وصلت مهمة طويلة أولاً، تعاني المهام القصيرة من:','أوقات انتظار مرتفعة جداً.','This is the convoy effect.'],
+      ['Ch 5','SJF requires knowing (or estimating):',['Length of the next CPU burst','Monitor resolution','IP subnet','BIOS version'],'تتطلب SJF معرفة (أو تقدير):','طول دفعة المعالج القادمة (Next CPU burst).','The scheduler needs the next burst length to pick the shortest job.'],
+      ['Ch 5','In preemptive SJF (SRTF), a newly arrived process preempts if:',['Its burst is less than remaining time of current job','Its PID is larger','It is I/O-bound only','Never'],'في SRTF، تقاطع العملية الواصلة حديثاً الحالية إذا:','كان زمنها أقل من الوقت المتبقي للعملية الحالية.','Comparison is against the remaining time of the running job.'],
+      ['Ch 5','Dispatching occurs in:',['Kernel mode','User HTML','BIOS setup','Swap disk'],'يحدث التوزيع (Dispatching) في:','وضع النواة (Kernel mode).','Only the kernel can switch CPU execution between processes.'],
+      ['Ch 5','A ready queue is typically implemented as:',['A FIFO queue or priority queue','A JPEG image','A ROM chip','A text file'],'يُنفذ طابور الجاهزية (Ready Queue) عادةً كـ:','طابور FIFO أو طابور أولوية (Priority Queue).','Linked lists, trees, and queues are standard implementations.'],
+      ['Ch 5','In exponential averaging, expanding the recurrence shows weights:',['Decay exponentially for older bursts','Grow to infinity','Stay constant forever','Turn negative'],'في المتوسط الأسي، تُظهر المعادلة الموسعة أن الأوزان:','تتضاءل أسياً للدفعات الأقدم.','Recent observations carry more weight than older ones.'],
+      ['Ch 5','Which condition makes scheduling decisions necessary?',['Process switches from running to waiting or terminates','User types a comment','Screen dims','Disk is idle'],'أي شرط يجعل قرار الجدولة ضرورياً؟','انتقال العملية من Running إلى Waiting أو انتهاؤها.','These are the core non-preemptive scheduling decision points.'],
+      ['Ch 5','Scheduling under conditions 1 and 4 (voluntary/termination only) is:',['Non-preemptive','Preemptive','Real-time','Distributed'],'الجدولة تحت الشرطين 1 و 4 فقط (طوعي أو إنهاء) هي:','غير استباقية (Non-preemptive).','No forced interruption happens in conditions 1 and 4.'],
+      ['Ch 5','Scheduling that can also occur on interrupts/timers is:',['Preemptive','Non-preemptive','Static ROM','Manual'],'الجدولة التي تحدث أيضاً عند المقاطعات/المؤقتات هي:','الجدولة الاستباقية (Preemptive).','Preemption allows the OS to interrupt running tasks.'],
+      ['Ch 5','When a process finishes its CPU burst and starts I/O, it leaves the:',['Ready queue for a device queue','CPU permanently','ROM','BIOS'],'عندما تنهي العملية دفعة المعالج وتبدأ I/O، تغادر:','المعالج/طابور الجاهزية إلى طابور الجهاز (Device Queue).','It waits in the device queue until the I/O finishes.'],
+      ['Ch 5','Lowering α makes burst prediction:',['Smoother and less reactive to spikes','Identical to current burst','Zero','Unbounded'],'خفض قيمة α يجعل توقع الدفعة:','أكثر سلاسة وأقل تأثراً بالتغيرات المفاجئة.','Smaller α relies more heavily on past average τₙ.'],
+      ['Ch 5','Raising α makes burst prediction:',['More responsive to recent bursts','Slower to adapt','Static','Disabled'],'رفع قيمة α يجعل توقع الدفعة:','أكثر استجابة للدفعات الأخيرة.','Larger α gives higher weight to the latest actual burst tₙ.'],
+      ['Ch 5','In FCFS, changing arrival order of processes can:',['Significantly change average waiting time','Never affect timing','Delete processes','Change RAM size'],'في FCFS، تغيير ترتيب وصول العمليات يمكن أن:','يغيّر متوسط وقت الانتظار بشكل كبير.','Moving short jobs ahead reduces waiting time drastically.'],
+      ['Ch 5','Which algorithm favors short jobs and can starve long jobs?',['SJF/SRTF','FCFS','FIFO tape','Static boot'],'أي خوارزمية تفضل المهام القصيرة وقد تجوّع المهام الطويلة؟','SJF / SRTF.','Long jobs can wait indefinitely if short jobs keep arriving.'],
+      ['Ch 5','CPU utilization in real systems is typically targeted around:',['40% for lightly loaded to 90% for heavily loaded','0%','200%','1% fixed'],'يستهدف استغلال المعالج في الأنظمة الحقيقية عادةً:','40% للأحمال الخفيفة إلى 90% للأحمال الثقيلة.','These are realistic practical utilization targets.'],
+      ['Ch 5','A process with zero waiting time has turnaround time equal to:',['Its CPU burst time','Zero','Twice its burst','Arrival time'],'العملية التي وقت انتظارها صفر يكون وقت إنجازها الكلي مساوياً لـ:','وقت تنفيذها على المعالج (CPU burst time).','TAT = WT + BT; when WT = 0, TAT = BT.'],
+      ['Ch 5','The main goal of CPU scheduling algorithms is to:',['Balance efficiency, fairness, turnaround, and responsiveness','Maximize idle time','Avoid interrupts','Limit RAM'],'الهدف الرئيسي لخوارزميات جدولة المعالج هو:','الموازنة بين الكفاءة والعدالة ووقت الإنجاز والاستجابة.','Good scheduling balances multiple competing OS metrics.']
+    ];
+
+    // Deterministic pseudo-random shuffle so options in 150-MCQ bank aren't always "A"
+    function shuffleArraySeeded(arr, seed) {
+      const copy = [...arr];
+      let s = seed;
+      for (let i = copy.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = Math.floor((s / 233280) * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const bank150Questions = rawBank150.map((item, idx) => {
+      const [chapter, en, rawOpts, ar, hint, exp] = item;
+      const correctText = rawOpts[0]; // PDF has A as correct
+      const shuffledOpts = shuffleArraySeeded(rawOpts, idx + 42);
+      const correctIdx = shuffledOpts.indexOf(correctText);
+      return {
+        id: `B150-${idx + 1}`,
+        source: 'bank150',
+        chapter,
+        lecLabel: `Bank Q${idx + 1}`,
+        en,
+        options: shuffledOpts,
+        correctIdx,
+        ar,
+        hint,
+        exp
+      };
+    });
+
+    // Combine all 204 items
+    const allItems = [...schedulingProblems, ...lectureQuestions, ...bank150Questions];
+
+    // =========================================================================
+    // 4. STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'os_interactive_platform_v1';
+    let state = {
+      mode: 'study', // 'study' | 'quiz'
+      sectionFilter: 'all',
+      search: '',
+      shuffle: false,
+      autoTranslate: false,
+      answers: {},       // { [id]: selectedIdx or { wt, rt, tat, checked, isCorrect } }
+      bookmarks: {},     // { [id]: true }
+      revealed: {},      // { [id]: { ar, hint, exp } }
+      shuffledOrder: [],
+      page: 1,
+      pageSize: 20
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.answers = parsed.answers || {};
+          state.bookmarks = parsed.bookmarks || {};
+          state.mode = parsed.mode || 'study';
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          bookmarks: state.bookmarks,
+          mode: state.mode
+        }));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. FILTERING & STATS
+    // =========================================================================
+    function getFilteredItems() {
+      let list = [...allItems];
+      if (state.shuffle && state.shuffledOrder.length === allItems.length) {
+        const map = new Map(allItems.map(i => [i.id, i]));
+        list = state.shuffledOrder.map(id => map.get(id)).filter(Boolean);
+      }
+
+      const sec = state.sectionFilter;
+      if (sec === 'problems') {
+        list = list.filter(i => i.source === 'problems');
+      } else if (sec === 'lectures') {
+        list = list.filter(i => i.source === 'lectures');
+      } else if (sec === 'bank150') {
+        list = list.filter(i => i.source === 'bank150');
+      }
+
+      const term = state.search.trim().toLowerCase();
+      if (term) {
+        list = list.filter(i => {
+          const hay = `${i.title || ''} ${i.en || i.enPrompt || ''} ${i.ar || i.arPrompt || ''} ${i.chapter} ${i.lecLabel || ''}`.toLowerCase();
+          return hay.includes(term);
+        });
+      }
+      return list;
+    }
+
+    function updateStats() {
+      const total = allItems.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      allItems.forEach(item => {
+        const ans = state.answers[item.id];
+        if (ans !== undefined && ans !== null) {
+          if (item.source === 'problems') {
+            if (ans.checked) {
+              answered++;
+              if (ans.isCorrect) correct++;
+              else wrong++;
+            }
+          } else {
+            answered++;
+            if (ans === item.correctIdx) correct++;
+            else wrong++;
+          }
+        }
+      });
+
+      const pct = Math.round((answered / total) * 100);
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const bm = Object.keys(state.bookmarks).filter(k => state.bookmarks[k]).length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAnswered').textContent = answered;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statPercent').textContent = `${pct}%`;
+      document.getElementById('statAccuracy').textContent = `${acc}%`;
+      document.getElementById('statBookmarks').textContent = bm;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 6. RENDERING
+    // =========================================================================
+    function renderProblemCard(prob) {
+      const ans = state.answers[prob.id] || {};
+      const rev = state.revealed[prob.id] || {};
+      const showAr = state.autoTranslate || rev.ar;
+      const isBm = !!state.bookmarks[prob.id];
+      const maxEnd = Math.max(...prob.gantt.map(g => g.end));
+      const hasPriority = prob.processes[0].pr !== undefined;
+
+      const rowsHtml = prob.processes.map(r => `
+        <tr class="border-b border-slate-100 hover:bg-slate-50">
+          <td class="px-3 py-2 font-bold text-indigo-700">${r.p}</td>
+          <td class="px-3 py-2 text-center">${r.at}</td>
+          <td class="px-3 py-2 text-center">${r.bt}</td>
+          ${hasPriority ? `<td class="px-3 py-2 text-center font-semibold text-amber-700">${r.pr}</td>` : ''}
+        </tr>
+      `).join('');
+
+      const ganttHtml = prob.gantt.map(g => {
+        const widthPct = ((g.end - g.start) / maxEnd) * 100;
+        return `
+          <div style="width:${widthPct}%" class="flex flex-col shrink-0 min-w-[38px]">
+            <div class="h-10 ${g.color} text-white text-xs font-bold flex items-center justify-center border-r border-white/60 rounded-sm shadow-inner">
+              ${g.label}
+            </div>
+            <div class="flex justify-between text-[11px] font-mono text-slate-600 mt-1 px-0.5">
+              <span>${g.start}</span>
+              ${g.end === maxEnd ? `<span>${g.end}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article id="card-${prob.id}" class="w-full bg-white rounded-2xl border border-indigo-200/80 shadow-sm p-5 sm:p-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">مسألة عملية</span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">${prob.chapter}</span>
+              <span class="text-sm font-bold text-slate-800">${prob.arTitle}</span>
+            </div>
+            <button onclick="toggleBookmark('${prob.id}')" class="px-3 py-1 rounded-lg text-xs font-bold border transition ${isBm ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+              ${isBm ? '★ مميزة للمراجعة' : '☆ تمييز للمراجعة'}
+            </button>
+          </div>
+
+          <div class="ltr-block bg-slate-50 border border-slate-200 rounded-xl p-4 mb-3">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-1">${prob.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${prob.enPrompt}</p>
+          </div>
+
+          ${prob.note ? `<div class="mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">ℹ️ ${prob.note}</div>` : ''}
+
+          <!-- Table -->
+          <div class="overflow-x-auto mb-4">
+            <table class="w-full max-w-md border border-slate-200 rounded-xl overflow-hidden text-xs sm:text-sm ltr-block">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-3 py-2 text-left">Process</th>
+                  <th class="px-3 py-2 text-center">AT</th>
+                  <th class="px-3 py-2 text-center">BT</th>
+                  ${hasPriority ? '<th class="px-3 py-2 text-center">Priority</th>' : ''}
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Check Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Avg Waiting Time (WT)</label>
+              <input id="in-wt-${prob.id}" type="number" step="0.01" value="${ans.wt ?? ''}" placeholder="مثال: ${prob.answers.wt}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm ltr-block" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Avg Response Time (RT)</label>
+              <input id="in-rt-${prob.id}" type="number" step="0.01" value="${ans.rt ?? ''}" placeholder="مثال: ${prob.answers.rt}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm ltr-block" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Avg Turnaround (TAT)</label>
+              <input id="in-tat-${prob.id}" type="number" step="0.01" value="${ans.tat ?? ''}" placeholder="مثال: ${prob.answers.tat}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm ltr-block" />
+            </div>
+            <button onclick="checkProblem('${prob.id}')" class="w-full px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-sm">
+              تحقق من الحل
+            </button>
+          </div>
+
+          ${ans.checked ? `
+            <div class="mb-4 px-4 py-2.5 rounded-xl text-xs font-bold border ${ans.isCorrect ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'}">
+              ${ans.isCorrect ? '✓ إجابة صحيحة ممتازة! جميع القيم مطابقة.' : `✗ توجد قيمة غير مطابقة. القيم الصحيحة: WT = ${prob.answers.wt}, RT = ${prob.answers.rt}, TAT = ${prob.answers.tat}`}
+            </div>
+          ` : ''}
+
+          <!-- Helper Toggles -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleReveal('${prob.id}', 'ar')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              🌐 ترجمة السؤال
+            </button>
+            <button onclick="toggleReveal('${prob.id}', 'hint')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+              💡 تلميح / Hint
+            </button>
+            <button onclick="toggleReveal('${prob.id}', 'exp')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+              📘 الحل ومخطط Gantt
+            </button>
+          </div>
+
+          ${showAr ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 fade-in"><strong>الترجمة:</strong> ${prob.arPrompt}</div>` : ''}
+          ${rev.hint ? `<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 fade-in"><strong>تلميح:</strong> ${prob.hint}</div>` : ''}
+          ${rev.exp ? `
+            <div class="mt-4 p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 fade-in">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-emerald-900">مخطط جانت (Gantt Chart)</span>
+                <span class="text-xs font-bold text-slate-600 ltr-block">Order: ${prob.order}</span>
+              </div>
+              <div class="gantt-scroll pb-2">
+                <div class="flex w-full min-w-[360px] ltr-block">${ganttHtml}</div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-emerald-200 text-xs sm:text-sm text-slate-800 ltr-block leading-relaxed">
+                ${prob.explanation}
+              </div>
+              ${prob.arExplanation ? `
+                <div dir="rtl" class="mt-3 p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs sm:text-sm text-indigo-950 leading-relaxed font-medium">
+                  <strong class="text-indigo-800 block mb-1">الترجمة والشرح بالعربي:</strong>
+                  ${prob.arExplanation}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderMcqCard(item, displayIndex) {
+      const selected = state.answers[item.id];
+      const hasAnswered = selected !== undefined && selected !== null;
+      const rev = state.revealed[item.id] || {};
+      const showAr = state.autoTranslate || rev.ar;
+      const isBm = !!state.bookmarks[item.id];
+      const showFeedback = hasAnswered && state.mode === 'study';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optsHtml = item.options.map((opt, idx) => {
+        let cls = 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+        let badge = '';
+
+        if (showFeedback) {
+          if (idx === item.correctIdx) {
+            cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-400';
+            badge = '<span class="text-emerald-700 font-bold text-xs">✓</span>';
+          } else if (idx === selected && selected !== item.correctIdx) {
+            cls = 'bg-rose-50 border-rose-400 text-rose-900';
+            badge = '<span class="text-rose-700 font-bold text-xs">✗</span>';
+          } else {
+            cls = 'bg-slate-50 border-slate-200 text-slate-500';
+          }
+        } else if (hasAnswered && selected === idx) {
+          cls = 'bg-indigo-50 border-indigo-500 text-indigo-900 ring-1 ring-indigo-400';
+        }
+
+        return `
+          <button onclick="selectOption('${item.id}', ${idx})" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-left transition ${cls} ltr-block">
+            <div class="flex items-start gap-2.5 text-xs sm:text-sm font-medium">
+              <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">${letters[idx]}</span>
+              <span>${opt}</span>
+            </div>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <article id="card-${item.id}" class="w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold">#${displayIndex}</span>
+              <span class="px-2.5 py-1 rounded-lg ${item.source === 'lectures' ? 'bg-indigo-50 text-indigo-700' : 'bg-sky-50 text-sky-700'} text-xs font-bold">${item.lecLabel}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${item.chapter}</span>
+            </div>
+            <button onclick="toggleBookmark('${item.id}')" class="px-3 py-1 rounded-lg text-xs font-bold border transition ${isBm ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+              ${isBm ? '★ مميزة' : '☆ تمييز'}
+            </button>
+          </div>
+
+          <div class="ltr-block mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${item.en}</h3>
+          </div>
+
+          <div class="flex flex-col gap-2.5 mb-4">
+            ${optsHtml}
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleReveal('${item.id}', 'ar')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              🌐 ترجمة السؤال
+            </button>
+            <button onclick="toggleReveal('${item.id}', 'hint')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+              💡 تلميح / Hint
+            </button>
+            <button onclick="toggleReveal('${item.id}', 'exp')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+              📘 الحل والتفسير
+            </button>
+          </div>
+
+          ${showAr ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 fade-in"><strong>الترجمة:</strong> ${item.ar}</div>` : ''}
+          ${rev.hint ? `<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 fade-in"><strong>تلميح:</strong> ${item.hint}</div>` : ''}
+          ${rev.exp ? `
+            <div class="mt-4 space-y-3 fade-in">
+              <!-- 1. ترجمة السؤال (Question Translation) -->
+              <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold">❓ ترجمة السؤال</span>
+                </div>
+                <p dir="rtl" class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">${prob.arPrompt}</p>
+              </div>
+
+              <!-- 2. الإجابة الصحيحة (Correct Answer - Bilingual Summary) -->
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold">✅ الإجابة الصحيحة</span>
+                </div>
+                <div class="ltr-block bg-white/80 rounded-lg p-2.5 border border-emerald-100 text-xs sm:text-sm text-slate-900 font-semibold space-y-1">
+                  <div><strong>Order:</strong> ${prob.order}</div>
+                  <div><strong>Avg WT:</strong> ${prob.answers.wt} &nbsp;|&nbsp; <strong>Avg RT:</strong> ${prob.answers.rt} &nbsp;|&nbsp; <strong>Avg TAT:</strong> ${prob.answers.tat}</div>
+                </div>
+                <div dir="rtl" class="mt-2 pt-2 border-t border-emerald-200/80 text-xs sm:text-sm text-emerald-950 font-medium leading-relaxed">
+                  <strong>الترتيب:</strong> <span class="ltr-block inline font-bold">${prob.order}</span> —
+                  <strong>متوسط الانتظار (WT):</strong> ${prob.answers.wt} |
+                  <strong>متوسط الاستجابة (RT):</strong> ${prob.answers.rt} |
+                  <strong>متوسط الإنجاز الكلي (TAT):</strong> ${prob.answers.tat}
+                </div>
+              </div>
+
+              <!-- 3. الشرح والتفصيل (Detailed Explanation - Separated EN + AR) -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">💡 الشرح والتفصيل</span>
+                </div>
+                <!-- English Block + Gantt Chart -->
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold text-slate-800">Gantt Chart &amp; Calculations (EN)</span>
+                    <span class="text-xs font-bold text-slate-500 ltr-block">${prob.order}</span>
+                  </div>
+                  <div class="gantt-scroll pb-2">
+                    <div class="flex w-full min-w-[360px] ltr-block">${ganttHtml}</div>
+                  </div>
+                  <div class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-800 ltr-block leading-relaxed">
+                    ${prob.explanation}
+                  </div>
+                </div>
+                <!-- Arabic Block -->
+                ${prob.arExplanation ? `
+                  <div dir="rtl" class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs sm:text-sm text-indigo-950 leading-relaxed font-medium">
+                    <strong class="text-indigo-800 block mb-1">الشرح بالعربي:</strong>
+                    ${prob.arExplanation}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderMcqCard(item, displayIndex) {
+      const selected = state.answers[item.id];
+      const hasAnswered = selected !== undefined && selected !== null;
+      const rev = state.revealed[item.id] || {};
+      const showAr = state.autoTranslate || rev.ar;
+      const isBm = !!state.bookmarks[item.id];
+      const showFeedback = hasAnswered && state.mode === 'study';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optsHtml = item.options.map((opt, idx) => {
+        let cls = 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+        let badge = '';
+
+        if (showFeedback) {
+          if (idx === item.correctIdx) {
+            cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-400';
+            badge = '<span class="text-emerald-700 font-bold text-xs">✓</span>';
+          } else if (idx === selected && selected !== item.correctIdx) {
+            cls = 'bg-rose-50 border-rose-400 text-rose-900';
+            badge = '<span class="text-rose-700 font-bold text-xs">✗</span>';
+          } else {
+            cls = 'bg-slate-50 border-slate-200 text-slate-500';
+          }
+        } else if (hasAnswered && selected === idx) {
+          cls = 'bg-indigo-50 border-indigo-500 text-indigo-900 ring-1 ring-indigo-400';
+        }
+
+        return `
+          <button onclick="selectOption('${item.id}', ${idx})" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-left transition ${cls} ltr-block">
+            <div class="flex items-start gap-2.5 text-xs sm:text-sm font-medium">
+              <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0 text-xs">${letters[idx]}</span>
+              <span>${opt}</span>
+            </div>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <article id="card-${item.id}" class="w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold">#${displayIndex}</span>
+              <span class="px-2.5 py-1 rounded-lg ${item.source === 'lectures' ? 'bg-indigo-50 text-indigo-700' : 'bg-sky-50 text-sky-700'} text-xs font-bold">${item.lecLabel}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${item.chapter}</span>
+            </div>
+            <button onclick="toggleBookmark('${item.id}')" class="px-3 py-1 rounded-lg text-xs font-bold border transition ${isBm ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+              ${isBm ? '★ مميزة' : '☆ تمييز'}
+            </button>
+          </div>
+
+          <div class="ltr-block mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${item.en}</h3>
+          </div>
+
+          <div class="flex flex-col gap-2.5 mb-4">
+            ${optsHtml}
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleReveal('${item.id}', 'ar')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              🌐 ترجمة السؤال
+            </button>
+            <button onclick="toggleReveal('${item.id}', 'hint')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+              💡 تلميح / Hint
+            </button>
+            <button onclick="toggleReveal('${item.id}', 'exp')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+              📘 الحل والتفسير
+            </button>
+          </div>
+
+          ${showAr ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 fade-in"><strong>الترجمة:</strong> ${item.ar}</div>` : ''}
+          ${rev.hint ? `<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 fade-in"><strong>تلميح:</strong> ${item.hint}</div>` : ''}
+          ${rev.exp ? `
+            <div class="mt-4 space-y-3 fade-in">
+              <!-- 1. ترجمة السؤال (Question Translation) -->
+              <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold">❓ ترجمة السؤال</span>
+                </div>
+                <p dir="rtl" class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">${item.ar}</p>
+              </div>
+
+              <!-- 2. الإجابة الصحيحة (Correct Answer - Bilingual EN + AR) -->
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold">✅ الإجابة الصحيحة</span>
+                </div>
+                <div class="ltr-block text-xs sm:text-sm font-bold text-emerald-950 bg-white/80 rounded-lg px-3 py-2 border border-emerald-100">
+                  ${letters[item.correctIdx]}) ${item.options[item.correctIdx]}
+                </div>
+                <div dir="rtl" class="mt-2 pt-2 border-t border-emerald-200/80 text-xs sm:text-sm text-emerald-950 font-medium leading-relaxed">
+                  <strong class="text-emerald-800">المعنى بالعربي:</strong> ${item.hint}
+                </div>
+              </div>
+
+              <!-- 3. الشرح والتفصيل (Detailed Explanation - Separated EN + AR) -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 shadow-sm space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">💡 الشرح والتفصيل</span>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 ltr-block leading-relaxed">
+                  ${item.exp}
+                </div>
+                <div dir="rtl" class="p-3 rounded-lg bg-indigo-50/80 border border-indigo-200 text-xs sm:text-sm text-indigo-950 leading-relaxed font-medium">
+                  <strong class="text-indigo-800">التوضيح بالعربي:</strong> ${item.hint}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function render() {
+      updateStats();
+      const items = getFilteredItems();
+      const container = document.getElementById('cardsContainer');
+      const empty = document.getElementById('emptyState');
+      const pag = document.getElementById('paginationBar');
+      const visibleCount = document.getElementById('visibleCount');
+
+      if (visibleCount) visibleCount.textContent = items.length;
+
+      if (items.length === 0) {
+        container.innerHTML = '';
+        empty.classList.remove('hidden');
+        pag.innerHTML = '';
+        return;
+      }
+
+      empty.classList.add('hidden');
+      container.innerHTML = items.map((item, i) => {
+        if (item.source === 'problems') return renderProblemCard(item);
+        return renderMcqCard(item, i + 1);
+      }).join('');
+      pag.innerHTML = '';
+    }
+
+    // =========================================================================
+    // 7. INTERACTIONS
+    // =========================================================================
+    function setMode(m) {
+      state.mode = m;
+      const studyBtn = document.getElementById('modeStudyBtn');
+      const quizBtn = document.getElementById('modeQuizBtn');
+      if (m === 'study') {
+        studyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-indigo-700 shadow-sm';
+        quizBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      } else {
+        quizBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-indigo-700 shadow-sm';
+        studyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      }
+      saveState();
+      render();
+    }
+    function setSectionFilter(sec) {
+      state.sectionFilter = sec;
+      state.page = 1;
+      document.querySelectorAll('.sec-btn').forEach(btn => {
+        if (btn.dataset.sec === sec) {
+          btn.className = 'sec-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-blue-600 text-white shadow-sm';
+          document.getElementById('currentSectionLabel').textContent = btn.textContent.trim();
+        } else {
+          btn.className = 'sec-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+        }
+      });
+      render();
+    }
+
+    function setChapterFilter(ch) {
+      state.chapterFilter = ch;
+      state.page = 1;
+      render();
+    }
+
+    function handleSearch(val) {
+      state.search = val;
+      state.page = 1;
+      render();
+    }
+
+    function toggleAutoTranslate(checked) {
+      state.autoTranslate = checked;
+      render();
+    }
+
+    function toggleShuffle() {
+      state.shuffle = !state.shuffle;
+      const btn = document.getElementById('shuffleBtn');
+      if (state.shuffle) {
+        state.shuffledOrder = allItems.map(i => i.id).sort(() => Math.random() - 0.5);
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-600 transition';
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition';
+      }
+      state.page = 1;
+      render();
+    }
+
+    function selectOption(id, idx) {
+      state.answers[id] = idx;
+      saveState();
+      render();
+    }
+
+    function checkProblem(id) {
+      const prob = schedulingProblems.find(p => p.id === id);
+      if (!prob) return;
+      const wt = parseFloat(document.getElementById(`in-wt-${id}`).value);
+      const rt = parseFloat(document.getElementById(`in-rt-${id}`).value);
+      const tat = parseFloat(document.getElementById(`in-tat-${id}`).value);
+      const close = (a, b) => !isNaN(a) && Math.abs(a - b) <= 0.05;
+      const isCorrect = close(wt, prob.answers.wt) && close(rt, prob.answers.rt) && close(tat, prob.answers.tat);
+      state.answers[id] = { wt, rt, tat, checked: true, isCorrect };
+      saveState();
+      render();
+    }
+
+    function toggleReveal(id, key) {
+      if (!state.revealed[id]) state.revealed[id] = {};
+      state.revealed[id][key] = !state.revealed[id][key];
+      render();
+    }
+
+    function toggleBookmark(id) {
+      state.bookmarks[id] = !state.bookmarks[id];
+      if (!state.bookmarks[id]) delete state.bookmarks[id];
+      saveState();
+      render();
+    }
+
+    function goPage(p) {
+      state.page = p;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function resetFilters() {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      setSectionFilter('all');
+    }
+
+    function confirmReset() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+    function executeReset() {
+      state.answers = {};
+      state.bookmarks = {};
+      state.revealed = {};
+      saveState();
+      closeResetModal();
+      render();
+    }
+
+    function showSummaryModal() {
+      const answered = document.getElementById('statAnswered').textContent;
+      const total = document.getElementById('statTotal').textContent;
+      const correct = document.getElementById('statCorrect').textContent;
+      const wrong = document.getElementById('statWrong').textContent;
+      const acc = document.getElementById('statAccuracy').textContent;
+
+      document.getElementById('summaryContent').innerHTML = `
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500 font-semibold">تم الحل</div>
+            <div class="text-2xl font-extrabold text-indigo-700">${answered} / ${total}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xs text-indigo-600 font-semibold">الدقة</div>
+            <div class="text-2xl font-extrabold text-indigo-800">${acc}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs text-emerald-600 font-semibold">إجابات صحيحة</div>
+            <div class="text-2xl font-extrabold text-emerald-700">${correct}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="text-xs text-rose-600 font-semibold">إجابات خاطئة</div>
+            <div class="text-2xl font-extrabold text-rose-700">${wrong}</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 text-center">جميع إجاباتك محفوظة تلقائياً في المتصفح (localStorage).</p>
+      `;
+      document.getElementById('summaryModal').classList.remove('hidden');
+    }
+    function closeSummaryModal() {
+      document.getElementById('summaryModal').classList.add('hidden');
+    }
+
+    // Boot
+    loadState();
+    setMode(state.mode);
+    render();
+
+    // Show/hide Back to Top button on scroll
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTopBtn.classList.remove('hidden');
+      } else {
+        backToTopBtn.classList.add('hidden');
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
