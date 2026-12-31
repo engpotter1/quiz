@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Zoology — منصة بنك الأسئلة التفاعلية (354 سؤال)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ef;
+      --primary: #0f4c5c;
+      --primary-2: #1d4ed8;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-border: #3b82f6;
+      --blue-text: #1e40af;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --amber-text: #92400e;
+      --violet-bg: #f5f3ff;
+      --violet-border: #8b5cf6;
+      --violet-text: #5b21b6;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-2: #2563eb;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.14);
+      --ok-bg: rgba(16, 185, 129, 0.15);
+      --ok-border: #10b981;
+      --ok-text: #6ee7b7;
+      --err-bg: rgba(239, 68, 68, 0.15);
+      --err-border: #ef4444;
+      --err-text: #fca5a5;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --blue-border: #60a5fa;
+      --blue-text: #93c5fd;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: #f59e0b;
+      --amber-text: #fcd34d;
+      --violet-bg: rgba(139, 92, 246, 0.15);
+      --violet-border: #a78bfa;
+      --violet-text: #c4b5fd;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Strictly non-sticky header */
+    header {
+      position: static;
+      background: linear-gradient(135deg, #0f4c5c 0%, #16325b 100%);
+      color: #ffffff;
+      padding: 26px 18px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    html[data-theme="dark"] header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f3a4a 100%);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+    }
+
+    .header-sub {
+      margin: 6px 0 0;
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 22px auto 80px;
+      padding: 0 16px;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--primary-2);
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: var(--primary-2);
+      color: #ffffff;
+      border-color: var(--primary-2);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    html[data-theme="dark"] .btn-gold {
+      color: #0f172a;
+    }
+
+    .btn-danger {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .stats-bar strong { color: var(--text); }
+
+    .exam-panel, .mistakes-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .exam-panel { border: 2px solid var(--primary-2); }
+    .mistakes-panel { border: 2px solid var(--err-border); }
+    .exam-panel.show, .mistakes-panel.show { display: block; }
+
+    .timer-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-family: "Inter", monospace;
+      direction: ltr;
+    }
+
+    .exam-result {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .exam-result.show { display: block; }
+
+    .mistake-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--err-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Continuous Vertical Scroll Feed */
+    #feed {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .q-en {
+      direction: ltr;
+      text-align: left;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      unicode-bidi: isolate;
+      margin-bottom: 12px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      direction: ltr;
+      text-align: left;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      direction: ltr;
+      unicode-bidi: isolate;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .essay-answer-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-left: 4px solid var(--ok-border);
+      direction: ltr;
+      text-align: left;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    .essay-answer-box.show { display: block; }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-right: 4px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hint-box.show { display: block; }
+
+    /* Manual-Only Color-Coded 4-Section Explanation Card */
+    .exp-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .exp-panel.show {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .exp-card {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+    }
+
+    .exp-card-title {
+      font-weight: 800;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .exp-blue {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+      border-right: 4px solid var(--blue-border);
+    }
+    .exp-blue .exp-card-title { color: var(--blue-text); }
+
+    .exp-green {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      border-right: 4px solid var(--ok-border);
+    }
+    .exp-green .exp-card-title { color: var(--ok-text); }
+
+    .exp-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      border-right: 4px solid var(--amber-border);
+    }
+    .exp-amber .exp-card-title { color: var(--amber-text); }
+
+    .exp-violet {
+      background: var(--violet-bg);
+      border-color: var(--violet-border);
+      border-right: 4px solid var(--violet-border);
+    }
+    .exp-violet .exp-card-title { color: var(--violet-text); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 class="header-title">General Zoology — منصة بنك الأسئلة التفاعلية (354 سؤال)</h1>
+        <p class="header-sub">Final Bank (25 MCQ + 26 T/F + 3 مقالي) + P2 Bank (200 MCQ + 100 T/F) — تمرير مستمر بدون ترقيم صفحات</p>
+      </div>
+      <div class="row">
+        <button id="modePracticeBtn" type="button" class="active">وضع التدريب</button>
+        <button id="modeExamBtn" type="button">وضع الامتحان المؤقت</button>
+        <button id="themeBtn" type="button">الوضع الليلي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-panel" aria-label="أدوات التصفية">
+      <div class="row" id="filterRow">
+        <button type="button" class="active" data-filter="ALL">الكل (354)</button>
+        <button type="button" data-filter="P2_MCQ_1_50">MCQ 1–50</button>
+        <button type="button" data-filter="P2_MCQ_51_100">MCQ 51–100</button>
+        <button type="button" data-filter="P2_MCQ_101_150">MCQ 101–150</button>
+        <button type="button" data-filter="P2_MCQ_151_200">MCQ 151–200</button>
+        <button type="button" data-filter="FB_MCQ">Final Bank MCQ (25)</button>
+        <button type="button" data-filter="P2_TF_1_50">T/F 1–50 (Q201–250)</button>
+        <button type="button" data-filter="P2_TF_51_100">T/F 51–100 (Q251–300)</button>
+        <button type="button" data-filter="FB_TF">T/F Final (26)</button>
+        <button type="button" data-filter="FB_ESSAY">مقالي Essay (3)</button>
+        <button type="button" data-filter="BOOKMARKS">⭐ المحفوظة (<span id="bmBadge">0</span>)</button>
+        <button type="button" data-filter="MISTAKES">الأخطاء (<span id="mkBadge">0</span>)</button>
+      </div>
+
+      <div class="row">
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث بكلمة إنجليزية أو عربية أو رقم سؤال..." />
+        <button id="finishTrainingBtn" type="button" class="btn-gold">✅ إنهاء التدريب وعرض الأخطاء</button>
+        <button id="resetBtn" type="button" class="btn-danger">إعادة ضبط</button>
+      </div>
+
+      <div class="stats-bar">
+        <span>المعروض: <strong id="statShown">0</strong></span>
+        <span>تمت الإجابة: <strong id="statAnswered">0</strong></span>
+        <span>صحيح: <strong id="statCorrect">0</strong></span>
+        <span>أخطاء: <strong id="statMistakes">0</strong></span>
+        <span>محفوظ: <strong id="statBookmarks">0</strong></span>
+      </div>
+    </section>
+
+    <section id="examPanel" class="exam-panel" aria-label="الامتحان المؤقت">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <h2 style="margin:0;font-size:18px;font-weight:800;">وضع الامتحان المؤقت (50 سؤالاً عشوائياً — 60 دقيقة)</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:13.5px;">يتم تصحيح الأسئلة وعرض سجل الأخطاء عند تسليم الامتحان أو انتهاء الوقت.</p>
+        </div>
+        <div class="row">
+          <span id="examTimer" class="timer-pill">60:00</span>
+          <button id="startExamBtn" type="button" class="active">بدء امتحان جديد</button>
+          <button id="submitExamBtn" type="button" class="btn-gold">تسليم الامتحان</button>
+        </div>
+      </div>
+      <div id="examResult" class="exam-result"></div>
+    </section>
+
+    <section id="mistakesPanel" class="mistakes-panel" aria-label="الأخطاء المجمّعة">
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:12px;">
+        <h2 style="margin:0;color:var(--err-text);font-size:18px;font-weight:800;">سجل الأخطاء المجمّعة (<span id="mistakesCountTitle">0</span>)</h2>
+        <div class="row">
+          <button id="retryMistakesBtn" type="button" class="active">🔁 إعادة محاولة الأخطاء فقط</button>
+          <button id="closeMistakesBtn" type="button">إغلاق</button>
+        </div>
+      </div>
+      <div id="mistakesList"></div>
+    </section>
+
+    <section id="feed" aria-label="قائمة الأسئلة"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "gen_zoology_354_v1";
+
+      const STOP_WORDS = new Set([
+        "the","a","an","of","in","on","at","to","for","is","are","was","were","be","been",
+        "which","what","who","how","why","when","where","and","or","not","by","from","with",
+        "as","it","this","that","into","used","called","following","does","do","did","has",
+        "have","had","can","could","most","many","some","all","only","than","between","from",
+        "best","describes","typically","usually","generally","mainly","primarily","found"
+      ]);
+
+      function extractKeywords(text, limit) {
+        const clean = String(text || "")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/^[A-Da-d]\s*[).]\s*/, "")
+          .replace(/^\d+\.\s*/, "")
+          .replace(/[()[\]{}.,:;!?/\\'"`•–—=<>+-]/g, " ")
+          .toLowerCase();
+        const words = clean.split(/\s+/).filter(w => w.length > 2 && !STOP_WORDS.has(w));
+        const out = [];
+        for (const w of words) {
+          if (!out.includes(w)) out.push(w);
+          if (out.length >= (limit || 2)) break;
+        }
+        return out;
+      }
+
+      /**
+       * Smart Keyword-Linking Hint generator (never outputs "undefined").
+       */
+      function buildSmartHint(q) {
+        const qKeys = extractKeywords(q.qEn, 2);
+        let ansSource = "";
+        if (q.type === "MCQ") {
+          ansSource = q.options[q.answer] || "";
+        } else if (q.type === "TF") {
+          ansSource = q.answer === 0 ? "True صح / عبارة صحيحة" : "False خطأ / عبارة خاطئة";
+        } else {
+          ansSource = q.modelAnswer || q.qEn;
+        }
+        const aKeys = extractKeywords(ansSource, 2);
+        const qCue = qKeys.length ? qKeys.join(" + ") : "فكرة السؤال";
+        const aCue = aKeys.length ? aKeys.join(" + ") : (q.type === "TF" ? (q.answer === 0 ? "True" : "False") : "الإجابة الصحيحة");
+        return `لو شفت كلمة (${qCue}) في السؤال، اربطها مع (${aCue}) في الإجابة.`;
+      }
+
+      // Source 1 - Part A: Final Bank MCQs (25 items as numbered in PDF)
+      const FB_MCQ_DATA = [
+        ["1", "How many external rows of ciliated comb plates are typically present on the body of ctenophores, and what is their primary function?", ["A) Eight rows; used for locomotion", "B) Six rows; used for respiration", "C) Four rows; used for capturing prey", "D) Ten rows; used for structural support"], 0],
+        ["2", "Which of the following are common names for organisms belonging to the Phylum Ctenophora?", ["A. Portuguese man-of-war or jellyfish", "B. Sea walnuts or comb jellies", "C. Sea anemones or brain corals", "D. Sea urchins or sand dollars"], 1],
+        ["3", "Which of the following best describes the general body symmetry and structural organization of organisms in Phylum Platyhelminthes?", ["A. Bilaterally symmetrical and acoelomate", "B. Radially symmetrical and coelomate", "C. Asymmetrical and pseudocoelomate", "D. Bilaterally symmetrical and coelomate"], 0],
+        ["4", "What is the primary function of specialized flame cells found in Platyhelminthes?", ["A. Photosynthesis and energy storage", "B. Excretion and osmoregulation", "C. Rapid cellular regeneration", "D. Sexual gamete production"], 1],
+        ["5", "How is fertilization typically achieved in most members of Phylum Platyhelminthes?", ["A. External fertilization in open water columns", "B. Asexual budding only", "C. Internal fertilization", "D. Parthenogenesis without gametes"], 2],
+        ["6", "Planaria exhibit an exceptional capacity to regenerate missing parts. Which cellular population is primarily responsible for driving this remarkable regenerative ability?", ["A. The presence of unspecialized stem cells (neoblasts) that can proliferate and differentiate", "B. A lack of any nervous system coordination", "C. Exclusive reliance on endospore formation", "D. The complete absence of cellular membranes"], 0],
+        ["5b", "In parasitic flatworms such as tapeworms and flukes, which structures serve as critical adaptations for maintaining position inside the host?", ["A. Ciliated comb plates and flagella", "B. Flame cells and nephridia", "C. Radula and muscular foot", "D. Hooks and suckers"], 3],
+        ["6b", "Which of the following structural characteristics is uniquely associated with members of Phylum Aschelminthes (roundworms) in comparison to simpler acoelomate worms?", ["A. A true coelom lined entirely by mesoderm", "B. A pseudocoel and a complete alimentary canal with a muscular pharynx", "C. Radial symmetry and an incomplete gastrovascular cavity", "D. Metameric segmentation with paired parapodia"], 1],
+        ["7", "How do the reproductive characteristics typically differ between Phylum Aschelminthes and many common annelids like earthworms?", ["A. Aschelminthes are strictly monoecious, whereas earthworms are dioecious.", "B. Both groups are exclusively asexual through budding.", "C. Aschelminthes are dioecious with distinct sexes, whereas earthworms are monoecious (hermaphroditic).", "D. Aschelminthes exhibit internal budding, while annelids lack sexual organs."], 2],
+        ["8", "The defining anatomical feature of Phylum Annelida that reflects division of the body into repeated serial segments is called:", ["A. Metameric segmentation (metamerism)", "B. Radial cleavage", "C. Pseudocoelomate partitioning", "D. Cellular aggregation"], 0],
+        ["9", "In aquatic annelids such as Nereis, what are the lateral appendages used for swimming and movement, and what structure do they bear?", ["A. Spicules; used for anchoring", "B. Tentacles; used exclusively for gas exchange", "C. Parapodia; bearing setae for swimming and locomotion", "D. Flame cells; used for filtration"], 2],
+        ["10", "Which physiological systems are characteristic of advanced annelids like earthworms for internal transport and waste removal?", ["A. Open circulatory system and flame cells", "B. Absence of a circulatory system with diffusion-only respiration", "C. Single-chambered heart with Malpighian tubules", "D. Closed circulatory system and nephridia for excretion"], 3],
+        ["11", "In Arthropoda, Excretion takes place through", ["A. malpighian tubules", "B. antennae", "C. Ciliated comb plates and flagella", "D. Flame cells"], 0],
+        ["12", "During the larval development of gastropods, a 180-degree counterclockwise rotation of the visceral mass relative to the head and foot occurs. What is the primary evolutionary or functional consequence of this process known as torsion?", ["A. It enhances swimming speed and propulsion efficiency in pelagic environments.", "B. It positions the mantle cavity and gills anteriorly, allowing clean water to enter near the head and improving sensory assessment, although it results in the disadvantage of waste elimination near the mouth.", "C. It completely converts a true coelomate body plan into a reduced pseudocoelomate condition.", "D. It eliminates the radula entirely and shifts the organism into a strict parasite lifestyle."], 1],
+        ["13", "Cephalopods possess a closed circulatory system and use hemocyanin as their respiratory pigment, unlike most other molluscs. Which structural adaptation compensates for the lower oxygen affinity and carrying capacity of hemocyanin compared to vertebrate hemoglobin in active cephalopods?", ["A. The presence of accessory branchial hearts at the base of each gill that elevate blood pressure and accelerate blood flow through the respiratory surfaces.", "B. The complete replacement of gills with internal pulmonate lung books.", "C. The encapsulation of hemocyanin inside nucleated red blood cells.", "D. A drastic reduction in resting metabolic rate that eliminates oxygen bottlenecks."], 0],
+        ["14", "In sea stars (Asteroidea), water enters the water vascular system through the madreporite. What is the exact sequence of structures through which water flows from the exterior to the ampullae and tube feet?", ["A. Ring canal to stone canal to radial canal to lateral canal to ampullae", "B. Stone canal to ring canal to radial canal to lateral canal to ampullae", "C. Radial canal to ring canal to stone canal to lateral canal to ampullae", "D. Lateral canal to radial canal to ring canal to stone canal to ampullae"], 1],
+        ["15", "Echinoderm adults exhibit pentamerous secondary radial symmetry, yet their free-swimming bipinnaria and brachiolaria larvae display what type of symmetry?", ["A. Asymmetry", "B. Spherical symmetry", "C. Primary radial symmetry", "D. Bilateral symmetry"], 3],
+        ["16", "Hemichordates (acorn worms) were once classified within Phylum Chordata due to a specific dorsal structure. What is this structure, and why is it no longer regarded as a true notochord?", ["A. The stomochord, which is a flexible outpocketing of the buccal cavity, but it lacks the true mesodermal cellular core and fibrous sheath characteristic of a chordate notochord.", "B. The nerve cord, which is hollow and runs ventrally instead of dorsally.", "C. The endostyle, which functions as a mucous filter but lacks thyroid hormone synthesis.", "D. The branchial basket, which forms rigid jaw suspensions."], 0],
+        ["17", "The body plan of an acorn worm (class Enteropneusta) is distinctly tripartite. What are the three successive anatomical regions from anterior to posterior?", ["A. Head, thorax, and abdomen", "B. Proboscis, collar, and trunk", "C. Lophophore, pedicel, and foot", "D. Prosomat, mesosomat, and metasomat"], 1],
+        ["18", "Which combination represents the four fundamental, defining synapomorphies of Phylum Chordata that must be present at least during embryonic development?", ["A. Backbone, cranium, jaws, and paired appendages", "B. Coelom, metamerism, closed circulation, and ventral nerve cord", "C. Notochord, dorsal hollow nerve cord, pharyngeal slits or pouches, and postanal tail", "D. Endostyle, vertebral column, amniotic egg, and mammary glands"], 2],
+        ["19", "In cephalochordates like Amphioxus (Branchiostoma), the notochord persists throughout life and extends all the way to the anterior tip. What is the primary function of their pharyngeal slits and surrounding atrium?", ["A. Filter feeding, where water enters the mouth, passes through pharyngeal slits into an atrial cavity, and exits via an atriopore while food is trapped in mucus.", "B. Pulmonary gas exchange identical to terrestrial lung ventilation.", "C. Acoustic echolocation and pressure transduction.", "D. Excretion of concentrated uric acid crystals."], 0],
+        ["20", "Ascidian (tunicate) tadpole larvae exhibit all standard chordate hallmarks, but upon metamorphosis into sessile adults, many features regress. Which core chordate structures are retained in the adult tunicate?", ["A. The notochord and postanal tail", "B. The dorsal hollow nerve cord", "C. The pharyngeal slits (stigmata) and the endostyle", "D. Segmented somites and myomeres"], 2],
+        ["21", "Pharyngeal gill slits are present in Hemichordata and Chordata, supporting their grouping within Deuterostomia. Which feature links Echinodermata to this same clade despite lacking pharyngeal slits as adults?", ["A. Embryological patterns: radial indeterminate cleavage, enterocoelous coelom formation, and development of the blastopore into the adult anus.", "B. Spiral and determinate cleavage with schizocoely.", "C. Possession of a chitinous exoskeleton and molting cycles.", "D. Formation of the mouth directly from the embryonic blastopore."], 0],
+        ["22", "The radula is a chitinous ribbon armed with rows of teeth found in most molluscs. Which major molluscan class has secondarily lost the radula entirely as an adaptation to filter feeding?", ["A. Gastropoda", "B. Polyplacophora", "C. Bivalvia", "D. Cephalopoda"], 2],
+        ["23", "Echinoderms, hemichordates, and chordates share deuterostome characteristics. Which embryological feature uniquely separates deuterostomes from typical protostome phyla like molluscs and annelids?", ["A. Spiral and determinate cleavage patterns with early fixed blastomere fates.", "B. Radial, indeterminate cleavage, enterocoelous coelom formation, and the blastopore forming the anus.", "C. Schizocoelous coelom formation via solid mesodermal band splitting.", "D. The blastopore developing directly into the adult mouth."], 1]
+      ];
+
+      // Source 1 - Part B: Final Bank T/F (26 items)
+      const FB_TF_DATA = [
+        ["The term Agnatha literally means \"without jaw.\"", 0],
+        ["Agnatha have a braincase.", 0],
+        ["Agnatha have scales.", 1],
+        ["Hagfishes has sensory tentacles and gill pouches.", 0],
+        ["Unlike Hagfishes, lampreys have a nasal opening, which located at the very tip of the snout, rather than on top of the head.", 1],
+        ["Hagfishes having numerous mucous glands as a kind of slime defense.", 0],
+        ["In Chordates, the position of notochord is dorsal to the gut, but ventral to the nerve cord.", 0],
+        ["Chordates have dorsal hollow nerve cord.", 0],
+        ["The body of chordate is bilaterally symmetrical.", 0],
+        ["Chordates get rid of wastes through kidneys and intestines.", 0],
+        ["Chordates have a opened blood vascular system.", 1],
+        ["In Chordates their is a hepatic portal system.", 0],
+        ["Unlike many invertebrates, the chordate heart is located ventrally, relative to the digestive tract.", 0],
+        ["Amphioxus has blood vessels but no heart.", 0],
+        ["Amphioxus has a flexible rod of cells supporting the body called notochord.", 0],
+        ["The pharynx of Amphioxus is perforated by over 100 pharyngeal slits.", 0],
+        ["The stomach of birds has two chambers.", 0],
+        ["Some reptiles (alligators and crocodiles) are the most primitive animals to exhibit a four-chambered heart.", 0],
+        ["Aves lack of jaws, instead have horny beaks.", 0],
+        ["The bones of all birds are Pneumatic.", 1],
+        ["The skull bone of all birds are Pneumatic.", 0],
+        ["Unlike reptiles except crocodile, the heart of avis is divided into four chambers.", 0],
+        ["In mammals, blood flow is directed in two circuits: one through the lungs and back to the heart, which is called pulmonary circulation, and the other throughout the rest of the body and its organs including the brain (systemic circulation).", 0],
+        ["Unlike amphibian and reptiles, birds are endothermic, and more specifically, homeothermic.", 0],
+        ["In order to maintain further reducing body mass, the females of most bird species only possess one functional (left) ovary rather than two.", 0],
+        ["Avis lack the urinary bladder.", 0]
+      ];
+
+      // Source 1 - Part C: Written / Essay Questions (3 items)
+      const FB_ESSAY_DATA = [
+        {
+          id: "FB-E1",
+          qEn: "1. General characteristics of cephalochordate",
+          modelAnswer: "• Notochord: well developed and persists throughout life of the animal. It runs the length of the animal from the tail to the tip of the nose on the head (cephalo- meaning head).\n• Numerous gill slits over 100 used to trap food particles during filter feeding.\n• Dorsal nerve cord.\n• Post anal tail.\n• Marine and fish-like in appearance (both ends pointed).\n• No normal vertebrate endoskeleton.\n• External fertilization.\n• Some metamerism (body segmentation) in the musculature.\n• No heart.\n• Use hemocyanin pigment (no hemoglobin).\n• Closed circulatory system."
+        },
+        {
+          id: "FB-E2",
+          qEn: "2. General Biological Characteristics of Cartilaginous fishes",
+          modelAnswer: "1. Skeleton: Made of cartilage, not bone.\n2. The notochord is gradually replaced by a cartilaginous backbone in adults.\n3. Buoyancy: Lack a swim bladder; they use an oil-filled liver to maintain buoyancy.\n4. Heart: Two-chambered with a conus arteriosus containing valves.\n5. Blood Chemistry: They are ureotelic (excrete urea) and maintain high levels of urea and TMO (trimethylamine oxide) in their blood to survive in saltwater.\n6. Fertilization: Internal, aided by claspers (modified pelvic fins) in males."
+        },
+        {
+          id: "FB-E3",
+          qEn: "3. Unique characteristics of Aves",
+          modelAnswer: "• Birds have only one occipital condyle, allowing extensive movement of the head and neck.\n• Very thin epidermis without sweat glands, and a specialized uropygial gland (preening gland) at the dorsal base of the tail producing oil to waterproof and keep feathers flexible (some birds like pigeons, parrots, hawks, and owls lack it and use powdery down).\n• 12 pairs of cranial nerves, very large cerebellum and optic lobes, and a single bone in the middle ear called the columella (stapes in mammals).\n• Weight-reduction adaptations: lack of a urinary bladder; possess a cloaca allowing water reabsorption so uric acid/urate salts are expelled with feces; females of most bird species possess only one functional (left) ovary rather than two."
+        }
+      ];
+
+      // Source 2 - Exact Answer Keys
+      const P2_MCQ_KEY = "ADBD BCDCAB CAAB DABCBB ADBCB CBCAB DBADC ACAAD CDADD CDCBC AAACA CBCDB BBDBB ADADD ACBDD CCABA BDACB CDCBD AABCC BDDCA ADACA ACDBB CCBBC DBDDD BCBDC DCBDC BDBCA CBCDB DBCDD DBABA CACCD DDBAB ABDCB DCBDA CBBDA BCCDA AB CAB".replace(/\s+/g, "");
+      const P2_TF_KEY = "TFFFT TFFFT TFTFT FFTFT TTTFT TFTTF FTTFF TTTFT TTFFF TTFFT TFFTF FFTFT TTTFT TTTTT FFFFT FTFFT FFFTT TFFFT TFFFT TFTTT".replace(/\s+/g, "");
+
+      const LETTER_TO_IDX = { A: 0, B: 1, C: 2, D: 3 };
+
+      // Source 2 - Part A: 200 MCQs
+      const P2_MCQ_RAW = [
+        ["Who first discovered cells in 1665 while examining a thin slice of cork?", ["A) Robert Hooke", "B) Rudolf Virchow", "C) Matthias Schleiden", "D) Theodor Schwann"]],
+        ["To Robert Hooke, the cells of cork looked like:", ["A) Round beads on a string", "B) Long branching threads", "C) Coiled double spirals", "D) Tiny boxes or a honeycomb"]],
+        ["The statement that all cells are produced by the division of pre-existing cells was made by:", ["A) Schwann", "B) Virchow", "C) Schleiden", "D) Hooke"]],
+        ["Which statement is part of the cell theory?", ["A) All cells are surrounded by a rigid cell wall", "B) Cells can arise spontaneously from non-living matter", "C) All cells contain a membrane-bound nucleus", "D) The cell is the basic unit of life in all living things"]],
+        ["Which set of structures is common to all cells?", ["A) Cell membrane, Golgi body and lysosomes", "B) Cell membrane, ribosomes and cytoplasm", "C) Nucleus, mitochondria and ribosomes", "D) Cell wall, cytoplasm and chloroplasts"]],
+        ["Which feature is characteristic of a prokaryotic cell?", ["A) It has an extensive endoplasmic reticulum", "B) It contains many mitochondria", "C) It lacks a membrane-bound nucleus", "D) It divides by meiosis"]],
+        ["In a prokaryotic cell, the DNA is mainly located in the:", ["A) Capsule", "B) Nucleolus", "C) Nuclear envelope", "D) Nucleoid region"]],
+        ["A small circular DNA molecule found in bacteria, separate from the main chromosome, is called a:", ["A) Centriole", "B) Pilus", "C) Plasmid", "D) Nucleosome"]],
+        ["Ribosomes of prokaryotic cells are of the type:", ["A) 70S", "B) 80S", "C) 90S", "D) 60S"]],
+        ["Prokaryotic cells usually divide by:", ["A) Meiosis", "B) Binary fission", "C) Budding of the nucleus", "D) Mitosis"]],
+        ["Which of the following is found in eukaryotic cells but not in prokaryotic cells?", ["A) DNA", "B) Cell membrane", "C) Membrane-bound organelles", "D) Ribosomes"]],
+        ["Which group is NOT made of eukaryotic cells?", ["A) Bacteria", "B) Fungi", "C) Plants", "D) Protists"]],
+        ["Eukaryotic DNA differs from prokaryotic DNA in being:", ["A) Linear and associated with proteins", "B) Located only in the cytoplasm", "C) Single-stranded and circular", "D) Circular and free of proteins"]],
+        ["Which structure is typical of animal cells but not of the plant cells described in the lecture?", ["A) Ribosomes", "B) Centrioles", "C) Golgi bodies", "D) Mitochondria"]],
+        ["Which of the following is absent from animal cells?", ["A) Lysosomes", "B) Cytoskeleton", "C) Centrioles", "D) Chloroplasts"]],
+        ["Compared with animal cells, plant cells typically have:", ["A) A large central vacuole", "B) A more rounded shape", "C) A more extensive cytoskeleton", "D) Many more lysosomes"]],
+        ["The basic structure of the cell membrane is a:", ["A) Double layer of nucleic acids", "B) Lipid bilayer with embedded proteins", "C) Single layer of cellulose fibres", "D) Protein bilayer with embedded sugars"]],
+        ["The two main types of membrane proteins are:", ["A) Contractile and hormonal proteins", "B) Histone and non-histone proteins", "C) Integral and peripheral proteins", "D) Fibrous and storage proteins"]],
+        ["Which molecule crosses the lipid part of the cell membrane most rapidly?", ["A) Glucose", "B) Oxygen", "C) Sodium ion", "D) Potassium ion"]],
+        ["Polar molecules penetrate the cell membrane slowly mainly because they:", ["A) Have no electrical or chemical properties", "B) Have low solubility in the non-polar lipid region", "C) Are all larger than membrane proteins", "D) Are destroyed by membrane enzymes"]],
+        ["Which organelle is the control centre of the cell?", ["A) Nucleus", "B) Lysosome", "C) Golgi body", "D) Mitochondrion"]],
+        ["The nuclear envelope is best described as:", ["A) A network of microtubules", "B) A rigid wall made of cellulose", "C) A single membrane without openings", "D) A double membrane containing pores"]],
+        ["The nucleolus is mainly concerned with the production of:", ["A) Mitochondria", "B) Ribosomes", "C) Lysosomes", "D) Vacuoles"]],
+        ["Chromatin is composed of:", ["A) RNA and lipids", "B) DNA and carbohydrates", "C) DNA and proteins", "D) Proteins and phospholipids"]],
+        ["The liquid portion of the cytoplasm is called the:", ["A) Stroma", "B) Cytosol", "C) Matrix", "D) Nucleoplasm"]],
+        ["Which of the following is a cytoplasmic inclusion?", ["A) Golgi body", "B) Mitochondrion", "C) Glycogen granules", "D) Lysosome"]],
+        ["Melanin granules are inclusions found mainly in:", ["A) Red blood cells", "B) Skin and hair cells", "C) Fat cells", "D) Muscle and liver cells"]],
+        ["The main site of ATP synthesis by cellular respiration is the:", ["A) Golgi body", "B) Ribosome", "C) Mitochondrion", "D) Peroxisome"]],
+        ["Which feature allows mitochondria to replicate themselves?", ["A) They contain their own DNA and RNA", "B) They contain hydrolytic enzymes", "C) They are attached to the nuclear envelope", "D) They are surrounded by a cell wall"]],
+        ["Besides energy production, mitochondria help to:", ["A) Form the cell wall", "B) Regulate calcium ion concentration", "C) Synthesize cellulose", "D) Package secretory proteins"]],
+        ["The interior of a lysosome is kept acidic (about pH 5) by:", ["A) A sodium channel", "B) Breakdown of chlorophyll", "C) Diffusion of oxygen", "D) A proton (H+) pump"]],
+        ["Lysosomes are called \"suicidal bags\" because their enzymes can:", ["A) Destroy the cell wall from outside", "B) Digest the cell itself when it dies", "C) Stop DNA replication", "D) Produce toxic oxygen gas"]],
+        ["Which function belongs to lysosomes?", ["A) Digesting worn-out cell components and engulfed bacteria", "B) Producing ATP", "C) Synthesizing proteins for export", "D) Trapping light energy"]],
+        ["Ribosomes are composed of:", ["A) mRNA and carbohydrate", "B) tRNA and phospholipid", "C) DNA and lipid", "D) rRNA and protein"]],
+        ["Proteins to be exported from the cell are mainly synthesized by:", ["A) Free ribosomes", "B) Smooth endoplasmic reticulum", "C) Attached ribosomes", "D) Nucleoli"]],
+        ["Rough endoplasmic reticulum differs from smooth endoplasmic reticulum by having:", ["A) Ribosomes on its surface", "B) Its own circular DNA", "C) A double outer membrane", "D) Chlorophyll in its membranes"]],
+        ["In muscle fibers, the endoplasmic reticulum is known as the:", ["A) Golgi network", "B) Sarcolemma", "C) Sarcoplasmic reticulum", "D) Cytoskeleton"]],
+        ["The flattened, membrane-bounded sacs of the endoplasmic reticulum are called:", ["A) Cisternae", "B) Grana", "C) Cristae", "D) Thylakoids"]],
+        ["Which is NOT one of the main components of the cytoskeleton?", ["A) Nucleosomes", "B) Microtubules", "C) Intermediate filaments", "D) Microfilaments"]],
+        ["Which function depends mainly on the cytoskeleton?", ["A) Synthesis of ATP", "B) Breakdown of hydrogen peroxide", "C) Storage of genetic information", "D) Movement of chromosomes during division"]],
+        ["The \"wrapping and packaging department\" of the cell is the:", ["A) Mitochondrion", "B) Nucleus", "C) Golgi body", "D) Ribosome"]],
+        ["Which organelle is the site of lysosome formation?", ["A) Chloroplast", "B) Nucleolus", "C) Mitochondrion", "D) Golgi body"]],
+        ["The addition of certain carbohydrates to proteins to form glycoproteins takes place in the:", ["A) Golgi body", "B) Lysosome", "C) Mitochondrion", "D) Vacuole"]],
+        ["Which organelle is responsible for the utilization of hydrogen peroxide (H2O2)?", ["A) Ribosome", "B) Nucleolus", "C) Centriole", "D) Peroxisome"]],
+        ["The crispness of lettuce is mainly due to:", ["A) Proteins made by ribosomes", "B) Chlorophyll in chloroplasts", "C) Enzymes inside lysosomes", "D) Water stored in vacuoles"]],
+        ["Chloroplasts appear green because they contain:", ["A) Haemoglobin", "B) Melanin", "C) Chlorophyll", "D) Glycogen"]],
+        ["The main function of chloroplasts is to:", ["A) Package proteins for secretion", "B) Digest worn-out organelles", "C) Release energy from sugar by respiration", "D) Trap light energy to produce food"]],
+        ["Stacks of thylakoids inside a chloroplast are called:", ["A) Grana", "B) Stroma", "C) Cisternae", "D) Cristae"]],
+        ["The cell wall of a plant cell is located:", ["A) Around the nucleus only", "B) Outside the cell membrane", "C) Around each chloroplast", "D) Inside the cell membrane"]],
+        ["The main function of the plant cell wall is to:", ["A) Digest food particles", "B) Produce ATP", "C) Provide support and protection", "D) Control gene expression"]],
+        ["The monomers from which proteins are built are:", ["A) Amino acids", "B) Fatty acids", "C) Monosaccharides", "D) Nucleotides"]],
+        ["How many commonly occurring amino acids are found in proteins?", ["A) 20", "B) 13", "C) 64", "D) 4"]],
+        ["A polymer of amino acids is called a:", ["A) Polypeptide", "B) Polynucleotide", "C) Triglyceride", "D) Polysaccharide"]],
+        ["Which of the following is attached to the alpha carbon of a typical amino acid?", ["A) Two carboxyl groups, a hydroxyl group and a base", "B) A carboxyl group, a fatty acid, glycerol and a hydrogen atom", "C) An amino group, a carboxyl group, a hydrogen atom and an R group", "D) An amino group, a phosphate group, a sugar and an R group"]],
+        ["Amino acids differ from one another in their:", ["A) R groups (side chains)", "B) Amino groups", "C) Carboxyl groups", "D) Alpha carbon atoms"]],
+        ["The simplest amino acid, whose R group is a single hydrogen atom, is:", ["A) Alanine", "B) Glutamine", "C) Glycine", "D) Proline"]],
+        ["Amino acids with non-polar R groups are generally:", ["A) Hydrophilic", "B) Hydrophobic", "C) Positively charged", "D) Negatively charged"]],
+        ["Amino acids with polar R groups are generally:", ["A) Hydrophobic", "B) Insoluble in water", "C) Hydrophilic", "D) Unable to form hydrogen bonds"]],
+        ["Which of the following is an acidic amino acid?", ["A) Valine", "B) Lysine", "C) Arginine", "D) Aspartic acid"]],
+        ["Which of the following is a basic amino acid?", ["A) Serine", "B) Lysine", "C) Glutamic acid", "D) Leucine"]],
+        ["Which amino acid has a sulfhydryl (SH) group able to form disulfide bridges?", ["A) Serine", "B) Cysteine", "C) Valine", "D) Alanine"]],
+        ["\"Essential amino acids\" are those that:", ["A) Are made in large amounts by the body", "B) Must be obtained from the diet", "C) Are found only in enzymes", "D) Contain no nitrogen"]],
+        ["The bond that joins two amino acids together is the:", ["A) Glycosidic bond", "B) Phosphodiester bond", "C) Ester bond", "D) Peptide bond"]],
+        ["Formation of a peptide bond is a condensation reaction because:", ["A) A water molecule is consumed", "B) A water molecule is released", "C) Oxygen gas is released", "D) Carbon dioxide is absorbed"]],
+        ["The free amino group at one end of a polypeptide chain marks the:", ["A) R-terminus", "B) N-terminus", "C) C-terminus", "D) Active site"]],
+        ["The repeating sequence that forms the polypeptide backbone is:", ["A) N-C-C", "B) C-O-C", "C) C-P-O", "D) N-N-C"]],
+        ["The function of a protein depends mainly on its:", ["A) Total number of water molecules", "B) Color in solution", "C) Position in the diet", "D) Specific three-dimensional conformation"]],
+        ["The three-dimensional shape of a protein is determined by:", ["A) The order of its amino acids", "B) The thickness of the cell membrane", "C) The amount of glucose present", "D) The number of nucleoli in the cell"]],
+        ["The primary structure of a protein is:", ["A) Its coiling into an alpha helix", "B) The folding caused by R group interactions", "C) The joining of several polypeptides", "D) Its unique sequence of amino acids"]],
+        ["The precise primary structure of a protein is determined by:", ["A) Temperature of the cytoplasm", "B) Chaperone proteins", "C) pH of the blood", "D) Inherited genetic information"]],
+        ["Lysozyme, an enzyme that attacks bacteria, is a single polypeptide of:", ["A) 129 amino acids", "B) 574 amino acids", "C) 20 amino acids", "D) 1000 amino acids"]],
+        ["Sickle cell disease is caused by:", ["A) Absence of disulfide bridges in insulin", "B) Lack of iron in the diet", "C) A single amino acid substitution in haemoglobin", "D) Loss of one whole haemoglobin chain"]],
+        ["The sickle shape of red blood cells results from:", ["A) Digestion of the cells by lysosomes", "B) Crystallization of abnormal haemoglobin", "C) Swelling of the nucleus", "D) Loss of the cell membrane"]],
+        ["Secondary structure is stabilized mainly by hydrogen bonds between:", ["A) R groups of cysteine only", "B) Separate protein molecules only", "C) Sugar residues and lipids", "D) Atoms of the polypeptide backbone"]],
+        ["The alpha helix and the beta pleated sheet are examples of:", ["A) Primary structure", "B) Tertiary structure", "C) Quaternary structure", "D) Secondary structure"]],
+        ["In an alpha helix, hydrogen bonding occurs at every:", ["A) Second amino acid", "B) Twentieth amino acid", "C) Fourth amino acid", "D) Tenth amino acid"]],
+        ["The great strength of silk fibers is mainly due to:", ["A) Many peptide bonds in alpha helices", "B) Ionic bonds with calcium", "C) Many hydrogen bonds in beta pleated sheets", "D) Disulfide bridges between sugars"]],
+        ["Tertiary structure results mainly from interactions involving:", ["A) R groups of the same polypeptide", "B) Membrane phospholipids", "C) DNA bases", "D) Two different cells"]],
+        ["Which of the following is a strong covalent bond that stabilizes tertiary structure?", ["A) Van der Waals interaction", "B) Hydrogen bond", "C) Disulfide bridge", "D) Ionic bond"]],
+        ["Hydrophobic interactions in a folded protein occur among:", ["A) Non-polar R groups", "B) Peptide bonds only", "C) Polar R groups", "D) Charged R groups"]],
+        ["Quaternary structure is found only in proteins that:", ["A) Act as enzymes", "B) Consist of two or more polypeptide chains", "C) Have disulfide bridges", "D) Contain at least one alpha helix"]],
+        ["Collagen consists of:", ["A) Two chains of nucleotides", "B) A single globular polypeptide", "C) Four chains with heme groups", "D) Three polypeptide chains supercoiled like a rope"]],
+        ["Haemoglobin is composed of:", ["A) Four polypeptide chains of two kinds", "B) Three identical fibrous chains", "C) One chain of 129 amino acids", "D) Two chains of polysaccharide"]],
+        ["The unravelling of a protein's shape due to heat or pH change is called:", ["A) Condensation", "B) Translation", "C) Denaturation", "D) Renaturation"]],
+        ["Which of the following is LEAST likely to denature a protein?", ["A) A sharp change in pH", "B) Keeping it at its normal physiological conditions", "C) A large rise in temperature", "D) A very high salt concentration"]],
+        ["Proteins that help other proteins to fold correctly are called:", ["A) Histones", "B) Receptors", "C) Chaperones", "D) Antibodies"]],
+        ["A chaperonin facilitates folding by:", ["A) Adding new genes to the cell", "B) Providing a protected hollow cylinder for the polypeptide", "C) Changing the amino acid sequence", "D) Cutting the polypeptide into amino acids"]],
+        ["Which technique is used to determine the three-dimensional conformation of proteins?", ["A) Karyotyping", "B) Light microscopy", "C) X-ray crystallography", "D) Cell fractionation"]],
+        ["Fibrous proteins are generally:", ["A) Used mainly as hormones", "B) Made only of one amino acid", "C) Soluble in water and spherical", "D) Insoluble in water and physically tough"]],
+        ["Globular proteins are characterized by:", ["A) Compact rounded shapes and water solubility", "B) Lack of any tertiary structure", "C) Long insoluble sheets", "D) Occurrence only in hair and horns"]],
+        ["The main protein of hair, horns and feathers is:", ["A) Keratin", "B) Ovalbumin", "C) Casein", "D) Collagen"]],
+        ["Which pair of proteins is important in tendons and ligaments?", ["A) Collagen and elastin", "B) Amylase and catalase", "C) Casein and ovalbumin", "D) Actin and insulin"]],
+        ["The two contractile proteins responsible for muscle movement are:", ["A) Collagen and keratin", "B) Actin and myosin", "C) Elastin and casein", "D) Insulin and glucagon"]],
+        ["Ovalbumin is a storage protein found in:", ["A) Red blood cells", "B) Muscle", "C) Egg white", "D) Milk"]],
+        ["The storage protein of milk that supplies amino acids to baby mammals is:", ["A) Keratin", "B) Haemoglobin", "C) Casein", "D) Elastin"]],
+        ["Which hormone signals cells to take up glucose when blood sugar is high?", ["A) Glucagon", "B) Insulin", "C) Catalase", "D) Amylase"]],
+        ["When blood glucose is too low, the hormone that causes glucose release is:", ["A) Insulin", "B) Casein", "C) Lysozyme", "D) Glucagon"]],
+        ["Cholesterol receptors on the cell membrane allow the cell to take in:", ["A) Haemoglobin by diffusion", "B) Glucose by osmosis", "C) Antibodies by exocytosis", "D) LDL by endocytosis"]],
+        ["Antibodies are an example of:", ["A) Contractile proteins", "B) Protective proteins", "C) Structural proteins", "D) Storage proteins"]],
+        ["The enzyme catalase converts hydrogen peroxide into:", ["A) Hydrogen and nitrogen", "B) Water and carbon dioxide", "C) Glucose and oxygen", "D) Water and oxygen"]],
+        ["Physiology is best defined as the science of:", ["A) Organismal function from subcellular to whole-organism level", "B) The external shape of organisms only", "C) The fossil record of animals", "D) Naming and classifying animals"]],
+        ["The self-regulating process that keeps the internal environment constant is:", ["A) Pinocytosis", "B) Ovulation", "C) Locomotion", "D) Homeostasis"]],
+        ["In blood glucose regulation, which hormone is released when glucose rises after a meal?", ["A) Insulin", "B) Parathyroid hormone", "C) Adrenaline", "D) Thyroxine"]],
+        ["In a homeostatic control system, the structure that detects a change is the:", ["A) Receptor", "B) Effector", "C) Control center", "D) Stimulus"]],
+        ["In the insulin example, liver and muscle cells act as the:", ["A) Signaling molecules", "B) Receptors", "C) Effectors", "D) Stimuli"]],
+        ["In cell-cell communication, the correct sequence is:", ["A) Signal, reception, transduction, response", "B) Response, signal, transduction, reception", "C) Transduction, signal, response, reception", "D) Reception, response, signal, transduction"]],
+        ["Which branch of physiology compares functions among different kinds of animals?", ["A) Comparative physiology", "B) Endocrinology", "C) Molecular physiology", "D) Developmental physiology"]],
+        ["At the organism level, gas exchange may be carried out by:", ["A) Kidneys and bladder", "B) Sensory organs", "C) Lungs, gills or tracheae", "D) Bones and ligaments"]],
+        ["The central nervous system consists of the:", ["A) Sensory organs and glands", "B) Nerves of the limbs only", "C) Heart and blood vessels", "D) Brain and spinal cord"]],
+        ["Which organs form the renal (urinary) system?", ["A) Pituitary, thyroid and adrenals", "B) Kidneys, ureters and bladder", "C) Trachea, bronchi and lungs", "D) Liver, pancreas and spleen"]],
+        ["Hormones are released by the:", ["A) Integumentary system", "B) Respiratory system", "C) Endocrine system", "D) Skeletal system"]],
+        ["Which is part of the integumentary system?", ["A) Sweat glands", "B) Ureters", "C) Trachea", "D) Tendons"]],
+        ["The body's natural defense system depends mainly on:", ["A) Sebaceous glands", "B) Cartilage", "C) Red blood cells", "D) White blood cells"]],
+        ["Which is one of the main purposes of locomotion?", ["A) Digesting food", "B) Removing nitrogenous waste", "C) Exchanging gases", "D) Escaping from danger"]],
+        ["Which type of bone is the femur?", ["A) Long bone", "B) Short bone", "C) Flat bone", "D) Irregular bone"]],
+        ["The bones of the wrist and ankle are classified as:", ["A) Short bones", "B) Sesamoid bones", "C) Flat bones", "D) Long bones"]],
+        ["The bones of the vertebral column are examples of:", ["A) Short bones", "B) Irregular bones", "C) Long bones", "D) Flat bones"]],
+        ["Which bone embedded in a tendon is a sesamoid bone?", ["A) Vertebra", "B) Patella", "C) Skull", "D) Femur"]],
+        ["Which type of muscle is under voluntary control?", ["A) Cardiac muscle", "B) Muscle of the stomach wall", "C) Smooth muscle", "D) Skeletal muscle"]],
+        ["Cardiac muscle is:", ["A) Found only in the intestine", "B) Involuntary and found in the heart", "C) Voluntary and found in the bladder", "D) Voluntary and attached to bone"]],
+        ["An animal that feeds on both plants and animals is called:", ["A) Herbivore", "B) Omnivore", "C) Carnivore", "D) Decomposer"]],
+        ["Which of the following is a monosaccharide?", ["A) Glycogen", "B) Sucrose", "C) Starch", "D) Glucose"]],
+        ["Which of the following is a disaccharide?", ["A) Cellulose", "B) Galactose", "C) Lactose", "D) Fructose"]],
+        ["A protein combined with a sugar is called a:", ["A) Nucleoprotein", "B) Glycoprotein", "C) Lipoprotein", "D) Phosphoprotein"]],
+        ["In a simple lipid, fatty acids and alcohol are linked by:", ["A) Peptide bonds", "B) Hydrogen bonds", "C) Glycosidic bonds", "D) Ester bonds"]],
+        ["Which vitamin is fat-soluble?", ["A) Vitamin B12", "B) Vitamin C", "C) Vitamin D", "D) Folate"]],
+        ["Which mineral is needed to make haemoglobin?", ["A) Selenium", "B) Fluoride", "C) Iron", "D) Iodine"]],
+        ["The breakdown of food into simple absorbable substances is called:", ["A) Respiration", "B) Digestion", "C) Absorption", "D) Excretion"]],
+        ["The passage of digested food into the bloodstream is called:", ["A) Ingestion", "B) Absorption", "C) Egestion", "D) Digestion"]],
+        ["The pH of the stomach in a monogastric animal is about:", ["A) 8.5 to 9.5", "B) 4.5 to 5.5", "C) 1.5 to 2.5", "D) 7.0 to 7.5"]],
+        ["In the bird's digestive system, food is stored and softened in the:", ["A) Gizzard", "B) Caecum", "C) Cloaca", "D) Crop"]],
+        ["Which is a ruminant animal?", ["A) Chicken", "B) Sheep", "C) Rabbit", "D) Dog"]],
+        ["How many compartments does the ruminant stomach have?", ["A) One", "B) Three", "C) Two", "D) Four"]],
+        ["Which is the correct order of the ruminant stomach compartments?", ["A) Omasum, rumen, abomasum, reticulum", "B) Rumen, reticulum, omasum, abomasum", "C) Reticulum, abomasum, rumen, omasum", "D) Abomasum, omasum, reticulum, rumen"]],
+        ["Ruminants digest roughage mainly with the help of:", ["A) Strong stomach acid alone", "B) Teeth in the stomach", "C) Microorganisms", "D) Bile from the gall bladder"]],
+        ["The rabbit is described as a pseudo-ruminant because it:", ["A) Feeds only on meat", "B) Has a four-chambered stomach", "C) Has a crop and gizzard", "D) Has a simple stomach but eats much roughage"]],
+        ["In the rabbit, which organ is greatly enlarged to help digest plant material?", ["A) Pancreas", "B) Caecum", "C) Oesophagus", "D) Gall bladder"]],
+        ["Animals that give birth to young that developed inside the mother's body are:", ["A) Viviparous", "B) Parthenogenetic", "C) Hermaphrodite", "D) Oviparous"]],
+        ["In oviparous animals, the female:", ["A) Lays eggs with little or no development inside her", "B) Hatches all eggs inside her body", "C) Nourishes the embryo through a placenta", "D) Reproduces only by budding"]],
+        ["In ovoviviparous animals:", ["A) Eggs develop and hatch inside the mother's body", "B) Young are produced by cell division of the parent", "C) Embryos develop in a nest", "D) Eggs are laid and fertilized outside in water"]],
+        ["Gas exchange between the blood and the body cells is called:", ["A) Cellular respiration", "B) Fermentation", "C) Internal respiration", "D) External respiration"]],
+        ["Cellular respiration that does not require oxygen is:", ["A) Pulmonary ventilation", "B) External respiration", "C) Aerobic respiration", "D) Anaerobic respiration"]],
+        ["Adult frogs exchange gases through their:", ["A) Lungs and skin", "B) Air sacs", "C) Tracheae", "D) Gills only"]],
+        ["Tadpoles breathe mainly through:", ["A) Air sacs", "B) Gills", "C) Lungs", "D) Tracheae"]],
+        ["In fish, water usually enters and leaves in which order?", ["A) Mouth, over the gills, out of the gill opening", "B) Gill opening, stomach, out of the mouth", "C) Nostrils, lungs, out of the mouth", "D) Skin, air sacs, out of the gills"]],
+        ["How many air sacs do birds have, according to the lecture?", ["A) Two", "B) Five", "C) Nine", "D) Twelve"]],
+        ["The main role of the bird's air sacs is to:", ["A) Produce red blood cells", "B) Filter urine", "C) Keep a continuous flow of air through the lungs", "D) Store food before digestion"]],
+        ["During inhalation, the diaphragm:", ["A) Relaxes and pushes air out", "B) Moves downward and the chest cavity enlarges", "C) Stays still while the ribs move inward", "D) Moves upward and the chest cavity shrinks"]],
+        ["Gas exchange in the mammalian lung takes place in the:", ["A) Nasopharynx", "B) Trachea", "C) Bronchi", "D) Alveoli"]],
+        ["The muscles that line the bladder, intestines and stomach are:", ["A) Skeletal muscles", "B) Voluntary muscles", "C) Smooth muscles"]],
+        ["Genetics is the branch of science that studies:", ["A) Classification of organisms", "B) Structure of tissues", "C) Functions of body organs", "D) Heredity and variation"]],
+        ["A dominant allele is one that:", ["A) Is expressed only when two copies are present", "B) Is expressed even when only one copy is present", "C) Is never passed to offspring", "D) Is found only in gametes"]],
+        ["A recessive trait appears when an individual has:", ["A) Two copies of the dominant allele", "B) One dominant and one recessive allele", "C) Two copies of the recessive allele", "D) Only one dominant allele"]],
+        ["Which genotype is heterozygous?", ["A) Tt", "B) TT", "C) T", "D) tt"]],
+        ["In a cross between two Tt plants, the expected fraction of dwarf (tt) offspring is:", ["A) 1/2", "B) 3/4", "C) None", "D) 1/4"]],
+        ["In a cross between two Tt plants, the expected ratio of tall to dwarf offspring is:", ["A) 3 : 1", "B) 1 : 1", "C) 1 : 2", "D) 9 : 3"]],
+        ["A diploid cell contains:", ["A) Three copies of each chromosome", "B) One copy of each chromosome", "C) No homologous pairs", "D) Two copies of each chromosome"]],
+        ["Gametes are described as haploid because they:", ["A) Carry one copy of each chromosome", "B) Contain only sex chromosomes", "C) Contain no DNA", "D) Carry twice the somatic chromosome number"]],
+        ["Each unreplicated eukaryotic chromosome is made of protein and:", ["A) A lipid bilayer", "B) Two molecules of RNA", "C) One molecule of DNA", "D) One gene only"]],
+        ["Bacterial chromosomes are typically:", ["A) Made of RNA", "B) Linear and paired", "C) Enclosed in a nucleus", "D) Circular"]],
+        ["The two chromatids of a replicated chromosome are held together at the:", ["A) Centrosome", "B) Centromere", "C) Telomere", "D) Nucleolus"]],
+        ["The ends of chromosomes are called:", ["A) Telomeres", "B) Kinetochores", "C) Chromomeres", "D) Centromeres"]],
+        ["Sister chromatids are:", ["A) The short and long arms of one chromatid", "B) Chromosomes from two different pairs", "C) Identical copies of one replicated chromosome", "D) The maternal and paternal homologues"]],
+        ["The short arm of a chromosome is called the:", ["A) t arm", "B) s arm", "C) p arm", "D) q arm"]],
+        ["The basic proteins around which DNA is wrapped are:", ["A) Keratins", "B) Antibodies", "C) Histones", "D) Actins"]],
+        ["The repeating unit of chromatin, DNA wound around a histone core, is the:", ["A) Centromere", "B) Chromatid", "C) Nucleolus", "D) Nucleosome"]],
+        ["The histone core of a nucleosome contains how many histone molecules?", ["A) 4", "B) 2", "C) 16", "D) 8"]],
+        ["Loosely coiled chromatin containing active genes is called:", ["A) Centromeric DNA", "B) Heterochromatin", "C) Euchromatin", "D) Metaphase chromatin"]],
+        ["Which is a property of heterochromatin?", ["A) It is loosely packed and gene rich", "B) It is found only in bacteria", "C) It stains lighter than euchromatin", "D) It is highly condensed and largely inactive"]],
+        ["A karyotype is:", ["A) A diagram of the stages of mitosis", "B) A chart of chromosomes arranged by size and shape", "C) A list of all proteins in a cell", "D) A map of the cell organelles"]],
+        ["The number of chromosomes in a normal human somatic cell is:", ["A) 46", "B) 44", "C) 23", "D) 92"]],
+        ["The process of nuclear division that produces two identical nuclei is:", ["A) Mitosis", "B) Replication", "C) Meiosis", "D) Cytokinesis"]],
+        ["The two major phases of the eukaryotic cell cycle are:", ["A) G1 phase and G2 phase", "B) Interphase and M phase", "C) Meiosis I and meiosis II", "D) Prophase and telophase"]],
+        ["DNA replication occurs during:", ["A) G1 phase", "B) G2 phase", "C) Prophase", "D) S phase"]],
+        ["Which of the following is the correct order of interphase?", ["A) G1, G2, S", "B) G1, S, G2", "C) G2, S, G1", "D) S, G1, G2"]],
+        ["A cell that has left the cycle and stopped dividing is said to be in:", ["A) G0 phase", "B) S phase", "C) G2 phase", "D) M phase"]],
+        ["During S phase, besides DNA, the cell also duplicates the:", ["A) Centrosome", "B) Plasma membrane only", "C) Cell wall", "D) Nucleolus only"]],
+        ["Which is the correct order of the stages of mitosis?", ["A) Telophase, anaphase, metaphase, prophase", "B) Prophase, metaphase, anaphase, telophase", "C) Prophase, anaphase, metaphase, telophase", "D) Metaphase, prophase, telophase, anaphase"]],
+        ["Chromosomes first condense and become visible during:", ["A) Metaphase", "B) Prophase", "C) Anaphase", "D) Telophase"]],
+        ["Chromosomes line up at the center of the cell during:", ["A) Prophase", "B) Telophase", "C) Anaphase", "D) Metaphase"]],
+        ["Sister chromatids separate and move to opposite poles during:", ["A) Metaphase", "B) Prophase", "C) Anaphase", "D) Telophase"]],
+        ["Nuclear envelopes reform around the two sets of chromosomes during:", ["A) Prophase", "B) Telophase", "C) Metaphase", "D) Anaphase"]],
+        ["The mitotic spindle is made of:", ["A) Cellulose", "B) Collagen fibers", "C) Chromatin", "D) Microtubules"]],
+        ["The division of the cytoplasm is called:", ["A) Synapsis", "B) Cytokinesis", "C) Karyokinesis", "D) Crossing over"]],
+        ["Cytokinesis in animal cells occurs by:", ["A) Constriction of the cytoplasm", "B) Fusion of two nuclei", "C) Formation of a new cell wall", "D) Budding of the nuclear envelope"]],
+        ["Cytokinesis in plant cells involves:", ["A) Pinching in of a cleavage furrow", "B) Disappearance of the vacuole", "C) Separation by centrioles alone", "D) Formation of a new cell wall"]],
+        ["Which of the following is NOT a main role of mitosis?", ["A) Repair of damaged tissues", "B) Growth of the organism", "C) Producing haploid gametes in animals", "D) Asexual reproduction"]],
+        ["Meiosis results in:", ["A) Two identical diploid cells", "B) Four genetically different haploid cells", "C) Four identical diploid cells", "D) Two different diploid cells"]],
+        ["In animals, meiosis takes place in the:", ["A) Muscle fibers", "B) Red blood cells", "C) Germ cells of the testes and ovaries", "D) Cells of the skin"]],
+        ["Homologous chromosomes separate during:", ["A) Anaphase I", "B) Mitotic anaphase", "C) Metaphase II", "D) Anaphase II"]],
+        ["Sister chromatids separate in meiosis during:", ["A) Anaphase I", "B) Anaphase II", "C) Telophase I", "D) Prophase I"]],
+        ["Crossing over occurs during:", ["A) Metaphase II", "B) Telophase II", "C) Prophase I", "D) Anaphase I"]],
+        ["Crossing over is an exchange of genetic material between:", ["A) Sister chromatids of different cells", "B) Two non-homologous gametes", "C) Non-sister chromatids of homologous chromosomes", "D) DNA and histone proteins"]],
+        ["How many times is DNA replicated during the whole process of meiosis?", ["A) Not at all", "B) Four times", "C) Twice", "D) Once"]],
+        ["How many successive divisions occur in meiosis?", ["A) Two", "B) Four", "C) One", "D) Three"]],
+        ["Meiosis I is called the reduction division because:", ["A) The chromosome number changes from diploid to haploid", "B) The cell loses all its cytoplasm", "C) Sister chromatids are destroyed", "D) DNA content is doubled"]],
+        ["Meiosis II is most similar to:", ["A) DNA replication", "B) Mitosis", "C) Meiosis I", "D) Interphase"]],
+        ["A human cell produced at the end of meiosis contains how many chromosomes?", ["A) 12", "B) 46", "C) 23", "D) 92"]],
+        ["Which event occurs in meiosis but NOT in mitosis?", ["A) Pairing of homologous chromosomes", "B) Condensation of chromosomes", "C) Formation of a spindle", "D) Division of the cytoplasm"]],
+        ["The Greek words \"chroma\" and \"soma\", from which \"chromosome\" comes, mean:", ["A) Gene and cell", "B) Color and body", "C) Half and whole", "D) Thread and nucleus"]]
+      ];
+
+      // Source 2 - Part B: 100 True/False (Q201-Q300)
+      const P2_TF_RAW = [
+        "Ribosomes are found in both prokaryotic and eukaryotic cells.",
+        "The cell wall of a plant cell lies inside the cell membrane.",
+        "Prokaryotic cells have a nucleus surrounded by a nuclear envelope.",
+        "The nucleolus is the main site of ATP production.",
+        "Plasmids are found in bacterial cells.",
+        "The Golgi body modifies, sorts and packages proteins.",
+        "Glucose passes through the lipid bilayer faster than oxygen does.",
+        "Chloroplasts are green because they contain melanin.",
+        "Animal cells are surrounded by a cell wall.",
+        "The cytosol is the liquid portion of the cytoplasm.",
+        "Free ribosomes mainly make proteins that function inside the cell.",
+        "Animal cells usually have a single large central vacuole.",
+        "The cytoskeleton helps the cell to change shape and move.",
+        "All eukaryotic organisms are multicellular.",
+        "Plant cells contain mitochondria as well as chloroplasts.",
+        "Smooth endoplasmic reticulum has ribosomes attached to its surface.",
+        "Ribosomes of eukaryotic cells are of the 70S type.",
+        "Prokaryotic cells are generally smaller than eukaryotic cells.",
+        "According to the cell theory, new cells arise spontaneously from non-living material.",
+        "The nuclear envelope is a double membrane that contains pores.",
+        "The cell membrane contains both integral and peripheral proteins.",
+        "All organisms are composed of one or more cells.",
+        "Robert Hooke observed cells in a thin slice of cork in 1665.",
+        "The interior of a lysosome is strongly alkaline.",
+        "Mitochondria contain their own DNA and RNA.",
+        "X-ray crystallography is used to study protein conformation.",
+        "Lysine is an acidic amino acid.",
+        "The primary structure of a protein is its sequence of amino acids.",
+        "Sickle cell disease results from an abnormal form of haemoglobin.",
+        "Fibrous proteins are generally very soluble in water.",
+        "Glucagon lowers the level of glucose in the blood.",
+        "Beta pleated sheets are held together by hydrogen bonds.",
+        "Changes in temperature or pH can denature a protein.",
+        "The C-terminus of a polypeptide carries a free amino group.",
+        "Every protein has a quaternary structure.",
+        "Amino acids are the monomers of proteins.",
+        "Haemoglobin is a globular transport protein.",
+        "A peptide bond is formed by a condensation reaction.",
+        "There are 64 commonly occurring amino acids in proteins.",
+        "A protein may consist of one or more polypeptide chains.",
+        "Collagen is a fibrous protein made of three polypeptide chains.",
+        "Essential amino acids must be obtained from the diet.",
+        "Disulfide bridges are weaker than hydrogen bonds.",
+        "Chaperones break proteins down into amino acids.",
+        "Amino acids with non-polar R groups are hydrophilic.",
+        "The R group determines the unique properties of each amino acid.",
+        "Disulfide bridges form between cysteine residues.",
+        "The alpha helix is an example of tertiary structure.",
+        "Changing a single amino acid can never affect the function of a protein.",
+        "Antibodies are proteins that help protect the body against disease.",
+        "Anaerobic respiration does not require oxygen.",
+        "The peripheral nervous system consists of the brain and spinal cord.",
+        "Insulin is released when the blood glucose level falls below normal.",
+        "The ruminant stomach is divided into four compartments.",
+        "Smooth muscles are voluntary muscles.",
+        "The femur is an example of a flat bone.",
+        "Birds use teeth to chew their food before it reaches the crop.",
+        "In a homeostatic system, a receptor detects a change in a variable.",
+        "The patella is a sesamoid bone.",
+        "A herbivore feeds mainly on other animals.",
+        "The lymphatic system is considered part of the circulatory system.",
+        "Viviparous animals give birth to young that developed inside the mother.",
+        "Mature frogs can exchange gases through their skin.",
+        "Homeostasis means that the external environment of an animal never changes.",
+        "When a mammal inhales, the diaphragm moves upward.",
+        "Endocrine glands release hormones that help regulate body functions.",
+        "Skeletal muscles such as the biceps are under voluntary control.",
+        "A signaling molecule such as a hormone can bind to a receptor on the cell membrane.",
+        "Absorption is the passage of digested food into the bloodstream.",
+        "Starch is a polysaccharide.",
+        "Vitamin C is a fat-soluble vitamin.",
+        "The rabbit has a stomach with four compartments.",
+        "The stomach of a monogastric animal is strongly alkaline.",
+        "Oviparous animals nourish their embryos through a placenta.",
+        "Physiology studies function from the subcellular level to the whole organism.",
+        "A recessive allele is expressed when only one copy is present with a dominant allele.",
+        "The nuclear envelope reforms during telophase.",
+        "Genetics is the study of heredity and variation.",
+        "Sister chromatids separate during prophase.",
+        "Chromosomes line up at the center of the cell during metaphase.",
+        "Gametes are diploid cells.",
+        "DNA is replicated again between meiosis I and meiosis II.",
+        "Plant cells divide their cytoplasm by forming a cleavage furrow.",
+        "Mitosis produces daughter cells that are genetically identical.",
+        "An individual with the genotype tt is homozygous.",
+        "A nucleosome consists of DNA wrapped around histone proteins.",
+        "Meiosis produces two diploid daughter cells.",
+        "Mitosis is the process that directly produces gametes in animals.",
+        "Bacterial chromosomes are usually linear and arranged in pairs.",
+        "Crossing over occurs during prophase I.",
+        "Interphase consists of the G1, S and G2 phases.",
+        "DNA is replicated during the metaphase of mitosis.",
+        "Heterochromatin is loosely coiled and rich in active genes.",
+        "Telomeres are located at the center of chromosomes.",
+        "A karyotype displays chromosomes arranged by size and shape.",
+        "Histones are basic proteins.",
+        "A normal human somatic cell contains 23 chromosomes.",
+        "Sister chromatids are held together at the centromere.",
+        "Each chromosome contains many genes.",
+        "Homologous chromosomes separate during anaphase I."
+      ];
+
+      // Build unified QUESTIONS array (354 items)
+      const QUESTIONS = [];
+
+      FB_MCQ_DATA.forEach((item, i) => {
+        const q = {
+          id: `FB-MCQ-${item[0]}`,
+          group: "FB_MCQ",
+          sourceLabel: "Final Bank — MCQ",
+          type: "MCQ",
+          qEn: `${item[0].replace("b", "")}. ${item[1]}`,
+          options: item[2],
+          answer: item[3],
+          qAr: `سؤال اختيار من متعدد رقم ${item[0]} من بنك Final Bank حول تصنيف وخصائص الحيوانات.`,
+          answerAr: `الإجابة الصحيحة هي: ${item[2][item[3]]}`,
+          explanationAr: `تُعد الإجابة (${item[2][item[3]]}) هي الخيار العلمي الأدق وفق منهج علم الحيوان العام (General Zoology).`
+        };
+        q.hintAr = buildSmartHint(q);
+        QUESTIONS.push(q);
+      });
+
+      FB_TF_DATA.forEach((item, i) => {
+        const isTrue = item[1] === 0;
+        const q = {
+          id: `FB-TF-${i + 1}`,
+          group: "FB_TF",
+          sourceLabel: "T/F Final",
+          type: "TF",
+          qEn: `${i + 1}. ${item[0]}`,
+          options: ["True (صح)", "False (خطأ)"],
+          answer: item[1],
+          qAr: `سؤال صواب أم خطأ رقم ${i + 1} من Final Bank: تحقّق من صحة العبارة الإنجليزية العلمية.`,
+          answerAr: isTrue
+            ? "True (صح) — العبارة صحيحة علمياً كما وردت."
+            : "False (خطأ) — العبارة غير صحيحة علمياً ويجب الانتباه للجزء الخاطئ فيها.",
+          explanationAr: isTrue
+            ? "هذه العبارة تتوافق مع الخصائص التشريحية والبيولوجية المقررة في منهج Final Bank."
+            : "تم تصنيف هذه العبارة كـ False (خطأ) في نموذج Final Bank؛ راجع المصطلح الرئيسي في العبارة لتحديد سبب الخطأ."
+        };
+        q.hintAr = buildSmartHint(q);
+        QUESTIONS.push(q);
+      });
+
+      FB_ESSAY_DATA.forEach(item => {
+        const q = {
+          id: item.id,
+          group: "FB_ESSAY",
+          sourceLabel: "Final Bank — مقالي",
+          type: "ESSAY",
+          qEn: item.qEn,
+          modelAnswer: item.modelAnswer,
+          qAr: "سؤال مقالي تفصيلي من الجزء الثالث في Final Bank — اضغط عرض الإجابة النموذجية للمراجعة.",
+          answerAr: "إجابة نموذجية شاملة متوفرة بالأسفل بالنقاط الرئيسية.",
+          explanationAr: "احرص على حفظ النقاط الأساسية والمصطلحات العلمية الإنجليزية كما وردت في الإجابة النموذجية."
+        };
+        q.hintAr = buildSmartHint(q);
+        QUESTIONS.push(q);
+      });
+
+      P2_MCQ_RAW.forEach((item, i) => {
+        const num = i + 1;
+        const keyChar = P2_MCQ_KEY[i] || "A";
+        const ansIdx = LETTER_TO_IDX[keyChar] ?? 0;
+        let group = "P2_MCQ_1_50";
+        if (num > 150) group = "P2_MCQ_151_200";
+        else if (num > 100) group = "P2_MCQ_101_150";
+        else if (num > 50) group = "P2_MCQ_51_100";
+
+        const q = {
+          id: `P2-Q${num}`,
+          group,
+          sourceLabel: `P2 ${group.replace("P2_MCQ_", "MCQ ").replace("_", "–")}`,
+          type: "MCQ",
+          qEn: `Q${num}. ${item[0]}`,
+          options: item[1],
+          answer: ansIdx,
+          qAr: `سؤال اختيار من متعدد رقم ${num} من بنك General Zoology P2.`,
+          answerAr: `الإجابة الصحيحة وفق نموذج الإجابة: ${item[1][ansIdx] || keyChar}`,
+          explanationAr: `الاختيار الصحيح هو (${keyChar}) بحسب نموذج الإجابة الرسمي لبنك P2.`
+        };
+        q.hintAr = buildSmartHint(q);
+        QUESTIONS.push(q);
+      });
+
+      P2_TF_RAW.forEach((stmt, i) => {
+        const isTrue = (P2_TF_KEY[i] || "T") === "T";
+        const qNum = 201 + i;
+        const group = i < 50 ? "P2_TF_1_50" : "P2_TF_51_100";
+        const q = {
+          id: `P2-TF-${qNum}`,
+          group,
+          sourceLabel: i < 50 ? "P2 T/F 1–50" : "P2 T/F 51–100",
+          type: "TF",
+          qEn: `Q${qNum}. ${stmt}`,
+          options: ["True (صح)", "False (خطأ)"],
+          answer: isTrue ? 0 : 1,
+          qAr: `عبارة صواب أم خطأ رقم ${qNum} من بنك General Zoology P2: حدد هل العبارة صحيحة أم خاطئة علمياً.`,
+          answerAr: isTrue
+            ? "True (صح) — العبارة صحيحة علمياً."
+            : "False (خطأ) — العبارة خاطئة علمياً.",
+          explanationAr: isTrue
+            ? "الإجابة الرسمية في مفتاح الإجابات هي True (T) لأن المعلومة العلمية صحيحة."
+            : "الإجابة الرسمية في مفتاح الإجابات هي False (F) لأن العبارة تحتوي على تعميم أو مصطلح غير دقيق."
+        };
+        q.hintAr = buildSmartHint(q);
+        QUESTIONS.push(q);
+      });
+
+      P2_TF_RAW.forEach((stmt, i) => {
+        const isTrue = (P2_TF_KEY[i] || "T") === "T";
+        const qNum = 201 + i;
+        const q = {
+          id: `P2-TF-${qNum}`,
+          group: "P2_TF",
+          sourceLabel: "P2 Bank — T/F",
+          type: "TF",
+          qEn: `Q${qNum}. ${stmt}`,
+          options: ["True (صح)", "False (خطأ)"],
+          answer: isTrue ? 0 : 1,
+          qAr: `عبارة صواب أم خطأ رقم ${qNum} من بنك General Zoology P2.`,
+          answerAr: isTrue ? "True (T) — العبارة صحيحة." : "False (F) — العبارة خاطئة.",
+          explanationAr: isTrue
+            ? "الإجابة الرسمية في مفتاح الإجابات هي True (T)."
+            : "الإجابة الرسمية في مفتاح الإجابات هي False (F)."
+        };
+        q.hintAr = buildSmartHint(q);
+        QUESTIONS.push(q);
+      });
+
+      // State & persistence
+      const defaultState = {
+        theme: "light",
+        mode: "practice",
+        filter: "ALL",
+        search: "",
+        answers: {},
+        mistakes: {},
+        bookmarks: {},
+        openHints: {},
+        openExp: {},
+        exam: { active: false, submitted: false, secondsLeft: 3600, ids: [], answers: {} }
+      };
+
+      function cloneDefault() {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          const parsed = JSON.parse(raw);
+          return { ...cloneDefault(), ...parsed, exam: { ...cloneDefault().exam, ...(parsed.exam || {}) } };
+        } catch {
+          return cloneDefault();
+        }
+      }
+
+      let state = loadState();
+      let examTimerId = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.getElementById("themeBtn").textContent = state.theme === "dark" ? "الوضع النهاري" : "الوضع الليلي";
+      }
+
+      function getFiltered() {
+        if (state.mode === "exam" && state.exam.active && state.exam.ids.length) {
+          const set = new Set(state.exam.ids);
+          return QUESTIONS.filter(q => set.has(q.id));
+        }
+        const query = state.search.trim().toLowerCase();
+        const validGroups = [
+          "FB_MCQ", "FB_TF", "FB_ESSAY",
+          "P2_MCQ_1_50", "P2_MCQ_51_100", "P2_MCQ_101_150", "P2_MCQ_151_200",
+          "P2_TF_1_50", "P2_TF_51_100"
+        ];
+        return QUESTIONS.filter(q => {
+          if (state.filter === "BOOKMARKS" && !state.bookmarks[q.id]) return false;
+          if (state.filter === "MISTAKES" && !state.mistakes[q.id]) return false;
+          if (validGroups.includes(state.filter) && q.group !== state.filter) return false;
+          if (!query) return true;
+          const hay = `${q.id} ${q.qEn} ${(q.options || []).join(" ")} ${q.modelAnswer || ""} ${q.hintAr}`.toLowerCase();
+          return hay.includes(query);
+        });
+      }
+
+      function updateStats(shown) {
+        let answered = 0, correct = 0;
+        QUESTIONS.forEach(q => {
+          if (q.type === "ESSAY") return;
+          const pick = state.answers[q.id];
+          if (pick !== undefined) {
+            answered++;
+            if (pick === q.answer) correct++;
+          }
+        });
+        const mk = Object.keys(state.mistakes).filter(k => state.mistakes[k]).length;
+        const bm = Object.keys(state.bookmarks).filter(k => state.bookmarks[k]).length;
+
+        document.getElementById("statShown").textContent = shown;
+        document.getElementById("statAnswered").textContent = answered;
+        document.getElementById("statCorrect").textContent = correct;
+        document.getElementById("statMistakes").textContent = mk;
+        document.getElementById("statBookmarks").textContent = bm;
+        document.getElementById("mkBadge").textContent = mk;
+        document.getElementById("bmBadge").textContent = bm;
+      }
+
+      function renderMistakesPanel() {
+        const list = document.getElementById("mistakesList");
+        const wrong = QUESTIONS.filter(q => state.mistakes[q.id]);
+        document.getElementById("mistakesCountTitle").textContent = wrong.length;
+        if (!wrong.length) {
+          list.innerHTML = `<div class="q-card">لا توجد أخطاء مسجلة حالياً.</div>`;
+          return;
+        }
+        list.innerHTML = wrong.map(q => {
+          const picked = state.answers[q.id];
+          const pText = picked !== undefined ? q.options[picked] : "لم تتم الإجابة";
+          return `
+            <article class="mistake-card">
+              <div class="q-meta"><span class="badge">${q.id} • ${q.sourceLabel}</span></div>
+              <div class="q-en">${q.qEn}</div>
+              <div style="font-size:13.5px;display:grid;gap:4px;">
+                <div><strong style="color:var(--err-text);">إجابتك:</strong> ${pText}</div>
+                <div><strong style="color:var(--ok-text);">الإجابة الصحيحة:</strong> ${q.options[q.answer]}</div>
+                <div><strong>Hint:</strong> ${q.hintAr}</div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function finishTrainingAndShowMistakes() {
+        QUESTIONS.forEach(q => {
+          if (q.type === "ESSAY") return;
+          const pick = state.answers[q.id];
+          if (pick === undefined) return;
+          if (pick === q.answer) delete state.mistakes[q.id];
+          else state.mistakes[q.id] = true;
+        });
+        saveState();
+        renderMistakesPanel();
+        const panel = document.getElementById("mistakesPanel");
+        panel.classList.add("show");
+        updateStats(getFiltered().length);
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function formatTimer(sec) {
+        const s = Math.max(0, sec);
+        return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      }
+
+      function startExamTimer() {
+        clearInterval(examTimerId);
+        examTimerId = setInterval(() => {
+          if (!state.exam.active || state.exam.submitted) {
+            clearInterval(examTimerId);
+            return;
+          }
+          state.exam.secondsLeft -= 1;
+          document.getElementById("examTimer").textContent = formatTimer(state.exam.secondsLeft);
+          if (state.exam.secondsLeft <= 0) {
+            clearInterval(examTimerId);
+            submitExam();
+          } else if (state.exam.secondsLeft % 10 === 0) {
+            saveState();
+          }
+        }, 1000);
+      }
+
+      function startNewExam() {
+        const pool = QUESTIONS.filter(q => q.type !== "ESSAY");
+        const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 50);
+        state.exam = { active: true, submitted: false, secondsLeft: 3600, ids: picked.map(q => q.id), answers: {} };
+        document.getElementById("examResult").classList.remove("show");
+        document.getElementById("examTimer").textContent = formatTimer(3600);
+        saveState();
+        startExamTimer();
+        renderFeed();
+        showToast("بدأ الامتحان المؤقت (50 سؤالاً)");
+      }
+
+      function submitExam() {
+        if (!state.exam.active) return;
+        state.exam.submitted = true;
+        clearInterval(examTimerId);
+        const items = getFiltered();
+        let correct = 0;
+        items.forEach(q => {
+          const p = state.exam.answers[q.id];
+          if (p === q.answer) correct++;
+          else if (p !== undefined) {
+            state.mistakes[q.id] = true;
+            state.answers[q.id] = p;
+          }
+        });
+        const pct = items.length ? ((correct / items.length) * 100).toFixed(1) : "0.0";
+        const res = document.getElementById("examResult");
+        res.innerHTML = `<div style="font-size:17px;font-weight:800;">نتيجة الامتحان: ${correct} / ${items.length} (${pct}%)</div>`;
+        res.classList.add("show");
+        saveState();
+        renderMistakesPanel();
+        renderFeed();
+        showToast("تم تسليم الامتحان وتحديث الأخطاء");
+      }
+
+      function renderExpCards(q) {
+        const ansDisplay = q.type === "ESSAY" ? q.modelAnswer : q.options[q.answer];
+        return `
+          <div class="exp-card exp-blue">
+            <span class="exp-card-title">1) شرح السؤال (وترجمته بالعربي)</span>
+            <div>${q.qAr}</div>
+          </div>
+          <div class="exp-card exp-green">
+            <span class="exp-card-title">2) ترجمة الإجابة الصحيحة${q.type === "TF" && q.answer === 1 ? " والتوضيح" : ""}</span>
+            <div style="direction:ltr;text-align:left;font-family:'Inter',sans-serif;font-weight:700;white-space:pre-wrap;">${ansDisplay}</div>
+            <div style="margin-top:4px;">${q.answerAr}</div>
+          </div>
+          <div class="exp-card exp-amber">
+            <span class="exp-card-title">3) الهنت / قاعدة الربط (Hint)</span>
+            <div>${q.hintAr}</div>
+          </div>
+          <div class="exp-card exp-violet">
+            <span class="exp-card-title">4) التفسير العلمي المختصر</span>
+            <div>${q.explanationAr}</div>
+          </div>
+        `;
+      }
+
+      function renderFeed() {
+        const items = getFiltered();
+        const feed = document.getElementById("feed");
+        updateStats(items.length);
+
+        if (!items.length) {
+          feed.innerHTML = `<div class="q-card" style="text-align:center;">لا توجد أسئلة مطابقة للتصفية الحالية.</div>`;
+          return;
+        }
+
+        const isExam = state.mode === "exam" && state.exam.active;
+        const examGraded = isExam && state.exam.submitted;
+
+        feed.innerHTML = items.map(q => {
+          const picked = isExam ? state.exam.answers[q.id] : state.answers[q.id];
+          const showFb = isExam ? examGraded : picked !== undefined;
+          const hintOpen = !!state.openHints[q.id];
+          const expOpen = !!state.openExp[q.id];
+          const saved = !!state.bookmarks[q.id];
+
+          const bodyHtml = q.type === "ESSAY"
+            ? `<div class="essay-answer-box ${expOpen ? "show" : ""}">${q.modelAnswer}</div>`
+            : `<div class="options-stack">
+                ${q.options.map((opt, idx) => {
+                  let cls = "opt-btn";
+                  if (isExam && !examGraded) {
+                    if (picked === idx) cls += " active";
+                  } else if (showFb) {
+                    if (idx === q.answer) cls += " correct";
+                    else if (picked === idx) cls += " wrong";
+                  }
+                  return `<button type="button" class="${cls}" data-idx="${idx}">${opt}</button>`;
+                }).join("")}
+              </div>`;
+
+          return `
+            <article class="q-card" data-id="${q.id}">
+              <div class="q-meta">
+                <span class="badge">${q.id}</span>
+                <span class="badge badge-accent">${q.sourceLabel}</span>
+              </div>
+              <div class="q-en">${q.qEn}</div>
+              ${bodyHtml}
+              <div class="card-actions">
+                <button type="button" class="btn-hint">Hint</button>
+                <button type="button" class="btn-exp">${q.type === "ESSAY" ? "الإجابة النموذجية والشرح" : "الإجابة والشرح"}</button>
+                <button type="button" class="bookmark-btn ${saved ? "saved" : ""}">${saved ? "⭐ محفوظ" : "☆ حفظ"}</button>
+              </div>
+              <div class="hint-box ${hintOpen ? "show" : ""}">${q.hintAr}</div>
+              <div class="exp-panel ${expOpen ? "show" : ""}">${renderExpCards(q)}</div>
+            </article>
+          `;
+        }).join("");
+
+        feed.querySelectorAll(".q-card").forEach(card => {
+          const id = card.dataset.id;
+          const q = QUESTIONS.find(x => x.id === id);
+          if (!q) return;
+
+          card.querySelector(".btn-hint").addEventListener("click", () => {
+            state.openHints[id] = !state.openHints[id];
+            card.querySelector(".hint-box").classList.toggle("show", !!state.openHints[id]);
+            saveState();
+          });
+
+          card.querySelector(".btn-exp").addEventListener("click", () => {
+            state.openExp[id] = !state.openExp[id];
+            card.querySelector(".exp-panel").classList.toggle("show", !!state.openExp[id]);
+            const essayBox = card.querySelector(".essay-answer-box");
+            if (essayBox) essayBox.classList.toggle("show", !!state.openExp[id]);
+            saveState();
+          });
+
+          card.querySelector(".bookmark-btn").addEventListener("click", () => {
+            if (state.bookmarks[id]) delete state.bookmarks[id];
+            else state.bookmarks[id] = true;
+            saveState();
+            renderFeed();
+          });
+
+          card.querySelectorAll(".opt-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const idx = Number(btn.dataset.idx);
+              if (isExam) {
+                if (examGraded) return;
+                state.exam.answers[id] = idx;
+                saveState();
+                renderFeed();
+                return;
+              }
+              state.answers[id] = idx;
+              if (idx === q.answer) delete state.mistakes[id];
+              else state.mistakes[id] = true;
+              // Do NOT auto-open explanation panel on answer
+              saveState();
+              renderFeed();
+            });
+          });
+        });
+      }
+
+      function syncModeUI() {
+        const isExam = state.mode === "exam";
+        document.getElementById("modePracticeBtn").classList.toggle("active", !isExam);
+        document.getElementById("modeExamBtn").classList.toggle("active", isExam);
+        document.getElementById("examPanel").classList.toggle("show", isExam);
+        document.getElementById("examTimer").textContent = formatTimer(state.exam.secondsLeft);
+        if (isExam && state.exam.active && !state.exam.submitted) startExamTimer();
+        else clearInterval(examTimerId);
+      }
+
+      // Events
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById("modePracticeBtn").addEventListener("click", () => {
+        state.mode = "practice";
+        saveState();
+        syncModeUI();
+        renderFeed();
+      });
+
+      document.getElementById("modeExamBtn").addEventListener("click", () => {
+        state.mode = "exam";
+        saveState();
+        syncModeUI();
+        renderFeed();
+      });
+
+      document.querySelectorAll("#filterRow button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll("#filterRow button").forEach(b => b.classList.toggle("active", b === btn));
+          saveState();
+          renderFeed();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        state.search = e.target.value;
+        saveState();
+        renderFeed();
+      });
+
+      document.getElementById("finishTrainingBtn").addEventListener("click", finishTrainingAndShowMistakes);
+      document.getElementById("closeMistakesBtn").addEventListener("click", () => {
+        document.getElementById("mistakesPanel").classList.remove("show");
+      });
+
+      document.getElementById("retryMistakesBtn").addEventListener("click", () => {
+        const ids = Object.keys(state.mistakes).filter(k => state.mistakes[k]);
+        if (!ids.length) { showToast("لا توجد أخطاء لإعادة المحاولة"); return; }
+        ids.forEach(id => { delete state.answers[id]; state.openExp[id] = false; });
+        state.filter = "MISTAKES";
+        document.querySelectorAll("#filterRow button").forEach(b => b.classList.toggle("active", b.dataset.filter === "MISTAKES"));
+        document.getElementById("mistakesPanel").classList.remove("show");
+        saveState();
+        renderFeed();
+        showToast(`تم تجهيز ${ids.length} سؤالاً خاطئاً`);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        clearInterval(examTimerId);
+        const keepTheme = state.theme;
+        state = cloneDefault();
+        state.theme = keepTheme;
+        document.getElementById("searchInput").value = "";
+        document.getElementById("mistakesPanel").classList.remove("show");
+        document.getElementById("examResult").classList.remove("show");
+        document.querySelectorAll("#filterRow button").forEach(b => b.classList.toggle("active", b.dataset.filter === "ALL"));
+        syncModeUI();
+        saveState();
+        renderFeed();
+        showToast("تمت إعادة الضبط");
+      });
+
+      document.getElementById("startExamBtn").addEventListener("click", startNewExam);
+      document.getElementById("submitExamBtn").addEventListener("click", submitExam);
+
+      // Boot
+      applyTheme();
+      document.getElementById("searchInput").value = state.search || "";
+      document.querySelectorAll("#filterRow button").forEach(b => b.classList.toggle("active", b.dataset.filter === state.filter));
+      syncModeUI();
+      renderMistakesPanel();
+      renderFeed();
+    })();
+  </script>
+</body>
+</html>
