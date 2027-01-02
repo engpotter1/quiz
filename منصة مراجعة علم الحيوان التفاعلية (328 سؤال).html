@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Zoology Prep • 328 سؤال</title>
+<style>
+:root {
+  --bg: #FAF8F3;
+  --surface: #FFFFFF;
+  --surface-2: #F3EFE6;
+  --text: #1F2421;
+  --text-muted: #5F6863;
+  --border: #E2DACB;
+  --gold: #B8860B;
+  --gold-bright: #D4A017;
+  --gold-soft: #FFF7DF;
+  --gold-border: #E7C86E;
+  --green: #0F7A4D;
+  --green-soft: #E8F8F0;
+  --green-border: #6BC79A;
+  --red: #B42318;
+  --red-soft: #FEECEB;
+  --red-border: #F29C96;
+  --blue: #1D4ED8;
+  --blue-soft: #EFF6FF;
+  --blue-border: #93C5FD;
+  --shadow: 0 2px 10px rgba(31,36,33,0.06);
+  --radius: 14px;
+}
+[data-theme="dark"] {
+  --bg: #0E1117;
+  --surface: #171C26;
+  --surface-2: #202736;
+  --text: #F2F4F8;
+  --text-muted: #9AA5B8;
+  --border: #2B3447;
+  --gold: #E5B94C;
+  --gold-bright: #F0C961;
+  --gold-soft: #2A2414;
+  --gold-border: #6E5820;
+  --green: #3CD08C;
+  --green-soft: #102B20;
+  --green-border: #1F6E4C;
+  --red: #F97066;
+  --red-soft: #2E1414;
+  --red-border: #7A2A27;
+  --blue: #7AA7FF;
+  --blue-soft: #13213D;
+  --blue-border: #274885;
+  --shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+button, input { font-family: inherit; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 12px 60px; }
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-icon {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: #fff; font-weight: 900; font-size: 19px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.brand-title { font-size: 15px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11px; color: var(--gold); font-weight: 700; margin: 0; }
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.progress-track {
+  width: 100%; height: 4px; background: var(--surface-2); overflow: hidden;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--green));
+  transition: width 0.3s ease;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+@media (min-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(5, 1fr); }
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-card.span-2 { grid-column: span 2; }
+@media (min-width: 640px) { .stat-card.span-2 { grid-column: span 1; } }
+.stat-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.stat-value { font-size: 19px; font-weight: 900; margin-top: 2px; }
+.val-green { color: var(--green); }
+.val-red { color: var(--red); }
+.val-gold { color: var(--gold); }
+
+/* Tabs */
+.tabs-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.tab-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn.active {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px rgba(184,134,11,0.28);
+}
+
+/* Controls */
+.controls-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.search-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.search-input {
+  flex: 1 1 220px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--gold); }
+.ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ctrl-btn.danger { color: var(--red); border-color: var(--red-border); background: var(--red-soft); }
+.ctrl-btn.gold { color: var(--gold); border-color: var(--gold-border); background: var(--gold-soft); }
+.pills-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pill-btn.active {
+  background: var(--text);
+  color: var(--surface);
+  border-color: var(--text);
+}
+.pill-btn.batch-active {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 4px 2px 10px;
+}
+
+/* Question Card */
+.q-list { display: flex; flex-direction: column; gap: 12px; }
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.badge-id { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); direction: ltr; }
+.badge-ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+.badge-err { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+.star-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-radius: 10px;
+  width: 34px; height: 34px;
+  font-size: 17px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.star-btn.saved {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold-bright);
+}
+.q-stem {
+  direction: ltr;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.opts-grid { display: flex; flex-direction: column; gap: 7px; }
+.opts-tf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt-btn {
+  width: 100%;
+  direction: ltr;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.12s, background 0.12s;
+}
+.opt-btn.tf-btn { direction: rtl; text-align: center; justify-content: center; font-weight: 800; font-size: 14px; }
+.opt-btn:hover { border-color: var(--gold); }
+.opt-btn.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 800;
+}
+.opt-btn.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red);
+  font-weight: 800;
+}
+.opt-btn.dimmed { opacity: 0.65; }
+
+/* Essay */
+.essay-actions { display: flex; flex-direction: column; gap: 8px; }
+.essay-toggle {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.essay-model {
+  direction: ltr;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.mastery-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mastery-btn {
+  padding: 9px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mastery-btn.got-active { background: var(--green); border-color: var(--green); color: #fff; }
+.mastery-btn.rev-active { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+/* Help buttons & panels */
+.help-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.help-btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.help-hint { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+.help-tr { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+.help-exp { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+
+.panel {
+  margin-top: 8px;
+  border-radius: 11px;
+  padding: 11px 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.panel.hidden { display: none; }
+.panel-hint {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--text);
+}
+.panel-tr {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--text);
+}
+.panel-exp {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: var(--text);
+}
+.kw-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  direction: ltr;
+  margin: 0 2px;
+}
+.kw-q { background: #FDE68A; color: #78350F; border: 1px solid #D97706; }
+.kw-a { background: #A7F3D0; color: #064E3B; border: 1px solid #059669; }
+.kw-f { background: #FECACA; color: #7F1D1D; border: 1px solid #DC2626; }
+[data-theme="dark"] .kw-q { background: #5C430C; color: #FDE68A; border-color: #B48318; }
+[data-theme="dark"] .kw-a { background: #0C4730; color: #A7F3D0; border-color: #1A8759; }
+[data-theme="dark"] .kw-f { background: #5A1919; color: #FECACA; border-color: #B43838; }
+
+.retry-btn {
+  margin-top: 8px;
+  border: 1px solid var(--red-border);
+  background: var(--red-soft);
+  color: var(--red);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.empty-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.err-box {
+  background: #FEECEB;
+  color: #7F1D1D;
+  border: 2px solid #DC2626;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px;
+  direction: ltr;
+  text-align: left;
+  font-family: monospace;
+  font-size: 12px;
+}
+.confirm-bar {
+  display: none;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--red-soft);
+  border: 1px solid var(--red-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+}
+.confirm-bar.show { display: flex; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon">Z</div>
+      <div>
+        <h1 class="brand-title">Zoology Prep • 328 سؤال</h1>
+        <p class="brand-sub">منصة المراجعة التفاعلية الشاملة</p>
+      </div>
+    </div>
+    <button id="themeToggle" class="theme-btn" type="button">🌙 ليلي</button>
+  </div>
+  <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+</header>
+
+<main class="container">
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">تم الحل</div>
+      <div id="statDone" class="stat-value">0 / 328</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">صح ✅</div>
+      <div id="statCorrect" class="stat-value val-green">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">خطأ ❌</div>
+      <div id="statWrong" class="stat-value val-red">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">نسبة الدقة</div>
+      <div id="statAcc" class="stat-value val-gold">0%</div>
+    </div>
+    <div class="stat-card span-2">
+      <div class="stat-label">المحفوظات ⭐</div>
+      <div id="statBm" class="stat-value val-gold">0</div>
+    </div>
+  </section>
+
+  <nav id="tabsBar" class="tabs-wrap" aria-label="الأقسام"></nav>
+
+  <section class="controls-card">
+    <div class="search-row">
+      <input id="searchInput" class="search-input" type="search" placeholder="ابحث بالعربي أو الإنجليزي أو رقم السؤال أو الكلمة المفتاحية...">
+      <button id="shuffleBtn" class="ctrl-btn gold" type="button">🔀 خلط الأسئلة</button>
+      <button id="resetBtn" class="ctrl-btn danger" type="button">🗑️ إعادة الضبط</button>
+    </div>
+    <div id="confirmResetBar" class="confirm-bar">
+      <span>هل تريد مسح كل الإجابات والمحفوظات؟</span>
+      <div style="display:flex;gap:6px;">
+        <button id="confirmResetYes" class="ctrl-btn danger" type="button">نعم، امسح الكل</button>
+        <button id="confirmResetNo" class="ctrl-btn" type="button">إلغاء</button>
+      </div>
+    </div>
+    <div id="topicBar" class="pills-row" style="display:none;"></div>
+    <div id="batchBar" class="pills-row" style="display:none;"></div>
+  </section>
+
+  <div class="results-bar">
+    <span id="resultsCount">جاري التحميل...</span>
+    <span id="deckHint" style="color:var(--gold);">اضغط على الهنت/الترجمة/الشرح لفتحه</span>
+  </div>
+
+  <div id="qList" class="q-list"></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var QUESTIONS = [];
+
+function addFM(id, q, a, b, c, d, ans, kwQ, kwA, tr, exp) {
+  QUESTIONS.push({
+    id: id, section: "final_mcq", topic: "Final Bank", type: "mcq",
+    q: q, opts: ["A) " + a, "B) " + b, "C) " + c, "D) " + d],
+    ans: ans, kwQ: kwQ, kwA: kwA, tr: tr, exp: exp
+  });
+}
+
+function addFE(id, q, model, kwQ, kwA, tr, exp) {
+  QUESTIONS.push({
+    id: id, section: "final_essay", topic: "Final Essay", type: "essay",
+    q: q, model: model, kwQ: kwQ, kwA: kwA, tr: tr, exp: exp
+  });
+}
+
+function addPM(num, topic, q, opts, ans, kwQ, kwA, tr, exp) {
+  QUESTIONS.push({
+    id: "p" + num, num: num, section: "p2_mcq", topic: topic, type: "mcq",
+    q: num + ". " + q, opts: opts, ans: ans, kwQ: kwQ, kwA: kwA, tr: tr, exp: exp
+  });
+}
+
+function addPT(num, topic, q, ans, kwQ, clue, tr, exp) {
+  QUESTIONS.push({
+    id: "tf" + num, num: num, section: "p2_tf", topic: topic, type: "tf",
+    q: num + ". " + q, ans: ans, kwQ: kwQ, kwA: clue, tr: tr, exp: exp
+  });
+}
+
+/* ================= PART 1: FINAL BANK MCQs (25) ================= */
+addFM("f1", "How many external rows of ciliated comb plates are typically present on the body of ctenophores, and what is their primary function?", "Eight rows; used for locomotion", "Six rows; used for respiration", "Four rows; used for capturing prey", "Ten rows; used for structural support", 0, "ctenophores / comb plates", "Eight rows; locomotion", "كم عدد الصفوف الخارجية من الصفائح المشطية المهدبة في جسم المشطيات وما وظيفتها الأساسية؟", "المشطيات تحمل 8 صفوف مشطية مهدبة تُستخدم للحركة والسباحة في الماء.");
+addFM("f2", "Which of the following are common names for organisms belonging to the Phylum Ctenophora?", "Portuguese man-of-war or jellyfish", "Sea walnuts or comb jellies", "Sea anemones or brain corals", "Sea urchins or sand dollars", 1, "common names Ctenophora", "Sea walnuts or comb jellies", "أي مما يلي يُعد من الأسماء الشائعة للكائنات المنتمية لشعبة المشطيات؟", "تُعرف المشطيات باسم جوز البحر أو الهلاميات المشطية (Sea walnuts / comb jellies).");
+addFM("f3", "Which of the following best describes the general body symmetry and structural organization of organisms in Phylum Platyhelminthes?", "Bilaterally symmetrical and acoelomate", "Radially symmetrical and coelomate", "Asymmetrical and pseudocoelomate", "Bilaterally symmetrical and coelomate", 0, "Platyhelminthes symmetry", "Bilaterally symmetrical and acoelomate", "أي مما يلي يصف بدقة تناظر الجسم والتنظيم البنيوي في شعبة الديدان المفلطحة؟", "الديدان المفلطحة متناظرة جانبياً وعديمة التجويف الجسمي (acoelomate).");
+addFM("f4", "What is the primary function of specialized flame cells found in Platyhelminthes?", "Photosynthesis and energy storage", "Excretion and osmoregulation", "Rapid cellular regeneration", "Sexual gamete production", 1, "flame cells", "Excretion and osmoregulation", "ما الوظيفة الأساسية للخلايا اللهبية المتخصصة الموجودة في الديدان المفلطحة؟", "الخلايا اللهبية مسؤولة عن الإخراج وتنظيم الأسموزية في الديدان المفلطحة.");
+addFM("f5", "How is fertilization typically achieved in most members of Phylum Platyhelminthes?", "External fertilization in open water columns", "Asexual budding only", "Internal fertilization", "Parthenogenesis without gametes", 2, "fertilization Platyhelminthes", "Internal fertilization", "كيف يتم الإخصاب عادة في معظم أفراد شعبة الديدان المفلطحة؟", "يتم الإخصاب غالباً داخلياً (Internal fertilization) في معظم الديدان المفلطحة.");
+addFM("f6", "Planaria exhibit an exceptional capacity to regenerate missing parts. Which cellular population is primarily responsible for driving this remarkable regenerative ability?", "The presence of unspecialized stem cells (neoblasts) that can proliferate and differentiate", "A lack of any nervous system coordination", "Exclusive reliance on endospore formation", "The complete absence of cellular membranes", 0, "Planaria regenerate", "stem cells (neoblasts)", "تمتلك البلاناريا قدرة استثنائية على التجدد؛ ما نوع الخلايا المسؤول عن ذلك؟", "الخلايا الجذعية غير المتخصصة (Neoblasts) تتكاثر وتتمايز لتعويض الأجزاء المفقودة.");
+addFM("f7", "In parasitic flatworms such as tapeworms and flukes, which structures serve as critical adaptations for maintaining position inside the host?", "Ciliated comb plates and flagella", "Flame cells and nephridia", "Radula and muscular foot", "Hooks and suckers", 3, "tapeworms and flukes", "Hooks and suckers", "في الديدان المفلطحة الطفيلية كالشريطية والمثقوبات، ما التراكيب التي تساعدها على الثبات داخل العائل؟", "تستخدم الخطاطيف والممصات (Hooks and suckers) للتشبث بأنسجة العائل.");
+addFM("f8", "Which of the following structural characteristics is uniquely associated with members of Phylum Aschelminthes (roundworms) in comparison to simpler acoelomate worms?", "A true coelom lined entirely by mesoderm", "A pseudocoel and a complete alimentary canal with a muscular pharynx", "Radial symmetry and an incomplete gastrovascular cavity", "Metameric segmentation with paired parapodia", 1, "Aschelminthes / roundworms", "pseudocoel and complete alimentary canal", "أي سمة بنيوية تميز الديدان الأسطوانية عن الديدان الأبسط عديمة التجويف؟", "تمتلك تجويفاً كاذباً (pseudocoel) وقناة هضمية كاملة ذات بلعوم عضلي.");
+addFM("f9", "How do the reproductive characteristics typically differ between Phylum Aschelminthes and many common annelids like earthworms?", "Aschelminthes are strictly monoecious, whereas earthworms are dioecious.", "Both groups are exclusively asexual through budding.", "Aschelminthes are dioecious with distinct sexes, whereas earthworms are monoecious (hermaphroditic).", "Aschelminthes exhibit internal budding, while annelids lack sexual organs.", 2, "reproductive Aschelminthes vs earthworms", "Aschelminthes dioecious, earthworms monoecious", "كيف تختلف الخصائص التناسلية بين الديدان الأسطوانية وديدان الأرض الحلقية؟", "الأسطوانية منفصلة الجنس (dioecious) بينما دودة الأرض خنثى (monoecious).");
+addFM("f10", "The defining anatomical feature of Phylum Annelida that reflects division of the body into repeated serial segments is called:", "Metameric segmentation (metamerism)", "Radial cleavage", "Pseudocoelomate partitioning", "Cellular aggregation", 0, "Annelida repeated segments", "Metameric segmentation (metamerism)", "تُسمى السمة التشريحية المميزة لشعبة الحلقيات بتقسيم الجسم إلى حلقات متكررة بـ:", "التقسيم العقلي/الميتاميري (Metamerism) هو العلامة الأبرز للديدان الحلقية.");
+addFM("f11", "In aquatic annelids such as Nereis, what are the lateral appendages used for swimming and movement, and what structure do they bear?", "Spicules; used for anchoring", "Tentacles; used exclusively for gas exchange", "Parapodia; bearing setae for swimming and locomotion", "Flame cells; used for filtration", 2, "Nereis lateral appendages", "Parapodia; bearing setae", "في الحلقيات المائية مثل النيريس، ما الزوائد الجانبية المستخدمة للسباحة وماذا تحمل؟", "تستخدم الأقدام الجانبية (Parapodia) التي تحمل أشواكاً (setae) للسباحة والحركة.");
+addFM("f12", "Which physiological systems are characteristic of advanced annelids like earthworms for internal transport and waste removal?", "Open circulatory system and flame cells", "Absence of a circulatory system with diffusion-only respiration", "Single-chambered heart with Malpighian tubules", "Closed circulatory system and nephridia for excretion", 3, "earthworms transport and waste", "Closed circulatory system and nephridia", "ما الأجهزة الفسيولوجية المميزة للحلقيات المتقدمة كدودة الأرض للنقل والإخراج؟", "تمتلك جهازاً دورياً مغلقاً ونفريديا (nephridia) لإخراج الفضلات.");
+addFM("f13", "In Arthropoda, Excretion takes place through ....", "malpighian tubules", "antennae", "Ciliated comb plates and flagella", "Flame cells", 0, "Arthropoda excretion", "malpighian tubules", "في مفصليات الأرجل، يتم الإخراج عن طريق:", "أنابيب ملبيجي (Malpighian tubules) هي عضو الإخراج الرئيسي في معظم مفصليات الأرجل.");
+addFM("f14", "During the larval development of gastropods, a 180-degree counterclockwise rotation of the visceral mass relative to the head and foot occurs. What is the primary evolutionary or functional consequence of this process known as torsion?", "It enhances swimming speed and propulsion efficiency in pelagic environments.", "It positions the mantle cavity and gills anteriorly, allowing clean water to enter near the head and improving sensory assessment, although it results in the disadvantage of waste elimination near the mouth.", "It completely converts a true coelomate body plan into a reduced pseudocoelomate condition.", "It eliminates the radula entirely and shifts the organism into a strict parasite lifestyle.", 1, "torsion gastropods 180-degree", "mantle cavity and gills anteriorly", "ما النتيجة الوظيفية الرئيسية لعملية الالتواء (torsion) في يرقات بطنيات القدم؟", "تضع تجويف البرنس والخياشيم للأمام قرب الرأس لدخول ماء نظيف مع عيب طرح الفضلات قرب الفم.");
+addFM("f15", "Cephalopods possess a closed circulatory system and use hemocyanin as their respiratory pigment, unlike most other molluscs. Which structural adaptation compensates for the lower oxygen affinity and carrying capacity of hemocyanin compared to vertebrate hemoglobin in active cephalopods?", "The presence of accessory branchial hearts at the base of each gill that elevate blood pressure and accelerate blood flow through the respiratory surfaces.", "The complete replacement of gills with internal pulmonate lung books.", "The encapsulation of hemocyanin inside nucleated red blood cells.", "A drastic reduction in resting metabolic rate that eliminates oxygen bottlenecks.", 0, "Cephalopods hemocyanin", "accessory branchial hearts", "ما التكيف التركيبي الذي يعوض انخفاض كفاءة الهيموسيانين في رأسيات القدم النشطة؟", "توجد قلوب خيشومية مساعدة عند قاعدة كل خيشوم لرفع ضغط الدم وتسريع تدفقه.");
+addFM("f16", "In sea stars (Asteroidea), water enters the water vascular system through the madreporite. What is the exact sequence of structures through which water flows from the exterior to the ampullae and tube feet?", "Ring canal to stone canal to radial canal to lateral canal to ampullae", "Stone canal to ring canal to radial canal to lateral canal to ampullae", "Radial canal to ring canal to stone canal to lateral canal to ampullae", "Lateral canal to radial canal to ring canal to stone canal to ampullae", 1, "madreporite water sequence", "Stone → Ring → Radial → Lateral → Ampullae", "ما التسلسل الدقيق لمسار الماء في الجهاز الوعائي المائي لنجم البحر بعد المصفاة؟", "يمر الماء من القناة الحجرية ← الحلقية ← الشعاعية ← الجانبية ← الأمبولات.");
+addFM("f17", "Echinoderm adults exhibit pentamerous secondary radial symmetry, yet their free-swimming bipinnaria and brachiolaria larvae display what type of symmetry?", "Asymmetry", "Spherical symmetry", "Primary radial symmetry", "Bilateral symmetry", 3, "bipinnaria brachiolaria larvae", "Bilateral symmetry", "ما نوع التناظر في يرقات شوكيات الجلد السابحة (bipinnaria وbrachiolaria)؟", "اليرقات متناظرة جانبياً (Bilateral symmetry) رغم أن البالغين متناظرون شعاعياً.");
+addFM("f18", "Hemichordates (acorn worms) were once classified within Phylum Chordata due to a specific dorsal structure. What is this structure, and why is it no longer regarded as a true notochord?", "The stomochord, which is a flexible outpocketing of the buccal cavity, but it lacks the true mesodermal cellular core and fibrous sheath characteristic of a chordate notochord.", "The nerve cord, which is hollow and runs ventrally instead of dorsally.", "The endostyle, which functions as a mucous filter but lacks thyroid hormone synthesis.", "The branchial basket, which forms rigid jaw suspensions.", 0, "Hemichordates acorn worms", "stomochord (lacks true core)", "ما التركيب الذي جعل نصف الحبليات تُصنف سابقاً مع الحبليات ولماذا لا يُعد حبلاً ظهرياً حقيقياً؟", "الستوموكورد (stomochord) امتداد من تجويف الفم يفتقر للتركيب الميزودرمي والغمد الليفي.");
+addFM("f19", "The body plan of an acorn worm (class Enteropneusta) is distinctly tripartite. What are the three successive anatomical regions from anterior to posterior?", "Head, thorax, and abdomen", "Proboscis, collar, and trunk", "Lophophore, pedicel, and foot", "Prosomat, mesosomat, and metasomat", 1, "acorn worm tripartite", "Proboscis, collar, and trunk", "ما المناطق التشريحية الثلاث المتتالية في جسم دودة البلوط من الأمام إلى الخلف؟", "يتكون جسمها من الخرطوم (Proboscis) والطوق (Collar) والجذع (Trunk).");
+addFM("f20", "Which combination represents the four fundamental, defining synapomorphies of Phylum Chordata that must be present at least during embryonic development?", "Backbone, cranium, jaws, and paired appendages", "Coelom, metamerism, closed circulation, and ventral nerve cord", "Notochord, dorsal hollow nerve cord, pharyngeal slits or pouches, and postanal tail", "Endostyle, vertebral column, amniotic egg, and mammary glands", 2, "four synapomorphies Chordata", "Notochord, dorsal nerve cord, pharyngeal slits, postanal tail", "أي مجموعة تمثل الصفات الأساسية الأربع المميزة لشعبة الحبليات؟", "الحبل الظهري، الحبل العصبي الظهري الأجوف، الشقوق البلعومية، والذيل خلف الشرج.");
+addFM("f21", "In cephalochordates like Amphioxus (Branchiostoma), the notochord persists throughout life and extends all the way to the anterior tip. What is the primary function of their pharyngeal slits and surrounding atrium?", "Filter feeding, where water enters the mouth, passes through pharyngeal slits into an atrial cavity, and exits via an atriopore while food is trapped in mucus.", "Pulmonary gas exchange identical to terrestrial lung ventilation.", "Acoustic echolocation and pressure transduction.", "Excretion of concentrated uric acid crystals.", 0, "Amphioxus pharyngeal slits", "Filter feeding (mucus)", "ما الوظيفة الأساسية للشقوق البلعومية والردهة المحيطة بها في السهيم (Amphioxus)؟", "تُستخدم للتغذية بالترشيح حيث يُحتجز الغذاء في المخاط ويخرج الماء عبر الفتحة الأذينية.");
+addFM("f22", "Ascidian (tunicate) tadpole larvae exhibit all standard chordate hallmarks, but upon metamorphosis into sessile adults, many features regress. Which core chordate structures are retained in the adult tunicate?", "The notochord and postanal tail", "The dorsal hollow nerve cord", "The pharyngeal slits (stigmata) and the endostyle", "Segmented somites and myomeres", 2, "adult tunicate retained", "pharyngeal slits (stigmata) and endostyle", "أي تراكيب حبلية أساسية يحتفظ بها الطور البالغ في الغلاليات (tunicates) بعد التحول؟", "يحتفظ البالغ بالشقوق البلعومية (stigmata) والقناة البلعومية/الإندوستايل فقط.");
+addFM("f23", "Pharyngeal gill slits are present in Hemichordata and Chordata, supporting their grouping within Deuterostomia. Which feature links Echinodermata to this same clade despite lacking pharyngeal slits as adults?", "Embryological patterns: radial indeterminate cleavage, enterocoelous coelom formation, and development of the blastopore into the adult anus.", "Spiral and determinate cleavage with schizocoely.", "Possession of a chitinous exoskeleton and molting cycles.", "Formation of the mouth directly from the embryonic blastopore.", 0, "Echinodermata Deuterostomia link", "radial indeterminate cleavage, anus", "ما السمة التي تربط شوكيات الجلد بثانويات الفم رغم فقدانها للشقوق البلعومية في البلوغ؟", "الأنماط الجنينية: التفلج الشعاعي غير المحدد وتكوّن الشرج من الثقب الأرومي.");
+addFM("f24", "The radula is a chitinous ribbon armed with rows of teeth found in most molluscs. Which major molluscan class has secondarily lost the radula entirely as an adaptation to filter feeding?", "Gastropoda", "Polyplacophora", "Bivalvia", "Cephalopoda", 2, "lost the radula", "Bivalvia", "أي طائفة رئيسية من الرخويات فقدت اللسان المبردي (radula) تماماً للتكيف مع التغذية بالترشيح؟", "ذوات المصراعين (Bivalvia) فقدت المبرد لأنها تعتمد على الترشيح.");
+addFM("f25", "Echinoderms, hemichordates, and chordates share deuterostome characteristics. Which embryological feature uniquely separates deuterostomes from typical protostome phyla like molluscs and annelids?", "Spiral and determinate cleavage patterns with early fixed blastomere fates.", "Radial, indeterminate cleavage, enterocoelous coelom formation, and the blastopore forming the anus.", "Schizocoelous coelom formation via solid mesodermal band splitting.", "The blastopore developing directly into the adult mouth.", 1, "separates deuterostomes from protostomes", "Radial, indeterminate, blastopore → anus", "ما السمة الجنينية التي تميز ثانويات الفم عن أوليات الفم كالرخويات والحلقيات؟", "التفلج الشعاعي غير المحدد وتكوين التجويف المعوي وتحول الثقب الأرومي إلى شرج.");
+
+/* ================= PART 2: FINAL BANK ESSAYS (3) ================= */
+addFE("e1", "General characteristics of cephalochordate", "1. Notochord well-developed and persists throughout life extending from tail to tip of snout/head (cephalo = head).\n2. Over 100 pharyngeal gill slits for filter feeding.\n3. Dorsal hollow nerve cord.\n4. Post-anal tail.\n5. Marine and fish-like (both ends pointed).\n6. No normal vertebrate endoskeleton.\n7. External fertilization.\n8. Some metamerism (segmentation) in musculature.\n9. No heart.\n10. Hemocyanin pigment (no hemoglobin).\n11. Closed circulatory system.", "cephalochordate", "notochord to head, >100 gill slits, no heart, hemocyanin, closed circulation", "اذكر الخصائص العامة للرأس حبليات (مثل السهيم).", "ركز على بقاء الحبل الظهري مدى الحياة للرأس، وجود أكثر من 100 شق بلعومي، غياب القلب، والجهاز الدوري المغلق بالهيموسيانين.");
+addFE("e2", "General Biological Characteristics of Cartilaginous fishes", "1. Skeleton made of cartilage, not bone.\n2. Notochord gradually replaced by a cartilaginous backbone in adults.\n3. Buoyancy: lack a swim bladder; use an oil-filled liver to maintain buoyancy.\n4. Heart: two-chambered with a conus arteriosus containing valves.\n5. Blood chemistry: ureotelic (excrete urea) and maintain high levels of urea and TMO (trimethylamine oxide) in blood to survive in saltwater.\n6. Fertilization: internal, aided by claspers (modified pelvic fins) in males.", "Cartilaginous fishes", "cartilage skeleton, oil-filled liver, 2-chamber heart, urea+TMO, internal fertilization (claspers)", "اذكر الخصائص البيولوجية العامة للأسماك الغضروفية.", "احفظ المحاور الستة: الهيكل الغضروفي، الكبد الدهني للطفو، القلب ذو الحجرتين، اليوريا وTMO، والإخصاب الداخلي بالماسكات.");
+addFE("e3", "Unique characteristics of Aves", "1. Single occipital condyle for extensive head and neck movement.\n2. Very thin epidermis without sweat glands.\n3. Uropygial (preening) gland at dorsal base of tail producing oil to waterproof feathers (absent in pigeons, parrots, hawks, owls which have powdery down instead).\n4. 12 pairs of cranial nerves; very large cerebellum and optic lobes.\n5. Single middle-ear bone called the columella (stapes in mammals).\n6. No urinary bladder (weight reduction).\n7. Cloaca reabsorbs water back into bloodstream so uric acid is excreted concentrated as urate salts with feces.\n8. Females of most species possess only one functional (left) ovary to reduce body mass.", "Unique characteristics of Aves", "single occipital condyle, uropygial gland, columella, no urinary bladder, cloaca, left ovary only", "اذكر الخصائص الفريدة للطيور (Aves).", "تذكّر تكيفات الطيران وتخفيف الوزن: غياب المثانة، مبيض أيسر واحد، الغدة الزيتية، العظم المفرد بالأذن (columella)، ولقمة قفوية واحدة.");
+
+/* ================= PART 3: GENERAL ZOOLOGY P2 - 200 MCQs ================= */
+/* Cell Biology 1-50 */
+addPM(1,"Cell Biology","Who first discovered cells in 1665 while examining a thin slice of cork?",["A) Robert Hooke","B) Rudolf Virchow","C) Matthias Schleiden","D) Theodor Schwann"],0,"1665 / cork","Robert Hooke","من أول من اكتشف الخلايا عام 1665 في شريحة الفلين؟","روبرت هوك هو أول من شاهد خلايا الفلين تحت المجهر سنة 1665.");
+addPM(2,"Cell Biology","To Robert Hooke, the cells of cork looked like:",["A) Round beads on a string","B) Long branching threads","C) Coiled double spirals","D) Tiny boxes or a honeycomb"],3,"Hooke cork looked like","Tiny boxes / honeycomb","كيف بدت خلايا الفلين لروبرت هوك؟","شبهها بصناديق صغيرة تشبه قرص العسل (honeycomb).");
+addPM(3,"Cell Biology","The statement that all cells are produced by the division of pre-existing cells was made by:",["A) Schwann","B) Virchow","C) Schleiden","D) Hooke"],1,"pre-existing cells","Virchow","من القائل بأن جميع الخلايا تنشأ من انقسام خلايا موجودة مسبقاً؟","رودلف فيرشو (Virchow) هو صاحب هذا المبدأ في نظرية الخلية.");
+addPM(4,"Cell Biology","Which statement is part of the cell theory?",["A) All cells are surrounded by a rigid cell wall","B) Cells can arise spontaneously from non-living matter","C) All cells contain a membrane-bound nucleus","D) The cell is the basic unit of life in all living things"],3,"cell theory","basic unit of life","أي عبارة تمثل جزءاً من نظرية الخلية؟","تنص النظرية على أن الخلية هي الوحدة الأساسية للحياة في كل الكائنات.");
+addPM(5,"Cell Biology","Which set of structures is common to all cells?",["A) Cell membrane, Golgi body and lysosomes","B) Cell membrane, ribosomes and cytoplasm","C) Nucleus, mitochondria and ribosomes","D) Cell wall, cytoplasm and chloroplasts"],1,"common to all cells","membrane, ribosomes, cytoplasm","ما مجموعة التراكيب المشتركة بين جميع الخلايا؟","كل خلية (بدائية أو حقيقية) تحتوي على غشاء خلوي وريبوسومات وسيتوبلازم.");
+addPM(6,"Cell Biology","Which feature is characteristic of a prokaryotic cell?",["A) It has an extensive endoplasmic reticulum","B) It contains many mitochondria","C) It lacks a membrane-bound nucleus","D) It divides by meiosis"],2,"prokaryotic cell","lacks membrane-bound nucleus","أي سمة تميز الخلية بدائية النواة؟","البدائيات ليس لها نواة حقيقية محاطة بغلاف نووي.");
+addPM(7,"Cell Biology","In a prokaryotic cell, the DNA is mainly located in the:",["A) Capsule","B) Nucleolus","C) Nuclear envelope","D) Nucleoid region"],3,"prokaryotic DNA located","Nucleoid region","أين يقع الـ DNA الرئيسي في الخلية بدائية النواة؟","يتجمع في منطقة النيوكليويد (Nucleoid) داخل السيتوبلازم.");
+addPM(8,"Cell Biology","A small circular DNA molecule found in bacteria, separate from the main chromosome, is called a:",["A) Centriole","B) Pilus","C) Plasmid","D) Nucleosome"],2,"small circular DNA bacteria","Plasmid","ما اسم جزيء الـ DNA الدائري الصغير المنفصل في البكتيريا؟","يُعرف بالبلازميد (Plasmid) وهو مستقل عن الكروموسوم الرئيسي.");
+addPM(9,"Cell Biology","Ribosomes of prokaryotic cells are of the type:",["A) 70S","B) 80S","C) 90S","D) 60S"],0,"Ribosomes prokaryotic","70S","من أي نوع تكون ريبوسومات بدائيات النواة؟","ريبوسومات البدائيات 70S، بينما الحقيقيات 80S.");
+addPM(10,"Cell Biology","Prokaryotic cells usually divide by:",["A) Meiosis","B) Binary fission","C) Budding of the nucleus","D) Mitosis"],1,"Prokaryotic divide by","Binary fission","كيف تنقسم الخلايا بدائية النواة عادةً؟","تنقسم بالانشطار الثنائي (Binary fission).");
+addPM(11,"Cell Biology","Which of the following is found in eukaryotic cells but not in prokaryotic cells?",["A) DNA","B) Cell membrane","C) Membrane-bound organelles","D) Ribosomes"],2,"eukaryotic NOT prokaryotic","Membrane-bound organelles","ما الذي يوجد في حقيقية النواة ولا يوجد في البدائية؟","العضيات المحاطة بأغشية خاصة بحقيقية النواة فقط.");
+addPM(12,"Cell Biology","Which group is NOT made of eukaryotic cells?",["A) Bacteria","B) Fungi","C) Plants","D) Protists"],0,"NOT eukaryotic","Bacteria","أي مجموعة لا تتكون من خلايا حقيقية النواة؟","البكتيريا بدائية النواة (prokaryotic).");
+addPM(13,"Cell Biology","Eukaryotic DNA differs from prokaryotic DNA in being:",["A) Linear and associated with proteins","B) Located only in the cytoplasm","C) Single-stranded and circular","D) Circular and free of proteins"],0,"Eukaryotic DNA differs","Linear and associated with proteins","بم يختلف الـ DNA في حقيقيات النواة عن البدائيات؟","يكون خطياً ومرتبطاً ببروتينات الهستون.");
+addPM(14,"Cell Biology","Which structure is typical of animal cells but not of the plant cells described in the lecture?",["A) Ribosomes","B) Centrioles","C) Golgi bodies","D) Mitochondria"],1,"animal NOT plant","Centrioles","أي تركيب يميز الخلايا الحيوانية دون النباتية؟","السنتريولات (المركزيات) تميز الخلايا الحيوانية.");
+addPM(15,"Cell Biology","Which of the following is absent from animal cells?",["A) Lysosomes","B) Cytoskeleton","C) Centrioles","D) Chloroplasts"],3,"absent from animal cells","Chloroplasts","أي مما يلي يغيب عن الخلايا الحيوانية؟","البلاستيدات الخضراء موجودة في الخلايا النباتية فقط.");
+addPM(16,"Cell Biology","Compared with animal cells, plant cells typically have:",["A) A large central vacuole","B) A more rounded shape","C) A more extensive cytoskeleton","D) Many more lysosomes"],0,"plant cells typically have","large central vacuole","مقارنة بالخلية الحيوانية، تمتلك الخلية النباتية عادةً:","فجوة عصارية مركزية كبيرة تخزن الماء وتمنحها الدعامة.");
+addPM(17,"Cell Biology","The basic structure of the cell membrane is a:",["A) Double layer of nucleic acids","B) Lipid bilayer with embedded proteins","C) Single layer of cellulose fibres","D) Protein bilayer with embedded sugars"],1,"structure cell membrane","Lipid bilayer with proteins","ما التركيب الأساسي لغشاء الخلية؟","طبقة مزدوجة من الدهون تنغرس فيها البروتينات.");
+addPM(18,"Cell Biology","The two main types of membrane proteins are:",["A) Contractile and hormonal proteins","B) Histone and non-histone proteins","C) Integral and peripheral proteins","D) Fibrous and storage proteins"],2,"two types membrane proteins","Integral and peripheral","ما النوعان الرئيسيان لبروتينات الغشاء الخلوي؟","البروتينات المدمجة (integral) والطرفية (peripheral).");
+addPM(19,"Cell Biology","Which molecule crosses the lipid part of the cell membrane most rapidly?",["A) Glucose","B) Oxygen","C) Sodium ion","D) Potassium ion"],1,"crosses lipid most rapidly","Oxygen","أي جزيء يعبر الجزء الدهني من الغشاء بأسرع شكل؟","الأكسجين لأنه صغير وغير قطبي يذوب بسهولة في الدهون.");
+addPM(20,"Cell Biology","Polar molecules penetrate the cell membrane slowly mainly because they:",["A) Have no electrical or chemical properties","B) Have low solubility in the non-polar lipid region","C) Are all larger than membrane proteins","D) Are destroyed by membrane enzymes"],1,"Polar molecules slowly","low solubility in lipid","لماذا تخترق الجزيئات القطبية الغشاء ببطء؟","لأن ذائبيتها منخفضة جداً في المنطقة الدهنية غير القطبية.");
+addPM(21,"Cell Biology","Which organelle is the control centre of the cell?",["A) Nucleus","B) Lysosome","C) Golgi body","D) Mitochondrion"],0,"control centre","Nucleus","أي عضية تُعد مركز التحكم في الخلية؟","النواة هي مركز التحكم لأنها تحمل المادة الوراثية.");
+addPM(22,"Cell Biology","The nuclear envelope is best described as:",["A) A network of microtubules","B) A rigid wall made of cellulose","C) A single membrane without openings","D) A double membrane containing pores"],3,"nuclear envelope","double membrane with pores","ما الوصف الأدق للغلاف النووي؟","غشاء مزدوج تتخلله ثقوب نووية لتبادل المواد.");
+addPM(23,"Cell Biology","The nucleolus is mainly concerned with the production of:",["A) Mitochondria","B) Ribosomes","C) Lysosomes","D) Vacuoles"],1,"nucleolus production","Ribosomes","بماذا تُعنى النوية بشكل أساسي؟","تصنيع الريبوسومات داخل النواة.");
+addPM(24,"Cell Biology","Chromatin is composed of:",["A) RNA and lipids","B) DNA and carbohydrates","C) DNA and proteins","D) Proteins and phospholipids"],2,"Chromatin composed of","DNA and proteins","مم يتكون الكروماتين؟","يتكون من الـ DNA المرتبط بالبروتينات.");
+addPM(25,"Cell Biology","The liquid portion of the cytoplasm is called the:",["A) Stroma","B) Cytosol","C) Matrix","D) Nucleoplasm"],1,"liquid portion cytoplasm","Cytosol","ماذا يُسمى الجزء السائل من السيتوبلازم؟","السيتوسول (Cytosol) هو الوسط السائل الذي تسبح فيه العضيات.");
+addPM(26,"Cell Biology","Which of the following is a cytoplasmic inclusion?",["A) Golgi body","B) Mitochondrion","C) Glycogen granules","D) Lysosome"],2,"cytoplasmic inclusion","Glycogen granules","أي مما يلي يُعد من المكتنفات/المحتويات السيتوبلازمية غير الحية؟","حبيبات الجليكوجين تُعد مكتنفات تخزينية غير غشائية.");
+addPM(27,"Cell Biology","Melanin granules are inclusions found mainly in:",["A) Red blood cells","B) Skin and hair cells","C) Fat cells","D) Muscle and liver cells"],1,"Melanin granules","Skin and hair cells","أين توجد حبيبات الميلانين بشكل رئيسي؟","في خلايا الجلد والشعر لإكسابهما اللون.");
+addPM(28,"Cell Biology","The main site of ATP synthesis by cellular respiration is the:",["A) Golgi body","B) Ribosome","C) Mitochondrion","D) Peroxisome"],2,"ATP synthesis","Mitochondrion","ما الموقع الرئيسي لتصنيع الـ ATP بالتنفس الخلوي؟","الميتوكوندريا هي بيت الطاقة في الخلية.");
+addPM(29,"Cell Biology","Which feature allows mitochondria to replicate themselves?",["A) They contain their own DNA and RNA","B) They contain hydrolytic enzymes","C) They are attached to the nuclear envelope","D) They are surrounded by a cell wall"],0,"mitochondria replicate","own DNA and RNA","ما السمة التي تسمح للميتوكوندريا بالتضاعف الذاتي؟","امتلاكها لـ DNA وRNA خاصين بها.");
+addPM(30,"Cell Biology","Besides energy production, mitochondria help to:",["A) Form the cell wall","B) Regulate calcium ion concentration","C) Synthesize cellulose","D) Package secretory proteins"],1,"Besides energy, mitochondria","Regulate calcium ion","إلى جانب إنتاج الطاقة، تساعد الميتوكوندريا في:","تنظيم تركيز أيونات الكالسيوم داخل الخلية.");
+addPM(31,"Cell Biology","The interior of a lysosome is kept acidic (about pH 5) by:",["A) A sodium channel","B) Breakdown of chlorophyll","C) Diffusion of oxygen","D) A proton (H+) pump"],3,"lysosome acidic pH 5","proton (H+) pump","كيف يُحفظ وسط الليسوسوم حامضياً (pH ~5)؟","عبر مضخة البروتونات (H+) التي تضخ أيونات الهيدروجين للداخل.");
+addPM(32,"Cell Biology","Lysosomes are called \"suicidal bags\" because their enzymes can:",["A) Destroy the cell wall from outside","B) Digest the cell itself when it dies","C) Stop DNA replication","D) Produce toxic oxygen gas"],1,"suicidal bags","Digest the cell itself","لماذا تُسمى الليسوسومات بالأكياس الانتحارية؟","لأن إنزيماتها قادرة على هضم الخلية نفسها عند موتها.");
+addPM(33,"Cell Biology","Which function belongs to lysosomes?",["A) Digesting worn-out cell components and engulfed bacteria","B) Producing ATP","C) Synthesizing proteins for export","D) Trapping light energy"],0,"function lysosomes","Digesting worn-out components","أي وظيفة تخص الليسوسومات؟","هضم العضيات التالفة والبكتيريا المبتلعة.");
+addPM(34,"Cell Biology","Ribosomes are composed of:",["A) mRNA and carbohydrate","B) tRNA and phospholipid","C) DNA and lipid","D) rRNA and protein"],3,"Ribosomes composed of","rRNA and protein","مم تتكون الريبوسومات؟","من الرنا الريبوسومي (rRNA) والبروتين.");
+addPM(35,"Cell Biology","Proteins to be exported from the cell are mainly synthesized by:",["A) Free ribosomes","B) Smooth endoplasmic reticulum","C) Attached ribosomes","D) Nucleoli"],2,"exported proteins synthesized","Attached ribosomes","من يصنع البروتينات المخصصة للتصدير خارج الخلية؟","الريبوسومات المرتبطة بالشبكة الإندوبلازمية الخشنة.");
+addPM(36,"Cell Biology","Rough endoplasmic reticulum differs from smooth endoplasmic reticulum by having:",["A) Ribosomes on its surface","B) Its own circular DNA","C) A double outer membrane","D) Chlorophyll in its membranes"],0,"Rough vs smooth ER","Ribosomes on surface","بم تختلف الشبكة الخشنة عن الملساء؟","بوجود الريبوسومات على سطح الشبكة الخشنة.");
+addPM(37,"Cell Biology","In muscle fibers, the endoplasmic reticulum is known as the:",["A) Golgi network","B) Sarcolemma","C) Sarcoplasmic reticulum","D) Cytoskeleton"],2,"ER in muscle fibers","Sarcoplasmic reticulum","ماذا تُسمى الشبكة الإندوبلازمية في الألياف العضلية؟","تُعرف بالشبكة الساركوبلازمية (Sarcoplasmic reticulum).");
+addPM(38,"Cell Biology","The flattened, membrane-bounded sacs of the endoplasmic reticulum are called:",["A) Cisternae","B) Grana","C) Cristae","D) Thylakoids"],0,"flattened sacs ER","Cisternae","ماذا تُسمى الأكياس الغشائية المسطحة في الشبكة الإندوبلازمية؟","تُسمى صهاريج (Cisternae).");
+addPM(39,"Cell Biology","Which is NOT one of the main components of the cytoskeleton?",["A) Nucleosomes","B) Microtubules","C) Intermediate filaments","D) Microfilaments"],0,"NOT cytoskeleton","Nucleosomes","أي مما يلي ليس من مكونات الهيكل الخلوي؟","النيوكليوسومات خاصة بتعبئة الـ DNA وليست من الهيكل الخلوي.");
+addPM(40,"Cell Biology","Which function depends mainly on the cytoskeleton?",["A) Synthesis of ATP","B) Breakdown of hydrogen peroxide","C) Storage of genetic information","D) Movement of chromosomes during division"],3,"depends on cytoskeleton","Movement of chromosomes","أي وظيفة تعتمد أساساً على الهيكل الخلوي؟","حركة الكروموسومات أثناء الانقسام عبر خيوط المغزل.");
+addPM(41,"Cell Biology","The \"wrapping and packaging department\" of the cell is the:",["A) Mitochondrion","B) Nucleus","C) Golgi body","D) Ribosome"],2,"wrapping and packaging","Golgi body","ما العضية المسماة بقسم التغليف والتعبئة في الخلية؟","جهاز جولجي يعدّل ويغلف البروتينات ويوزعها.");
+addPM(42,"Cell Biology","Which organelle is the site of lysosome formation?",["A) Chloroplast","B) Nucleolus","C) Mitochondrion","D) Golgi body"],3,"lysosome formation","Golgi body","أي عضية تُعد موقع تكوين الليسوسومات؟","تتشكل الليسوسومات من جهاز جولجي.");
+addPM(43,"Cell Biology","The addition of certain carbohydrates to proteins to form glycoproteins takes place in the:",["A) Golgi body","B) Lysosome","C) Mitochondrion","D) Vacuole"],0,"form glycoproteins","Golgi body","أين تتم إضافة الكربوهيدرات للبروتينات لتكوين جليكوبروتينات؟","تتم عملية الجلكزة (Glycosylation) في جهاز جولجي.");
+addPM(44,"Cell Biology","Which organelle is responsible for the utilization of hydrogen peroxide (H2O2)?",["A) Ribosome","B) Nucleolus","C) Centriole","D) Peroxisome"],3,"hydrogen peroxide H2O2","Peroxisome","أي عضية مسؤولة عن استهلاك وتفكيك فوق أكسيد الهيدروجين (H2O2)؟","البيروكسيسوم (Peroxisome) يفكك H2O2 السام.");
+addPM(45,"Cell Biology","The crispness of lettuce is mainly due to:",["A) Proteins made by ribosomes","B) Chlorophyll in chloroplasts","C) Enzymes inside lysosomes","D) Water stored in vacuoles"],3,"crispness of lettuce","Water in vacuoles","إلام تعود قرمشة أوراق الخس أساساً؟","إلى ضغط الامتلاء الناتج عن الماء المخزن في الفجوات العصارية.");
+addPM(46,"Cell Biology","Chloroplasts appear green because they contain:",["A) Haemoglobin","B) Melanin","C) Chlorophyll","D) Glycogen"],2,"Chloroplasts green","Chlorophyll","لماذا تبدو البلاستيدات الخضراء باللون الأخضر؟","لاحتوائها على صبغة الكلوروفيل.");
+addPM(47,"Cell Biology","The main function of chloroplasts is to:",["A) Package proteins for secretion","B) Digest worn-out organelles","C) Release energy from sugar by respiration","D) Trap light energy to produce food"],3,"function chloroplasts","Trap light to produce food","ما الوظيفة الرئيسية للبلاستيدات الخضراء؟","امتصاص الطاقة الضوئية لصنع الغذاء بالبناء الضوئي.");
+addPM(48,"Cell Biology","Stacks of thylakoids inside a chloroplast are called:",["A) Grana","B) Stroma","C) Cisternae","D) Cristae"],0,"Stacks of thylakoids","Grana","ماذا تُسمى تكدسات الثايلاكويدات داخل البلاستيدة الخضراء؟","تُسمى جرانا (Grana).");
+addPM(49,"Cell Biology","The cell wall of a plant cell is located:",["A) Around the nucleus only","B) Outside the cell membrane","C) Around each chloroplast","D) Inside the cell membrane"],1,"cell wall located","Outside cell membrane","أين يقع الجدار الخلوي للخلية النباتية؟","يقع خارج الغشاء الخلوي (outside).");
+addPM(50,"Cell Biology","The main function of the plant cell wall is to:",["A) Digest food particles","B) Produce ATP","C) Provide support and protection","D) Control gene expression"],2,"function plant cell wall","support and protection","ما الوظيفة الأساسية للجدار الخلوي النباتي؟","توفير الدعم والحماية للخلية النباتية.");
+
+/* Proteins 51-100 */
+addPM(51,"Proteins","The monomers from which proteins are built are:",["A) Amino acids","B) Fatty acids","C) Monosaccharides","D) Nucleotides"],0,"monomers proteins","Amino acids","ما الوحدات البنائية التي تتكون منها البروتينات؟","الأحماض الأمينية هي مونومرات البروتينات.");
+addPM(52,"Proteins","How many commonly occurring amino acids are found in proteins?",["A) 20","B) 13","C) 64","D) 4"],0,"commonly occurring amino acids","20","كم عدد الأحماض الأمينية الشائعة في البروتينات؟","يوجد 20 حمضاً أمينياً شائعاً.");
+addPM(53,"Proteins","A polymer of amino acids is called a:",["A) Polypeptide","B) Polynucleotide","C) Triglyceride","D) Polysaccharide"],0,"polymer amino acids","Polypeptide","ماذا يُسمى بوليمر الأحماض الأمينية؟","عديد الببتيد (Polypeptide).");
+addPM(54,"Proteins","Which of the following is attached to the alpha carbon of a typical amino acid?",["A) Two carboxyl groups, a hydroxyl group and a base","B) A carboxyl group, a fatty acid, glycerol and a hydrogen atom","C) An amino group, a carboxyl group, a hydrogen atom and an R group","D) An amino group, a phosphate group, a sugar and an R group"],2,"alpha carbon attached","amino, carboxyl, H, R group","ما المجموعات المرتبطة بكربون ألفا في الحمض الأميني النموذجي؟","مجموعة أمين وكربوكسيل وذرة هيدروجين ومجموعة جانبية R.");
+addPM(55,"Proteins","Amino acids differ from one another in their:",["A) R groups (side chains)","B) Amino groups","C) Carboxyl groups","D) Alpha carbon atoms"],0,"Amino acids differ in","R groups","فيمَ تختلف الأحماض الأمينية عن بعضها البعض؟","في المجموعة الجانبية (R group).");
+addPM(56,"Proteins","The simplest amino acid, whose R group is a single hydrogen atom, is:",["A) Alanine","B) Glutamine","C) Glycine","D) Proline"],2,"simplest amino acid","Glycine","ما أبسط حمض أميني مجموعته R ذرة هيدروجين واحدة؟","الجلايسين (Glycine).");
+addPM(57,"Proteins","Amino acids with non-polar R groups are generally:",["A) Hydrophilic","B) Hydrophobic","C) Positively charged","D) Negatively charged"],1,"non-polar R groups","Hydrophobic","كيف تكون الأحماض الأمينية ذات المجموعات R غير القطبية؟","كارهة للماء (Hydrophobic).");
+addPM(58,"Proteins","Amino acids with polar R groups are generally:",["A) Hydrophobic","B) Insoluble in water","C) Hydrophilic","D) Unable to form hydrogen bonds"],2,"polar R groups","Hydrophilic","كيف تكون الأحماض الأمينية ذات المجموعات R القطبية؟","محبة للماء (Hydrophilic).");
+addPM(59,"Proteins","Which of the following is an acidic amino acid?",["A) Valine","B) Lysine","C) Arginine","D) Aspartic acid"],3,"acidic amino acid","Aspartic acid","أي مما يلي يُعد حمضاً أمينياً حامضياً؟","حمض الأسبارتيك (Aspartic acid).");
+addPM(60,"Proteins","Which of the following is a basic amino acid?",["A) Serine","B) Lysine","C) Glutamic acid","D) Leucine"],1,"basic amino acid","Lysine","أي مما يلي يُعد حمضاً أمينياً قاعدياً؟","الليسين (Lysine).");
+addPM(61,"Proteins","Which amino acid has a sulfhydryl (SH) group able to form disulfide bridges?",["A) Serine","B) Cysteine","C) Valine","D) Alanine"],1,"sulfhydryl SH disulfide","Cysteine","أي حمض أميني يحمل مجموعة SH لتكوين جسور ثنائية الكبريتيد؟","السيستين (Cysteine).");
+addPM(62,"Proteins","\"Essential amino acids\" are those that:",["A) Are made in large amounts by the body","B) Must be obtained from the diet","C) Are found only in enzymes","D) Contain no nitrogen"],1,"Essential amino acids","obtained from diet","ما المقصود بالأحماض الأمينية الأساسية؟","التي لا يصنعها الجسم ويجب الحصول عليها من الغذاء.");
+addPM(63,"Proteins","The bond that joins two amino acids together is the:",["A) Glycosidic bond","B) Phosphodiester bond","C) Ester bond","D) Peptide bond"],3,"bond joins amino acids","Peptide bond","ما الرابطة التي تربط حمضين أمينيين معاً؟","الرابطة الببتيدية (Peptide bond).");
+addPM(64,"Proteins","Formation of a peptide bond is a condensation reaction because:",["A) A water molecule is consumed","B) A water molecule is released","C) Oxygen gas is released","D) Carbon dioxide is absorbed"],1,"condensation reaction","water molecule released","لماذا يُعد تكوين الرابطة الببتيدية تفاعل تكثيف؟","لأنه يُطلق جزيء ماء عند حدوثه.");
+addPM(65,"Proteins","The free amino group at one end of a polypeptide chain marks the:",["A) R-terminus","B) N-terminus","C) C-terminus","D) Active site"],1,"free amino group end","N-terminus","ما اسم الطرف الحامل لمجموعة أمين حرة في عديد الببتيد؟","الطرف الأميني (N-terminus).");
+addPM(66,"Proteins","The repeating sequence that forms the polypeptide backbone is:",["A) N-C-C","B) C-O-C","C) C-P-O","D) N-N-C"],0,"polypeptide backbone","N-C-C","ما التسلسل المتكرر في العمود الفقري لعديد الببتيد؟","التسلسل المتكرر هو N-C-C.");
+addPM(67,"Proteins","The function of a protein depends mainly on its:",["A) Total number of water molecules","B) Color in solution","C) Position in the diet","D) Specific three-dimensional conformation"],3,"function protein depends","three-dimensional conformation","على ماذا تعتمد وظيفة البروتين أساساً؟","على شكله ثلاثي الأبعاد المحدد.");
+addPM(68,"Proteins","The three-dimensional shape of a protein is determined by:",["A) The order of its amino acids","B) The thickness of the cell membrane","C) The amount of glucose present","D) The number of nucleoli in the cell"],0,"3D shape determined by","order of amino acids","ما الذي يحدد الشكل ثلاثي الأبعاد للبروتين؟","ترتيب/تسلسل الأحماض الأمينية فيه.");
+addPM(69,"Proteins","The primary structure of a protein is:",["A) Its coiling into an alpha helix","B) The folding caused by R group interactions","C) The joining of several polypeptides","D) Its unique sequence of amino acids"],3,"primary structure","sequence of amino acids","ما المقصود بالبنية الأولية للبروتين؟","تسلسله الفريد من الأحماض الأمينية.");
+addPM(70,"Proteins","The precise primary structure of a protein is determined by:",["A) Temperature of the cytoplasm","B) Chaperone proteins","C) pH of the blood","D) Inherited genetic information"],3,"precise primary determined by","genetic information","ما الذي يحدد البنية الأولية الدقيقة للبروتين؟","المعلومات الوراثية الموروثة في الـ DNA.");
+addPM(71,"Proteins","Lysozyme, an enzyme that attacks bacteria, is a single polypeptide of:",["A) 129 amino acids","B) 574 amino acids","C) 20 amino acids","D) 1000 amino acids"],0,"Lysozyme amino acids","129 amino acids","كم عدد الأحماض الأمينية في إنزيم الليزوزيم؟","يتكون من سلسلة واحدة بها 129 حمضاً أمينياً.");
+addPM(72,"Proteins","Sickle cell disease is caused by:",["A) Absence of disulfide bridges in insulin","B) Lack of iron in the diet","C) A single amino acid substitution in haemoglobin","D) Loss of one whole haemoglobin chain"],2,"Sickle cell caused by","single amino acid substitution","ما سبب مرض فقر الدم المنجلي؟","استبدال حمض أميني واحد في جزيء الهيموجلوبين.");
+addPM(73,"Proteins","The sickle shape of red blood cells results from:",["A) Digestion of the cells by lysosomes","B) Crystallization of abnormal haemoglobin","C) Swelling of the nucleus","D) Loss of the cell membrane"],1,"sickle shape results from","Crystallization abnormal Hb","ينتج الشكل المنجلي لخلايا الدم الحمراء عن:","تبلور الهيموجلوبين غير الطبيعي داخلها.");
+addPM(74,"Proteins","Secondary structure is stabilized mainly by hydrogen bonds between:",["A) R groups of cysteine only","B) Separate protein molecules only","C) Sugar residues and lipids","D) Atoms of the polypeptide backbone"],3,"Secondary structure H-bonds","polypeptide backbone","بين أي ذرات تتكون الروابط الهيدروجينية المثبتة للبنية الثانوية؟","بين ذرات العمود الفقري لعديد الببتيد.");
+addPM(75,"Proteins","The alpha helix and the beta pleated sheet are examples of:",["A) Primary structure","B) Tertiary structure","C) Quaternary structure","D) Secondary structure"],3,"alpha helix beta sheet","Secondary structure","يُعد حلزون ألفا وصفائح بيتا مثالين على:","البنية الثانوية للبروتين.");
+addPM(76,"Proteins","In an alpha helix, hydrogen bonding occurs at every:",["A) Second amino acid","B) Twentieth amino acid","C) Fourth amino acid","D) Tenth amino acid"],2,"alpha helix every","Fourth amino acid","كل كم حمض أميني تحدث الرابطة الهيدروجينية في حلزون ألفا؟","كل أربعة أحماض أمينية.");
+addPM(77,"Proteins","The great strength of silk fibers is mainly due to:",["A) Many peptide bonds in alpha helices","B) Ionic bonds with calcium","C) Many hydrogen bonds in beta pleated sheets","D) Disulfide bridges between sugars"],2,"strength silk fibers","H-bonds beta pleated sheets","ما سبب القوة الكبيرة لألياف الحرير؟","كثرة الروابط الهيدروجينية في صفائح بيتا المطوية.");
+addPM(78,"Proteins","Tertiary structure results mainly from interactions involving:",["A) R groups of the same polypeptide","B) Membrane phospholipids","C) DNA bases","D) Two different cells"],0,"Tertiary structure interactions","R groups same polypeptide","عن أي تفاعلات تنشأ البنية الثلاثية أساساً؟","تفاعلات بين المجموعات R في السلسلة نفسها.");
+addPM(79,"Proteins","Which of the following is a strong covalent bond that stabilizes tertiary structure?",["A) Van der Waals interaction","B) Hydrogen bond","C) Disulfide bridge","D) Ionic bond"],2,"strong covalent tertiary","Disulfide bridge","أي رابطة تساهمية قوية تثبت البنية الثلاثية؟","الجسر ثنائي الكبريتيد (Disulfide bridge).");
+addPM(80,"Proteins","Hydrophobic interactions in a folded protein occur among:",["A) Non-polar R groups","B) Peptide bonds only","C) Polar R groups","D) Charged R groups"],0,"Hydrophobic interactions","Non-polar R groups","بين أي مجموعات تحدث التفاعلات الكارهة للماء في البروتين المطوي؟","بين المجموعات R غير القطبية.");
+addPM(81,"Proteins","Quaternary structure is found only in proteins that:",["A) Act as enzymes","B) Consist of two or more polypeptide chains","C) Have disulfide bridges","D) Contain at least one alpha helix"],1,"Quaternary structure only","two or more polypeptide chains","متى توجد البنية الرباعية في البروتين؟","فقط عندما يتكون من سلسلتين أو أكثر من عديدات الببتيد.");
+addPM(82,"Proteins","Collagen consists of:",["A) Two chains of nucleotides","B) A single globular polypeptide","C) Four chains with heme groups","D) Three polypeptide chains supercoiled like a rope"],3,"Collagen consists of","Three chains like rope","مم يتكون بروتين الكولاجين؟","من ثلاث سلاسل عديد ببتيد ملفوفة معاً كالحبل.");
+addPM(83,"Proteins","Haemoglobin is composed of:",["A) Four polypeptide chains of two kinds","B) Three identical fibrous chains","C) One chain of 129 amino acids","D) Two chains of polysaccharide"],0,"Haemoglobin composed of","Four chains of two kinds","مم يتكون الهيموجلوبين؟","من أربع سلاسل عديد ببتيد من نوعين (2 ألفا و2 بيتا).");
+addPM(84,"Proteins","The unravelling of a protein's shape due to heat or pH change is called:",["A) Condensation","B) Translation","C) Denaturation","D) Renaturation"],2,"unravelling protein shape","Denaturation","ماذا يُسمى تفكك شكل البروتين بسبب الحرارة أو الـ pH؟","المسخ أو التدنتر (Denaturation).");
+addPM(85,"Proteins","Which of the following is LEAST likely to denature a protein?",["A) A sharp change in pH","B) Keeping it at its normal physiological conditions","C) A large rise in temperature","D) A very high salt concentration"],1,"LEAST likely denature","normal physiological conditions","أي مما يلي الأقل احتمالاً لإحداث مسخ للبروتين؟","إبقاؤه في ظروفه الفسيولوجية الطبيعية.");
+addPM(86,"Proteins","Proteins that help other proteins to fold correctly are called:",["A) Histones","B) Receptors","C) Chaperones","D) Antibodies"],2,"help proteins fold","Chaperones","ماذا تُسمى البروتينات التي تساعد غيرها على الانطواء الصحيح؟","الشابرونات (Chaperones).");
+addPM(87,"Proteins","A chaperonin facilitates folding by:",["A) Adding new genes to the cell","B) Providing a protected hollow cylinder for the polypeptide","C) Changing the amino acid sequence","D) Cutting the polypeptide into amino acids"],1,"chaperonin facilitates","protected hollow cylinder","كيف يسهل الشابرونين عملية الانطواء؟","بتوفير أسطوانة جوفاء محمية ينطوي داخلها البروتين.");
+addPM(88,"Proteins","Which technique is used to determine the three-dimensional conformation of proteins?",["A) Karyotyping","B) Light microscopy","C) X-ray crystallography","D) Cell fractionation"],2,"determine 3D conformation","X-ray crystallography","أي تقنية تُستخدم لتحديد البنية ثلاثية الأبعاد للبروتين؟","دراسة البلورات بالأشعة السينية (X-ray crystallography).");
+addPM(89,"Proteins","Fibrous proteins are generally:",["A) Used mainly as hormones","B) Made only of one amino acid","C) Soluble in water and spherical","D) Insoluble in water and physically tough"],3,"Fibrous proteins generally","Insoluble and tough","بماذا تتصف البروتينات الليفية عموماً؟","غير قابلة للذوبان في الماء وقوية متماسكة.");
+addPM(90,"Proteins","Globular proteins are characterized by:",["A) Compact rounded shapes and water solubility","B) Lack of any tertiary structure","C) Long insoluble sheets","D) Occurrence only in hair and horns"],0,"Globular proteins","rounded and water soluble","بماذا تتميز البروتينات الكروية؟","شكلها المدمج المستدير وذوبانها في الماء.");
+addPM(91,"Proteins","The main protein of hair, horns and feathers is:",["A) Keratin","B) Ovalbumin","C) Casein","D) Collagen"],0,"hair horns feathers","Keratin","ما البروتين الرئيسي في الشعر والقرون والريش؟","الكيراتين (Keratin).");
+addPM(92,"Proteins","Which pair of proteins is important in tendons and ligaments?",["A) Collagen and elastin","B) Amylase and catalase","C) Casein and ovalbumin","D) Actin and insulin"],0,"tendons and ligaments","Collagen and elastin","أي زوج من البروتينات مهم في الأوتار والأربطة؟","الكولاجين والإيلاستين.");
+addPM(93,"Proteins","The two contractile proteins responsible for muscle movement are:",["A) Collagen and keratin","B) Actin and myosin","C) Elastin and casein","D) Insulin and glucagon"],1,"contractile muscle","Actin and myosin","ما البروتينان المنقبضان المسؤولان عن حركة العضلات؟","الأكتين والميوسين.");
+addPM(94,"Proteins","Ovalbumin is a storage protein found in:",["A) Red blood cells","B) Muscle","C) Egg white","D) Milk"],2,"Ovalbumin","Egg white","أين يوجد بروتين الأوفالبومين التخزيني؟","في بياض البيض.");
+addPM(95,"Proteins","The storage protein of milk that supplies amino acids to baby mammals is:",["A) Keratin","B) Haemoglobin","C) Casein","D) Elastin"],2,"storage protein milk","Casein","ما البروتين التخزيني في الحليب؟","الكازين (Casein).");
+addPM(96,"Proteins","Which hormone signals cells to take up glucose when blood sugar is high?",["A) Glucagon","B) Insulin","C) Catalase","D) Amylase"],1,"glucose high take up","Insulin","أي هرمون يحفز الخلايا على امتصاص الجلوكوز عند ارتفاع سكر الدم؟","الإنسولين (Insulin).");
+addPM(97,"Proteins","When blood glucose is too low, the hormone that causes glucose release is:",["A) Insulin","B) Casein","C) Lysozyme","D) Glucagon"],3,"blood glucose low","Glucagon","أي هرمون يحرر الجلوكوز عند انخفاضه في الدم؟","الجلوكاجون (Glucagon).");
+addPM(98,"Proteins","Cholesterol receptors on the cell membrane allow the cell to take in:",["A) Haemoglobin by diffusion","B) Glucose by osmosis","C) Antibodies by exocytosis","D) LDL by endocytosis"],3,"Cholesterol receptors","LDL by endocytosis","تسمح مستقبلات الكوليسترول للخلية بإدخال:","LDL عبر الإدخال الخلوي (endocytosis).");
+addPM(99,"Proteins","Antibodies are an example of:",["A) Contractile proteins","B) Protective proteins","C) Structural proteins","D) Storage proteins"],1,"Antibodies example","Protective proteins","الأجسام المضادة مثال على:","البروتينات الوقائية/الدفاعية.");
+addPM(100,"Proteins","The enzyme catalase converts hydrogen peroxide into:",["A) Hydrogen and nitrogen","B) Water and carbon dioxide","C) Glucose and oxygen","D) Water and oxygen"],3,"catalase converts H2O2","Water and oxygen","إلام يحوّل إنزيم الكاتاليز فوق أكسيد الهيدروجين؟","إلى ماء وأكسجين (Water and oxygen).");
+
+/* Physiology 101-150 */
+addPM(101,"Physiology","Physiology is best defined as the science of:",["A) Organismal function from subcellular to whole-organism level","B) The external shape of organisms only","C) The fossil record of animals","D) Naming and classifying animals"],0,"Physiology defined","Organismal function","ما التعريف الأدق لعلم وظائف الأعضاء (الفسيولوجيا)؟","دراسة وظائف الكائن الحي من المستوى دون الخلوي حتى الكائن الكامل.");
+addPM(102,"Physiology","The self-regulating process that keeps the internal environment constant is:",["A) Pinocytosis","B) Ovulation","C) Locomotion","D) Homeostasis"],3,"keeps internal constant","Homeostasis","ما العملية التي تحافظ على ثبات البيئة الداخلية؟","الاتزان الداخلي (Homeostasis).");
+addPM(103,"Physiology","In blood glucose regulation, which hormone is released when glucose rises after a meal?",["A) Insulin","B) Parathyroid hormone","C) Adrenaline","D) Thyroxine"],0,"glucose rises after meal","Insulin","أي هرمون يُفرز عند ارتفاع سكر الدم بعد وجبة؟","الإنسولين لخفض السكر إلى المستوى الطبيعي.");
+addPM(104,"Physiology","In a homeostatic control system, the structure that detects a change is the:",["A) Receptor","B) Effector","C) Control center","D) Stimulus"],0,"detects a change","Receptor","ما الجزء الذي يرصد التغير في نظام الاتزان الداخلي؟","المستقبل (Receptor).");
+addPM(105,"Physiology","In the insulin example, liver and muscle cells act as the:",["A) Signaling molecules","B) Receptors","C) Effectors","D) Stimuli"],2,"liver and muscle insulin","Effectors","في مثال الإنسولين، تعمل خلايا الكبد والعضلات كـ:","أعضاء استجابة/منفذات (Effectors).");
+addPM(106,"Physiology","In cell-cell communication, the correct sequence is:",["A) Signal, reception, transduction, response","B) Response, signal, transduction, reception","C) Transduction, signal, response, reception","D) Reception, response, signal, transduction"],0,"cell-cell communication","Signal → reception → transduction → response","ما التسلسل الصحيح للتواصل بين الخلايا؟","إشارة ← استقبال ← نقل الإشارة ← استجابة.");
+addPM(107,"Physiology","Which branch of physiology compares functions among different kinds of animals?",["A) Comparative physiology","B) Endocrinology","C) Molecular physiology","D) Developmental physiology"],0,"compares different animals","Comparative physiology","أي فرع يقارن الوظائف بين أنواع الحيوانات المختلفة؟","الفسيولوجيا المقارنة (Comparative physiology).");
+addPM(108,"Physiology","At the organism level, gas exchange may be carried out by:",["A) Kidneys and bladder","B) Sensory organs","C) Lungs, gills or tracheae","D) Bones and ligaments"],2,"gas exchange organism","Lungs, gills or tracheae","كيف يتم تبادل الغازات على مستوى الكائن؟","عن طريق الرئات أو الخياشيم أو القصبات الهوائية.");
+addPM(109,"Physiology","The central nervous system consists of the:",["A) Sensory organs and glands","B) Nerves of the limbs only","C) Heart and blood vessels","D) Brain and spinal cord"],3,"central nervous system","Brain and spinal cord","مم يتكون الجهاز العصبي المركزي؟","من المخ والحبل الشوكي.");
+addPM(110,"Physiology","Which organs form the renal (urinary) system?",["A) Pituitary, thyroid and adrenals","B) Kidneys, ureters and bladder","C) Trachea, bronchi and lungs","D) Liver, pancreas and spleen"],1,"renal urinary system","Kidneys, ureters and bladder","ما الأعضاء التي تكوّن الجهاز البولي؟","الكليتان والحالبان والمثانة.");
+addPM(111,"Physiology","Hormones are released by the:",["A) Integumentary system","B) Respiratory system","C) Endocrine system","D) Skeletal system"],2,"Hormones released by","Endocrine system","ما الجهاز الذي يفرز الهرمونات؟","جهاز الغدد الصماء (Endocrine system).");
+addPM(112,"Physiology","Which is part of the integumentary system?",["A) Sweat glands","B) Ureters","C) Trachea","D) Tendons"],0,"integumentary system","Sweat glands","أي مما يلي جزء من الجهاز اللحافي (الجلدي)؟","الغدد العرقية (Sweat glands).");
+addPM(113,"Physiology","The body's natural defense system depends mainly on:",["A) Sebaceous glands","B) Cartilage","C) Red blood cells","D) White blood cells"],3,"natural defense system","White blood cells","على ماذا يعتمد نظام الدفاع الطبيعي للجسم أساساً؟","على خلايا الدم البيضاء (WBCs).");
+addPM(114,"Physiology","Which is one of the main purposes of locomotion?",["A) Digesting food","B) Removing nitrogenous waste","C) Exchanging gases","D) Escaping from danger"],3,"purpose of locomotion","Escaping from danger","أي مما يلي من الأغراض الرئيسية للحركة؟","الهروب من الخطر والبحث عن الغذاء.");
+addPM(115,"Physiology","Which type of bone is the femur?",["A) Long bone","B) Short bone","C) Flat bone","D) Irregular bone"],0,"type bone femur","Long bone","ما نوع عظمة الفخذ (femur)؟","عظمة طويلة (Long bone).");
+addPM(116,"Physiology","The bones of the wrist and ankle are classified as:",["A) Short bones","B) Sesamoid bones","C) Flat bones","D) Long bones"],0,"wrist and ankle","Short bones","كيف تُصنف عظام الرسغ والكاحل؟","عظام قصيرة (Short bones).");
+addPM(117,"Physiology","The bones of the vertebral column are examples of:",["A) Short bones","B) Irregular bones","C) Long bones","D) Flat bones"],1,"vertebral column","Irregular bones","تُعد عظام العمود الفقري مثالاً على:","العظام غير المنتظمة (Irregular bones).");
+addPM(118,"Physiology","Which bone embedded in a tendon is a sesamoid bone?",["A) Vertebra","B) Patella","C) Skull","D) Femur"],1,"sesamoid bone","Patella","أي عظمة منغرسة داخل وتر تُعد عظمة سمسمية؟","الرضفة/صابونة الركبة (Patella).");
+addPM(119,"Physiology","Which type of muscle is under voluntary control?",["A) Cardiac muscle","B) Muscle of the stomach wall","C) Smooth muscle","D) Skeletal muscle"],3,"voluntary muscle","Skeletal muscle","أي نوع من العضلات يخضع للتحكم الإرادي؟","العضلات الهيكلية (Skeletal muscles).");
+addPM(120,"Physiology","Cardiac muscle is:",["A) Found only in the intestine","B) Involuntary and found in the heart","C) Voluntary and found in the bladder","D) Voluntary and attached to bone"],1,"Cardiac muscle","Involuntary in heart","العضلة القلبية هي عضلة:","لا إرادية وتوجد في القلب.");
+addPM(121,"Physiology","An animal that feeds on both plants and animals is called:",["A) Herbivore","B) Omnivore","C) Carnivore","D) Decomposer"],1,"both plants and animals","Omnivore","ماذا يُسمى الحيوان الذي يتغذى على النباتات والحيوانات معاً؟","قارت (Omnivore).");
+addPM(122,"Physiology","Which of the following is a monosaccharide?",["A) Glycogen","B) Sucrose","C) Starch","D) Glucose"],3,"monosaccharide","Glucose","أي مما يلي سكر أحادي؟","الجلوكوز (Glucose).");
+addPM(123,"Physiology","Which of the following is a disaccharide?",["A) Cellulose","B) Galactose","C) Lactose","D) Fructose"],2,"disaccharide","Lactose","أي مما يلي سكر ثنائي؟","اللاكتوز (Lactose).");
+addPM(124,"Physiology","A protein combined with a sugar is called a:",["A) Nucleoprotein","B) Glycoprotein","C) Lipoprotein","D) Phosphoprotein"],1,"protein + sugar","Glycoprotein","ماذا يُسمى البروتين المرتبط بسكر؟","جليكوبروتين (Glycoprotein).");
+addPM(125,"Physiology","In a simple lipid, fatty acids and alcohol are linked by:",["A) Peptide bonds","B) Hydrogen bonds","C) Glycosidic bonds","D) Ester bonds"],3,"simple lipid linked by","Ester bonds","ما الرابطة بين الأحماض الدهنية والكحول في الدهون البسيطة؟","الرابطة الإسترية (Ester bond).");
+addPM(126,"Physiology","Which vitamin is fat-soluble?",["A) Vitamin B12","B) Vitamin C","C) Vitamin D","D) Folate"],2,"fat-soluble vitamin","Vitamin D","أي فيتامين من الفيتامينات الذائبة في الدهون؟","فيتامين D (من مجموعة A, D, E, K).");
+addPM(127,"Physiology","Which mineral is needed to make haemoglobin?",["A) Selenium","B) Fluoride","C) Iron","D) Iodine"],2,"needed for haemoglobin","Iron","أي معدن ضروري لتصنيع الهيموجلوبين؟","الحديد (Iron).");
+addPM(128,"Physiology","The breakdown of food into simple absorbable substances is called:",["A) Respiration","B) Digestion","C) Absorption","D) Excretion"],1,"breakdown of food","Digestion","ماذا يُسمى تكسير الطعام إلى مواد بسيطة قابلة للامتصاص؟","الهضم (Digestion).");
+addPM(129,"Physiology","The passage of digested food into the bloodstream is called:",["A) Ingestion","B) Absorption","C) Egestion","D) Digestion"],1,"passage to bloodstream","Absorption","ماذا يُسمى انتقال الطعام المهضوم إلى مجرى الدم؟","الامتصاص (Absorption).");
+addPM(130,"Physiology","The pH of the stomach in a monogastric animal is about:",["A) 8.5 to 9.5","B) 4.5 to 5.5","C) 1.5 to 2.5","D) 7.0 to 7.5"],2,"pH stomach monogastric","1.5 to 2.5","كم يبلغ الـ pH في معدة الحيوان وحيد المعدة؟","حوالي 1.5 إلى 2.5 (شديد الحموضة).");
+addPM(131,"Physiology","In the bird's digestive system, food is stored and softened in the:",["A) Gizzard","B) Caecum","C) Cloaca","D) Crop"],3,"bird stored softened","Crop","أين يُخزن الطعام ويُطرّى في الجهاز الهضمي للطيور؟","في الحوصلة (Crop).");
+addPM(132,"Physiology","Which is a ruminant animal?",["A) Chicken","B) Sheep","C) Rabbit","D) Dog"],1,"ruminant animal","Sheep","أي مما يلي يُعد حيواناً مجتراً؟","الخروف/الأغنام (Sheep).");
+addPM(133,"Physiology","How many compartments does the ruminant stomach have?",["A) One","B) Three","C) Two","D) Four"],3,"ruminant stomach compartments","Four","كم عدد حجرات معدة الحيوانات المجترة؟","أربع حجرات.");
+addPM(134,"Physiology","Which is the correct order of the ruminant stomach compartments?",["A) Omasum, rumen, abomasum, reticulum","B) Rumen, reticulum, omasum, abomasum","C) Reticulum, abomasum, rumen, omasum","D) Abomasum, omasum, reticulum, rumen"],1,"order ruminant stomach","Rumen → Reticulum → Omasum → Abomasum","ما الترتيب الصحيح لحجرات معدة المجترات؟","الكرش ← الشبكية ← الورقية ← المنفحة.");
+addPM(135,"Physiology","Ruminants digest roughage mainly with the help of:",["A) Strong stomach acid alone","B) Teeth in the stomach","C) Microorganisms","D) Bile from the gall bladder"],2,"Ruminants digest roughage","Microorganisms","بمساعدة ماذا تهضم المجترات الأعلاف الخشنة؟","بمساعدة الكائنات الدقيقة (Microorganisms).");
+addPM(136,"Physiology","The rabbit is described as a pseudo-ruminant because it:",["A) Feeds only on meat","B) Has a four-chambered stomach","C) Has a crop and gizzard","D) Has a simple stomach but eats much roughage"],3,"rabbit pseudo-ruminant","simple stomach eats roughage","لماذا يُوصف الأرنب بأنه مجتر كاذب؟","لأن معدته بسيطة لكنه يأكل الكثير من الألياف الخشنة.");
+addPM(137,"Physiology","In the rabbit, which organ is greatly enlarged to help digest plant material?",["A) Pancreas","B) Caecum","C) Oesophagus","D) Gall bladder"],1,"rabbit enlarged organ","Caecum","أي عضو متضخم في الأرنب للمساعدة في هضم النباتات؟","الأعور (Caecum).");
+addPM(138,"Physiology","Animals that give birth to young that developed inside the mother's body are:",["A) Viviparous","B) Parthenogenetic","C) Hermaphrodite","D) Oviparous"],0,"give birth young","Viviparous","ماذا تُسمى الحيوانات التي تلد صغاراً مكتملين داخل الأم؟","الولودة (Viviparous).");
+addPM(139,"Physiology","In oviparous animals, the female:",["A) Lays eggs with little or no development inside her","B) Hatches all eggs inside her body","C) Nourishes the embryo through a placenta","D) Reproduces only by budding"],0,"oviparous animals","Lays eggs","في الحيوانات البيوضة تقوم الأنثى بـ:","وضع البيض خارج جسمها قبل اكتمال نمو الجنين.");
+addPM(140,"Physiology","In ovoviviparous animals:",["A) Eggs develop and hatch inside the mother's body","B) Young are produced by cell division of the parent","C) Embryos develop in a nest","D) Eggs are laid and fertilized outside in water"],0,"ovoviviparous","Eggs hatch inside mother","في الحيوانات البيوضة الولودة:","يتطور البيض ويفقس داخل جسم الأم.");
+addPM(141,"Physiology","Gas exchange between the blood and the body cells is called:",["A) Cellular respiration","B) Fermentation","C) Internal respiration","D) External respiration"],2,"between blood and cells","Internal respiration","ماذا يُسمى تبادل الغازات بين الدم وخلايا الجسم؟","التنفس الداخلي (Internal respiration).");
+addPM(142,"Physiology","Cellular respiration that does not require oxygen is:",["A) Pulmonary ventilation","B) External respiration","C) Aerobic respiration","D) Anaerobic respiration"],3,"does not require oxygen","Anaerobic respiration","ما التنفس الخلوي الذي لا يحتاج إلى أكسجين؟","التنفس اللاهوائي (Anaerobic).");
+addPM(143,"Physiology","Adult frogs exchange gases through their:",["A) Lungs and skin","B) Air sacs","C) Tracheae","D) Gills only"],0,"Adult frogs gases","Lungs and skin","كيف تتبادل الضفادع البالغة الغازات؟","عبر الرئتين والجلد.");
+addPM(144,"Physiology","Tadpoles breathe mainly through:",["A) Air sacs","B) Gills","C) Lungs","D) Tracheae"],1,"Tadpoles breathe","Gills","كيف تتنفس يرقات الضفادع (أبو ذنيبة)؟","عن طريق الخياشيم (Gills).");
+addPM(145,"Physiology","In fish, water usually enters and leaves in which order?",["A) Mouth, over the gills, out of the gill opening","B) Gill opening, stomach, out of the mouth","C) Nostrils, lungs, out of the mouth","D) Skin, air sacs, out of the gills"],0,"fish water order","Mouth → gills → gill opening","ما مسار الماء في الأسماك؟","يدخل من الفم، يمر فوق الخياشيم، ثم يخرج من فتحات الخياشيم.");
+addPM(146,"Physiology","How many air sacs do birds have, according to the lecture?",["A) Two","B) Five","C) Nine","D) Twelve"],2,"air sacs birds","Nine","كم عدد الأكياس الهوائية في الطيور حسب المحاضرة؟","تسعة أكياس هوائية (9).");
+addPM(147,"Physiology","The main role of the bird's air sacs is to:",["A) Produce red blood cells","B) Filter urine","C) Keep a continuous flow of air through the lungs","D) Store food before digestion"],2,"role bird air sacs","continuous flow of air","ما الدور الرئيسي للأكياس الهوائية في الطيور؟","الحفاظ على تدفق مستمر للهواء عبر الرئتين.");
+addPM(148,"Physiology","During inhalation, the diaphragm:",["A) Relaxes and pushes air out","B) Moves downward and the chest cavity enlarges","C) Stays still while the ribs move inward","D) Moves upward and the chest cavity shrinks"],1,"During inhalation diaphragm","Moves downward","ماذا يحدث للحجاب الحاجز أثناء الشهيق؟","ينقبض ويتحرك لأسفل فيتسع التجويف الصدري.");
+addPM(149,"Physiology","Gas exchange in the mammalian lung takes place in the:",["A) Nasopharynx","B) Trachea","C) Bronchi","D) Alveoli"],3,"gas exchange mammalian lung","Alveoli","أين يتم تبادل الغازات في رئة الثدييات؟","في الحويصلات الهوائية (Alveoli).");
+addPM(150,"Physiology","The muscles that line the bladder, intestines and stomach are:",["A) Skeletal muscles","B) Voluntary muscles","C) Smooth muscles"],2,"bladder intestines stomach","Smooth muscles","ما نوع العضلات المبطنة للمثانة والأمعاء والمعدة؟","العضلات الملساء اللاإرادية.");
+
+/* Genetics 151-200 */
+addPM(151,"Genetics","Genetics is the branch of science that studies:",["A) Classification of organisms","B) Structure of tissues","C) Functions of body organs","D) Heredity and variation"],3,"Genetics studies","Heredity and variation","ما العلم الذي يدرس الوراثة والتنوع؟","علم الوراثة (Genetics).");
+addPM(152,"Genetics","A dominant allele is one that:",["A) Is expressed only when two copies are present","B) Is expressed even when only one copy is present","C) Is never passed to offspring","D) Is found only in gametes"],1,"dominant allele","expressed with one copy","الأليل السائد هو الذي:","يظهر تأثيره حتى عند وجود نسخة واحدة منه فقط.");
+addPM(153,"Genetics","A recessive trait appears when an individual has:",["A) Two copies of the dominant allele","B) One dominant and one recessive allele","C) Two copies of the recessive allele","D) Only one dominant allele"],2,"recessive trait appears","Two recessive alleles","متى تظهر الصفة المتنحية؟","عند وجود نسختين من الأليل المتنحي (tt).");
+addPM(154,"Genetics","Which genotype is heterozygous?",["A) Tt","B) TT","C) T","D) tt"],0,"heterozygous","Tt","أي طراز جيني متغاير اللواقح؟","Tt لأنه يجمع بين أليل سائد وآخر متنحٍ.");
+addPM(155,"Genetics","In a cross between two Tt plants, the expected fraction of dwarf (tt) offspring is:",["A) 1/2","B) 3/4","C) None","D) 1/4"],3,"Tt x Tt dwarf tt","1/4","عند تزاوج نباتين Tt ما نسبة الأفراد القصيرة (tt)؟","الربع (1/4) لأن النسبة 3 طويل : 1 قصير.");
+addPM(156,"Genetics","In a cross between two Tt plants, the expected ratio of tall to dwarf offspring is:",["A) 3 : 1","B) 1 : 1","C) 1 : 2","D) 9 : 3"],0,"Tt x Tt ratio","3 : 1","ما نسبة الطويل إلى القصير عند تزاوج Tt مع Tt؟","النسبة هي 3 : 1.");
+addPM(157,"Genetics","A diploid cell contains:",["A) Three copies of each chromosome","B) One copy of each chromosome","C) No homologous pairs","D) Two copies of each chromosome"],3,"diploid cell","Two copies","على ماذا تحتوي الخلية ثنائية العدد الصبغي (2n)؟","نسختين من كل كروموسوم.");
+addPM(158,"Genetics","Gametes are described as haploid because they:",["A) Carry one copy of each chromosome","B) Contain only sex chromosomes","C) Contain no DNA","D) Carry twice the somatic chromosome number"],0,"Gametes haploid","one copy","لماذا توصف الأمشاج بأنها أحادية (n)؟","لأنها تحمل نسخة واحدة من كل كروموسوم.");
+addPM(159,"Genetics","Each unreplicated eukaryotic chromosome is made of protein and:",["A) A lipid bilayer","B) Two molecules of RNA","C) One molecule of DNA","D) One gene only"],2,"unreplicated chromosome","One molecule DNA","مم يتكون الكروموسوم غير المتضاعف مع البروتين؟","من جزيء واحد من الـ DNA.");
+addPM(160,"Genetics","Bacterial chromosomes are typically:",["A) Made of RNA","B) Linear and paired","C) Enclosed in a nucleus","D) Circular"],3,"Bacterial chromosomes","Circular","كيف يكون شكل الكروموسوم البكتيري عادةً؟","دائري (Circular).");
+addPM(161,"Genetics","The two chromatids of a replicated chromosome are held together at the:",["A) Centrosome","B) Centromere","C) Telomere","D) Nucleolus"],1,"held together at","Centromere","أين يلتقي كروماتيدا الكروموسوم المتضاعف؟","عند السنترومير (Centromere).");
+addPM(162,"Genetics","The ends of chromosomes are called:",["A) Telomeres","B) Kinetochores","C) Chromomeres","D) Centromeres"],0,"ends of chromosomes","Telomeres","ماذا تُسمى نهايات الكروموسومات؟","التيلوميرات (Telomeres).");
+addPM(163,"Genetics","Sister chromatids are:",["A) The short and long arms of one chromatid","B) Chromosomes from two different pairs","C) Identical copies of one replicated chromosome","D) The maternal and paternal homologues"],2,"Sister chromatids","Identical copies","ما هي الكروماتيدات الشقيقة؟","نسختان متطابقتان من كروموسوم متضاعف واحد.");
+addPM(164,"Genetics","The short arm of a chromosome is called the:",["A) t arm","B) s arm","C) p arm","D) q arm"],2,"short arm","p arm","ماذا يُسمى الذراع القصير للكروموسوم؟","الذراع p (من petite).");
+addPM(165,"Genetics","The basic proteins around which DNA is wrapped are:",["A) Keratins","B) Antibodies","C) Histones","D) Actins"],2,"DNA wrapped around","Histones","ما البروتينات القاعدية التي يلتف حولها الـ DNA؟","الهستونات (Histones).");
+addPM(166,"Genetics","The repeating unit of chromatin, DNA wound around a histone core, is the:",["A) Centromere","B) Chromatid","C) Nucleolus","D) Nucleosome"],3,"repeating unit chromatin","Nucleosome","ما الوحدة المتكررة للكروماتين؟","النيوكليوسوم (Nucleosome).");
+addPM(167,"Genetics","The histone core of a nucleosome contains how many histone molecules?",["A) 4","B) 2","C) 16","D) 8"],3,"histone core contains","8","كم جزيء هستون يوجد في لب النيوكليوسوم؟","ثمانية جزيئات (octamer).");
+addPM(168,"Genetics","Loosely coiled chromatin containing active genes is called:",["A) Centromeric DNA","B) Heterochromatin","C) Euchromatin","D) Metaphase chromatin"],2,"loosely coiled active","Euchromatin","ماذا يُسمى الكروماتين المفكك الغني بالجينات النشطة؟","اليوكروماتين (Euchromatin).");
+addPM(169,"Genetics","Which is a property of heterochromatin?",["A) It is loosely packed and gene rich","B) It is found only in bacteria","C) It stains lighter than euchromatin","D) It is highly condensed and largely inactive"],3,"heterochromatin","highly condensed inactive","أي صفة تنطبق على الهيتروكروماتين؟","شديد التكثف وخامل وراثياً في معظمه.");
+addPM(170,"Genetics","A karyotype is:",["A) A diagram of the stages of mitosis","B) A chart of chromosomes arranged by size and shape","C) A list of all proteins in a cell","D) A map of the cell organelles"],1,"karyotype","arranged by size and shape","ما هو الطراز الكروموسومي (Karyotype)؟","خريطة للكروموسومات مرتبة حسب الحجم والشكل.");
+addPM(171,"Genetics","The number of chromosomes in a normal human somatic cell is:",["A) 46","B) 44","C) 23","D) 92"],0,"human somatic cell","46","كم عدد الكروموسومات في الخلية الجسدية البشرية الطبيعية؟","46 كروموسوماً (23 زوجاً).");
+addPM(172,"Genetics","The process of nuclear division that produces two identical nuclei is:",["A) Mitosis","B) Replication","C) Meiosis","D) Cytokinesis"],0,"two identical nuclei","Mitosis","ما الانقسام النووي الذي ينتج نواتين متطابقتين؟","الانقسام الميتوزي (Mitosis).");
+addPM(173,"Genetics","The two major phases of the eukaryotic cell cycle are:",["A) G1 phase and G2 phase","B) Interphase and M phase","C) Meiosis I and meiosis II","D) Prophase and telophase"],1,"two major phases cycle","Interphase and M phase","ما الطوران الرئيسيان في دورة الخلية؟","الطور البيني (Interphase) وطور الانقسام (M phase).");
+addPM(174,"Genetics","DNA replication occurs during:",["A) G1 phase","B) G2 phase","C) Prophase","D) S phase"],3,"DNA replication occurs","S phase","متى يتضاعف الـ DNA؟","خلال طور التخليق (S phase).");
+addPM(175,"Genetics","Which of the following is the correct order of interphase?",["A) G1, G2, S","B) G1, S, G2","C) G2, S, G1","D) S, G1, G2"],1,"order of interphase","G1, S, G2","ما الترتيب الصحيح لمراحل الطور البيني؟","G1 ثم S ثم G2.");
+addPM(176,"Genetics","A cell that has left the cycle and stopped dividing is said to be in:",["A) G0 phase","B) S phase","C) G2 phase","D) M phase"],0,"stopped dividing","G0 phase","في أي طور تكون الخلية التي توقفت عن الانقسام؟","طور السكون (G0 phase).");
+addPM(177,"Genetics","During S phase, besides DNA, the cell also duplicates the:",["A) Centrosome","B) Plasma membrane only","C) Cell wall","D) Nucleolus only"],0,"S phase also duplicates","Centrosome","إلى جانب الـ DNA، ماذا تضاعف الخلية في طور S؟","تضاعف الجسم المركزي (Centrosome).");
+addPM(178,"Genetics","Which is the correct order of the stages of mitosis?",["A) Telophase, anaphase, metaphase, prophase","B) Prophase, metaphase, anaphase, telophase","C) Prophase, anaphase, metaphase, telophase","D) Metaphase, prophase, telophase, anaphase"],1,"order stages mitosis","Prophase → Metaphase → Anaphase → Telophase","ما الترتيب الصحيح لأطوار الميتوزي؟","التمهيدي ← الاستوائي ← الانفصالي ← النهائي.");
+addPM(179,"Genetics","Chromosomes first condense and become visible during:",["A) Metaphase","B) Prophase","C) Anaphase","D) Telophase"],1,"first condense visible","Prophase","متى تتكثف الكروموسومات وتصبح مرئية لأول مرة؟","في الطور التمهيدي (Prophase).");
+addPM(180,"Genetics","Chromosomes line up at the center of the cell during:",["A) Prophase","B) Telophase","C) Anaphase","D) Metaphase"],3,"line up at center","Metaphase","متى تصطف الكروموسومات في منتصف الخلية؟","في الطور الاستوائي (Metaphase).");
+addPM(181,"Genetics","Sister chromatids separate and move to opposite poles during:",["A) Metaphase","B) Prophase","C) Anaphase","D) Telophase"],2,"chromatids separate","Anaphase","متى تنفصل الكروماتيدات الشقيقة نحو القطبين؟","في الطور الانفصالي (Anaphase).");
+addPM(182,"Genetics","Nuclear envelopes reform around the two sets of chromosomes during:",["A) Prophase","B) Telophase","C) Metaphase","D) Anaphase"],1,"envelopes reform","Telophase","متى يُعاد تكوين الأغلفة النووية؟","في الطور النهائي (Telophase).");
+addPM(183,"Genetics","The mitotic spindle is made of:",["A) Cellulose","B) Collagen fibers","C) Chromatin","D) Microtubules"],3,"mitotic spindle","Microtubules","مم يتكون المغزل الانقسامي؟","من الأنابيب الدقيقة (Microtubules).");
+addPM(184,"Genetics","The division of the cytoplasm is called:",["A) Synapsis","B) Cytokinesis","C) Karyokinesis","D) Crossing over"],1,"division of cytoplasm","Cytokinesis","ماذا يُسمى انقسام السيتوبلازم؟","الانقسام السيتوبلازمي (Cytokinesis).");
+addPM(185,"Genetics","Cytokinesis in animal cells occurs by:",["A) Constriction of the cytoplasm","B) Fusion of two nuclei","C) Formation of a new cell wall","D) Budding of the nuclear envelope"],0,"Cytokinesis animal","Constriction (cleavage furrow)","كيف ينقسم السيتوبلازم في الخلية الحيوانية؟","بالتخصّر وتكوين أخدود انقسامي.");
+addPM(186,"Genetics","Cytokinesis in plant cells involves:",["A) Pinching in of a cleavage furrow","B) Disappearance of the vacuole","C) Separation by centrioles alone","D) Formation of a new cell wall"],3,"Cytokinesis plant","Formation new cell wall","كيف ينقسم السيتوبلازم في الخلية النباتية؟","بتكوين صفيحة وجدار خلوي جديد.");
+addPM(187,"Genetics","Which of the following is NOT a main role of mitosis?",["A) Repair of damaged tissues","B) Growth of the organism","C) Producing haploid gametes in animals","D) Asexual reproduction"],2,"NOT role of mitosis","Producing gametes","أي مما يلي ليس من أدوار الميتوزي؟","إنتاج الأمشاج الأحادية وظيفة الميوزي لا الميتوزي.");
+addPM(188,"Genetics","Meiosis results in:",["A) Two identical diploid cells","B) Four genetically different haploid cells","C) Four identical diploid cells","D) Two different diploid cells"],1,"Meiosis results in","Four different haploid cells","ما ناتج الانقسام الميوزي؟","أربع خلايا أحادية مختلفة وراثياً.");
+addPM(189,"Genetics","In animals, meiosis takes place in the:",["A) Muscle fibers","B) Red blood cells","C) Germ cells of the testes and ovaries","D) Cells of the skin"],2,"meiosis takes place in","Germ cells (testes/ovaries)","أين يحدث الانقسام الميوزي في الحيوانات؟","في الخلايا الجرثومية للخصية والمبيض.");
+addPM(190,"Genetics","Homologous chromosomes separate during:",["A) Anaphase I","B) Mitotic anaphase","C) Metaphase II","D) Anaphase II"],0,"Homologous separate","Anaphase I","متى تنفصل الكروموسومات المتماثلة؟","في الطور الانفصالي الأول (Anaphase I).");
+addPM(191,"Genetics","Sister chromatids separate in meiosis during:",["A) Anaphase I","B) Anaphase II","C) Telophase I","D) Prophase I"],1,"Sister chromatids meiosis","Anaphase II","متى تنفصل الكروماتيدات الشقيقة في الميوزي؟","في الطور الانفصالي الثاني (Anaphase II).");
+addPM(192,"Genetics","Crossing over occurs during:",["A) Metaphase II","B) Telophase II","C) Prophase I","D) Anaphase I"],2,"Crossing over occurs","Prophase I","متى يحدث العبور الوراثي؟","في الطور التمهيدي الأول (Prophase I).");
+addPM(193,"Genetics","Crossing over is an exchange of genetic material between:",["A) Sister chromatids of different cells","B) Two non-homologous gametes","C) Non-sister chromatids of homologous chromosomes","D) DNA and histone proteins"],2,"Crossing over exchange","Non-sister chromatids","بين من يحدث تبادل المادة الوراثية في العبور الوراثي؟","بين الكروماتيدات غير الشقيقة للكروموسومات المتماثلة.");
+addPM(194,"Genetics","How many times is DNA replicated during the whole process of meiosis?",["A) Not at all","B) Four times","C) Twice","D) Once"],3,"DNA replicated in meiosis","Once","كم مرة يتضاعف الـ DNA خلال الميوزي بالكامل؟","مرة واحدة فقط قبل الميوزي الأول.");
+addPM(195,"Genetics","How many successive divisions occur in meiosis?",["A) Two","B) Four","C) One","D) Three"],0,"successive divisions meiosis","Two","كم انقساماً متتالياً يحدث في الميوزي؟","انقسامان متتاليان (الأول والثاني).");
+addPM(196,"Genetics","Meiosis I is called the reduction division because:",["A) The chromosome number changes from diploid to haploid","B) The cell loses all its cytoplasm","C) Sister chromatids are destroyed","D) DNA content is doubled"],0,"reduction division","diploid to haploid","لماذا يُسمى الميوزي الأول بالاختزالي؟","لأنه يختزل عدد الكروموسومات من ثنائي (2n) إلى أحادي (n).");
+addPM(197,"Genetics","Meiosis II is most similar to:",["A) DNA replication","B) Mitosis","C) Meiosis I","D) Interphase"],1,"Meiosis II similar to","Mitosis","بماذا يشبه الميوزي الثاني؟","يشبه الانقسام الميتوزي في فصل الكروماتيدات الشقيقة.");
+addPM(198,"Genetics","A human cell produced at the end of meiosis contains how many chromosomes?",["A) 12","B) 46","C) 23","D) 92"],2,"human end of meiosis","23","كم كروموسوماً في الخلية البشرية الناتجة من الميوزي؟","23 كروموسوماً (مشيج أحادي).");
+addPM(199,"Genetics","Which event occurs in meiosis but NOT in mitosis?",["A) Pairing of homologous chromosomes","B) Condensation of chromosomes","C) Formation of a spindle","D) Division of the cytoplasm"],0,"meiosis NOT mitosis","Pairing homologous","أي حدث يقع في الميوزي ولا يقع في الميتوزي؟","اقتران الكروموسومات المتماثلة (Synapsis).");
+addPM(200,"Genetics","The Greek words \"chroma\" and \"soma\", from which \"chromosome\" comes, mean:",["A) Gene and cell","B) Color and body","C) Half and whole","D) Thread and nucleus"],1,"chroma and soma","Color and body","ماذا تعني كلمتا chroma وsoma؟","اللون والجسم (Color and body).");
+
+/* ================= PART 4: GENERAL ZOOLOGY P2 - 100 TRUE/FALSE ================= */
+addPT(201,"Cell Biology","Ribosomes are found in both prokaryotic and eukaryotic cells.","T","Ribosomes both","موجودة في النوعين","توجد الريبوسومات في بدائيات وحقيقيات النواة.","صحيح، الريبوسومات مشتركة بين جميع الخلايا.");
+addPT(202,"Cell Biology","The cell wall of a plant cell lies inside the cell membrane.","F","cell wall inside","يقع خارج (outside) الغشاء","يقع الجدار الخلوي داخل الغشاء الخلوي.","خطأ، الجدار الخلوي يحيط بالغشاء من الخارج.");
+addPT(203,"Cell Biology","Prokaryotic cells have a nucleus surrounded by a nuclear envelope.","F","Prokaryotic nuclear envelope","ليس لها غلاف نووي","للبدائيات نواة محاطة بغلاف نووي.","خطأ، البدائيات بلا غلاف نووي حقيقي.");
+addPT(204,"Cell Biology","The nucleolus is the main site of ATP production.","F","nucleolus ATP","النوية للريبوسومات؛ الميتوكوندريا للـ ATP","النوية موقع إنتاج الـ ATP الرئيسي.","خطأ، الميتوكوندريا هي منتجة ATP.");
+addPT(205,"Cell Biology","Plasmids are found in bacterial cells.","T","Plasmids bacterial","DNA دائري صغير بالبكتيريا","توجد البلازميدات في البكتيريا.","صحيح، البلازميدات جزيئات DNA دائرية صغيرة في البكتيريا.");
+addPT(206,"Cell Biology","The Golgi body modifies, sorts and packages proteins.","T","Golgi packages","تعديل وفرز وتغليف","جهاز جولجي يعدّل ويفرز ويغلف البروتينات.","صحيح، هو قسم التغليف في الخلية.");
+addPT(207,"Cell Biology","Glucose passes through the lipid bilayer faster than oxygen does.","F","Glucose faster oxygen","الأكسجين أسرع (غير قطبي)","الجلوكوز يعبر أسرع من الأكسجين.","خطأ، الأكسجين غير قطبي وصغير فيعبر أسرع.");
+addPT(208,"Cell Biology","Chloroplasts are green because they contain melanin.","F","Chloroplasts melanin","بسبب الكلوروفيل","البلاستيدات خضراء لوجود الميلانين.","خطأ، سبب اللون الأخضر هو الكلوروفيل.");
+addPT(209,"Cell Biology","Animal cells are surrounded by a cell wall.","F","Animal cell wall","لا يوجد بها جدار خلوي","الخلايا الحيوانية محاطة بجدار خلوي.","خطأ، لها غشاء بلازمي فقط.");
+addPT(210,"Cell Biology","The cytosol is the liquid portion of the cytoplasm.","T","cytosol liquid","الجزء السائل من السيتوبلازم","السيتوسول هو الجزء السائل للسيتوبلازم.","صحيح، تسبح فيه العضيات.");
+addPT(211,"Cell Biology","Free ribosomes mainly make proteins that function inside the cell.","T","Free ribosomes inside","للداخل (المرتبطة للخارج)","الريبوسومات الحرة تصنع بروتينات للداخل.","صحيح، أما المرتبطة فللتصدير.");
+addPT(212,"Cell Biology","Animal cells usually have a single large central vacuole.","F","Animal large vacuole","ميزة نباتية فقط","للحيوانية فجوة مركزية كبيرة.","خطأ، هذه سمة الخلايا النباتية.");
+addPT(213,"Cell Biology","The cytoskeleton helps the cell to change shape and move.","T","cytoskeleton shape move","مسؤول عن الشكل والحركة","الهيكل الخلوي يساعد على الحركة وتغيير الشكل.","صحيح، يدعم الخلية وينقل العضيات.");
+addPT(214,"Cell Biology","All eukaryotic organisms are multicellular.","F","All eukaryotic multicellular","بعضها وحيد الخلية كالطلائعيات","جميع حقيقيات النواة عديدة الخلايا.","خطأ، الطلائعيات وحيدة الخلية.");
+addPT(215,"Cell Biology","Plant cells contain mitochondria as well as chloroplasts.","T","Plant mitochondria chloroplasts","تمتلك الاثنين معاً","النباتية تحوي ميتوكوندريا وبلاستيدات.","صحيح، للتنفس والبناء الضوئي معاً.");
+addPT(216,"Cell Biology","Smooth endoplasmic reticulum has ribosomes attached to its surface.","F","Smooth ER ribosomes","الخشنة فقط عليها ريبوسومات","الشبكة الملساء عليها ريبوسومات.","خطأ، الملساء خالية من الريبوسومات.");
+addPT(217,"Cell Biology","Ribosomes of eukaryotic cells are of the 70S type.","F","eukaryotic 70S","حقيقية النواة 80S","ريبوسومات الحقيقيات 70S.","خطأ، 80S في الحقيقيات و70S في البدائيات.");
+addPT(218,"Cell Biology","Prokaryotic cells are generally smaller than eukaryotic cells.","T","Prokaryotic smaller","البدائيات أصغر عموماً","البدائية أصغر من حقيقية النواة.","صحيح، وهي أبسط تركيباً.");
+addPT(219,"Cell Biology","According to the cell theory, new cells arise spontaneously from non-living material.","F","arise spontaneously","تنشأ من خلايا سابقة","تنشأ الخلايا تلقائياً من غير حي.","خطأ، تنشأ من انقسام خلايا موجودة مسبقاً.");
+addPT(220,"Cell Biology","The nuclear envelope is a double membrane that contains pores.","T","nuclear envelope pores","غشاء مزدوج به ثقوب","الغلاف النووي مزدوج وبه ثقوب.","صحيح، لتنظيم عبور المواد.");
+addPT(221,"Cell Biology","The cell membrane contains both integral and peripheral proteins.","T","integral and peripheral","نوعا بروتينات الغشاء","الغشاء يحوي بروتينات مدمجة وطرفية.","صحيح، هذان هما النوعان الرئيسيان.");
+addPT(222,"Cell Biology","All organisms are composed of one or more cells.","T","one or more cells","مبدأ نظرية الخلية","كل الكائنات من خلية أو أكثر.","صحيح، بند أساسي في نظرية الخلية.");
+addPT(223,"Cell Biology","Robert Hooke observed cells in a thin slice of cork in 1665.","T","Hooke cork 1665","اكتشف خلايا الفلين","شاهد روبرت هوك خلايا الفلين 1665.","صحيح، وهو من أطلق اسم cell.");
+addPT(224,"Cell Biology","The interior of a lysosome is strongly alkaline.","F","lysosome alkaline","حامضي (pH ~5)","داخل الليسوسوم قلوي قوي.","خطأ، داخل الليسوسوم حامضي بفضل مضخة H+.");
+addPT(225,"Cell Biology","Mitochondria contain their own DNA and RNA.","T","Mitochondria DNA RNA","تتضاعف ذاتياً","تحوي الميتوكوندريا DNA وRNA خاصين.","صحيح، ما يمكنها من التضاعف الذاتي.");
+
+addPT(226,"Proteins","X-ray crystallography is used to study protein conformation.","T","X-ray crystallography","لتحديد البنية ثلاثية الأبعاد","تُستخدم أشعة X لدراسة شكل البروتين.","صحيح، تكشف البنية الفراغية بدقة.");
+addPT(227,"Proteins","Lysine is an acidic amino acid.","F","Lysine acidic","الليسين قاعدي (basic)","الليسين حمض أميني حامضي.","خطأ، الليسين قاعدي موجب الشحنة.");
+addPT(228,"Proteins","The primary structure of a protein is its sequence of amino acids.","T","primary structure sequence","تسلسل الأحماض الأمينية","البنية الأولية هي تسلسل الأحماض.","صحيح، الترتيب الخطي الفريد.");
+addPT(229,"Proteins","Sickle cell disease results from an abnormal form of haemoglobin.","T","Sickle cell haemoglobin","هيموجلوبين غير طبيعي","فقر الدم المنجلي سببه هيموجلوبين شاذ.","صحيح، نتيجة استبدال حمض أميني واحد.");
+addPT(230,"Proteins","Fibrous proteins are generally very soluble in water.","F","Fibrous soluble","غير ذائبة في الماء","البروتينات الليفية ذائبة في الماء.","خطأ، الليفية غير ذائبة وقوية.");
+addPT(231,"Proteins","Glucagon lowers the level of glucose in the blood.","F","Glucagon lowers","يرفع السكر (الإنسولين يخفضه)","الجلوكاجون يخفض سكر الدم.","خطأ، الجلوكاجون يرفع السكر.");
+addPT(232,"Proteins","Beta pleated sheets are held together by hydrogen bonds.","T","Beta sheets H-bonds","روابط هيدروجينية","صفائح بيتا تتماسك بروابط هيدروجينية.","صحيح، بين ذرات العمود الفقري.");
+addPT(233,"Proteins","Changes in temperature or pH can denature a protein.","T","temperature pH denature","تسبب المسخ (denaturation)","الحرارة أو pH تمسخ البروتين.","صحيح، تفكك شكله ثلاثي الأبعاد.");
+addPT(234,"Proteins","The C-terminus of a polypeptide carries a free amino group.","F","C-terminus amino","يحمل كربوكسيل (الأمين في N)","الطرف C يحمل أمين حراً.","خطأ، الطرف C يحمل كربوكسيل حرة.");
+addPT(235,"Proteins","Every protein has a quaternary structure.","F","Every protein quaternary","فقط ذوات السلسلتين فأكثر","لكل بروتين بنية رباعية.","خطأ، يشترط سلسلتان أو أكثر.");
+addPT(236,"Proteins","Amino acids are the monomers of proteins.","T","Amino acids monomers","وحدات بناء البروتين","الأحماض الأمينية مونومرات البروتين.","صحيح، تترابط لتكوين عديد الببتيد.");
+addPT(237,"Proteins","Haemoglobin is a globular transport protein.","T","Haemoglobin globular","كروي ناقل للأكسجين","الهيموجلوبين بروتين كروي ناقل.","صحيح، يذوب في الماء وينقل الأكسجين.");
+addPT(238,"Proteins","A peptide bond is formed by a condensation reaction.","T","peptide bond condensation","تفقد جزيء ماء","الرابطة الببتيدية بتفاعل تكثيف.","صحيح، يُطلق جزيء ماء عند التكوين.");
+addPT(239,"Proteins","There are 64 commonly occurring amino acids in proteins.","F","64 amino acids","20 حمضاً أمينياً شائعاً","يوجد 64 حمضاً أمينياً شائعاً.","خطأ، 20 فقط (64 عدد الكودونات).");
+addPT(240,"Proteins","A protein may consist of one or more polypeptide chains.","T","one or more chains","سلسلة واحدة أو أكثر","قد يتكون البروتين من سلسلة أو أكثر.","صحيح، كالليزوزيم (1) والهيموجلوبين (4).");
+addPT(241,"Proteins","Collagen is a fibrous protein made of three polypeptide chains.","T","Collagen three chains","ليفي من 3 سلاسل","الكولاجين ليفي من ثلاث سلاسل.","صحيح، ملتفة كالحبل.");
+addPT(242,"Proteins","Essential amino acids must be obtained from the diet.","T","Essential diet","من الغذاء","الأساسية تُحصل من الغذاء.","صحيح، لا يصنعها الجسم بكميات كافية.");
+addPT(243,"Proteins","Disulfide bridges are weaker than hydrogen bonds.","F","Disulfide weaker","رابطة تساهمية قوية جداً","الجسور الكبريتية أضعف من الهيدروجينية.","خطأ، هي تساهمية أقوى بكثير.");
+addPT(244,"Proteins","Chaperones break proteins down into amino acids.","F","Chaperones break down","تساعد في الانطواء الصحيح","الشابرونات تكسر البروتينات.","خطأ، وظيفتها المساعدة على الانطواء الصحيح.");
+addPT(245,"Proteins","Amino acids with non-polar R groups are hydrophilic.","F","non-polar hydrophilic","كارهة للماء (hydrophobic)","غير القطبية محبة للماء.","خطأ، غير القطبية كارهة للماء.");
+addPT(246,"Proteins","The R group determines the unique properties of each amino acid.","T","R group unique","تحدد خصائص كل حمض","المجموعة R تحدد خواص الحمض.","صحيح، وهي وجه الاختلاف الوحيد.");
+addPT(247,"Proteins","Disulfide bridges form between cysteine residues.","T","Disulfide cysteine","بسبب مجموعة SH","تتكون الجسور بين وحدات السيستين.","صحيح، لاحتواء السيستين على السلفهيدريل.");
+addPT(248,"Proteins","The alpha helix is an example of tertiary structure.","F","alpha helix tertiary","بنية ثانوية (secondary)","حلزون ألفا بنية ثلاثية.","خطأ، هو مثال على البنية الثانوية.");
+addPT(249,"Proteins","Changing a single amino acid can never affect the function of a protein.","F","single never affect","قد يسبب مرضاً كالأنيميا المنجلية","تغيير حمض واحد لا يؤثر أبداً.","خطأ، قد يغير الوظيفة بالكامل.");
+addPT(250,"Proteins","Antibodies are proteins that help protect the body against disease.","T","Antibodies protect","بروتينات دفاعية/وقائية","الأجسام المضادة تحمي الجسم.","صحيح، جزء من المناعة.");
+
+addPT(251,"Physiology","Anaerobic respiration does not require oxygen.","T","Anaerobic no oxygen","بدون أكسجين","التنفس اللاهوائي لا يتطلب أكسجين.","صحيح، يحدث في غياب O2.");
+addPT(252,"Physiology","The peripheral nervous system consists of the brain and spinal cord.","F","peripheral brain","هذا هو المركزي (CNS)","العصبي الطرفي هو المخ والحبل الشوكي.","خطأ، هما الجهاز المركزي.");
+addPT(253,"Physiology","Insulin is released when the blood glucose level falls below normal.","F","Insulin falls","يُفرز عند ارتفاع السكر","الإنسولين يُفرز عند انخفاض السكر.","خطأ، الجلوكاجون هو الذي يُفرز عند الانخفاض.");
+addPT(254,"Physiology","The ruminant stomach is divided into four compartments.","T","ruminant four","4 حجرات","معدة المجترات 4 حجرات.","صحيح، كرش وشبكية وورقية ومنفحة.");
+addPT(255,"Physiology","Smooth muscles are voluntary muscles.","F","Smooth voluntary","لا إرادية (involuntary)","العضلات الملساء إرادية.","خطأ، الهيكلية فقط هي الإرادية.");
+addPT(256,"Physiology","The femur is an example of a flat bone.","F","femur flat","عظمة طويلة (long)","الفخذ عظمة مسطحة.","خطأ، عظمة طويلة.");
+addPT(257,"Physiology","Birds use teeth to chew their food before it reaches the crop.","F","Birds teeth","ليس للطيور أسنان","الطيور تمضغ الطعام بأسنانها.","خطأ، تطحنه بالقانصة.");
+addPT(258,"Physiology","In a homeostatic system, a receptor detects a change in a variable.","T","receptor detects","المستقبل يرصد التغير","المستقبل يكتشف التغير في المتغير.","صحيح، هذه وظيفته الأولى.");
+addPT(259,"Physiology","The patella is a sesamoid bone.","T","patella sesamoid","عظمة سمسمية","الرضفة عظمة سمسمية.","صحيح، منغرسة في وتر.");
+addPT(260,"Physiology","A herbivore feeds mainly on other animals.","F","herbivore animals","يتغذى على النباتات","آكل الأعشاب يأكل حيوانات.","خطأ، يأكل نباتات.");
+addPT(261,"Physiology","The lymphatic system is considered part of the circulatory system.","T","lymphatic circulatory","جزء من الدوري","الليمفاوي جزء من الجهاز الدوري.","صحيح، يتكامل معه.");
+addPT(262,"Physiology","Viviparous animals give birth to young that developed inside the mother.","T","Viviparous give birth","الولودة تلد صغارها","الولودة تلد صغاراً نما داخلها.","صحيح، وهذا تعريفها.");
+addPT(263,"Physiology","Mature frogs can exchange gases through their skin.","T","frogs skin","بالرئتين والجلد","الضفادع البالغة تتنفس بالجلد.","صحيح، بالإضافة للرئتين.");
+addPT(264,"Physiology","Homeostasis means that the external environment of an animal never changes.","F","Homeostasis external","ثبات البيئة الداخلية","الاتزان يعني ثبات البيئة الخارجية.","خطأ، يعني ثبات البيئة الداخلية.");
+addPT(265,"Physiology","When a mammal inhales, the diaphragm moves upward.","F","inhales upward","ينزل لأسفل (downward)","في الشهيق يصعد الحجاب الحاجز.","خطأ، ينزل لأسفل ليتسع الصدر.");
+addPT(266,"Physiology","Endocrine glands release hormones that help regulate body functions.","T","Endocrine hormones","تفرز الهرمونات","الغدد الصماء تفرز هرمونات منظمة.","صحيح، تُفرز في الدم مباشرة.");
+addPT(267,"Physiology","Skeletal muscles such as the biceps are under voluntary control.","T","Skeletal voluntary","العضلات الهيكلية إرادية","العضلات الهيكلية إرادية.","صحيح، كالعضلة ذات الرأسين.");
+addPT(268,"Physiology","A signaling molecule such as a hormone can bind to a receptor on the cell membrane.","T","signaling receptor","يرتبط بالمستقبل","يرتبط الهرمون بمستقبل الغشاء.","صحيح، خطوة الاستقبال.");
+addPT(269,"Physiology","Absorption is the passage of digested food into the bloodstream.","T","Absorption bloodstream","انتقال المهضوم للدم","الامتصاص مرور الغذاء للدم.","صحيح، لتوزيعه على الخلايا.");
+addPT(270,"Physiology","Starch is a polysaccharide.","T","Starch polysaccharide","سكر متعدد","النشا سكر متعدد.","صحيح، من سلاسل الجلوكوز.");
+addPT(271,"Physiology","Vitamin C is a fat-soluble vitamin.","F","Vitamin C fat-soluble","ذائب في الماء (water-soluble)","فيتامين C يذوب في الدهون.","خطأ، يذوب في الماء.");
+addPT(272,"Physiology","The rabbit has a stomach with four compartments.","F","rabbit four","معدة بسيطة وأعور كبير","للأرنب معدة من 4 حجرات.","خطأ، مجتر كاذب بمعدة بسيطة.");
+addPT(273,"Physiology","The stomach of a monogastric animal is strongly alkaline.","F","monogastric alkaline","شديدة الحموضة (pH 1.5–2.5)","المعدة الوحيدة قلوية قوية.","خطأ، شديدة الحموضة.");
+addPT(274,"Physiology","Oviparous animals nourish their embryos through a placenta.","F","Oviparous placenta","الولودة فقط لها مشيمة","البيوضة تغذي الجنين بالمشيمة.","خطأ، تضع بيضاً.");
+addPT(275,"Physiology","Physiology studies function from the subcellular level to the whole organism.","T","Physiology subcellular","تعريف الفسيولوجيا","تدرس الفسيولوجيا الوظيفة بكل المستويات.","صحيح، من الجزيئات حتى الكائن الكامل.");
+
+addPT(276,"Genetics","A recessive allele is expressed when only one copy is present with a dominant allele.","F","recessive one copy","يظهر بنسختين متنحيتين","المتنحي يظهر بنسخة واحدة مع سائد.","خطأ، يُحجب بالسائد.");
+addPT(277,"Genetics","The nuclear envelope reforms during telophase.","T","envelope telophase","يتكون في الطور النهائي","يُعاد الغلاف النووي في النهائي.","صحيح، في الطور telophase.");
+addPT(278,"Genetics","Genetics is the study of heredity and variation.","T","Genetics heredity","الوراثة والتنوع","علم الوراثة يدرس الوراثة والتنوع.","صحيح، تعريفه الأساسي.");
+addPT(279,"Genetics","Sister chromatids separate during prophase.","F","chromatids prophase","تنفصل في الانفصالي (anaphase)","تنفصل الكروماتيدات في التمهيدي.","خطأ، في الطور الانفصالي.");
+addPT(280,"Genetics","Chromosomes line up at the center of the cell during metaphase.","T","center metaphase","تصطف بالمنتصف في الاستوائي","تصطف الكروموسومات بالمنتصف في الاستوائي.","صحيح، Meta = منتصف.");
+addPT(281,"Genetics","Gametes are diploid cells.","F","Gametes diploid","الأمشاج أحادية (haploid)","الأمشاج ثنائية العدد.","خطأ، أحادية العدد (n).");
+addPT(282,"Genetics","DNA is replicated again between meiosis I and meiosis II.","F","replicated between meiosis","يتضاعف مرة واحدة فقط","يتضاعف DNA بين الميوزي 1 و2.","خطأ، مرة واحدة فقط قبل الأول.");
+addPT(283,"Genetics","Plant cells divide their cytoplasm by forming a cleavage furrow.","F","Plant cleavage furrow","بتكوين جدار خلوي جديد","النباتية تنقسم بأخدود انقسامي.","خطأ، الأخدود للحيوانية فقط.");
+addPT(284,"Genetics","Mitosis produces daughter cells that are genetically identical.","T","Mitosis identical","خليتين متطابقتين","ينتج الميتوزي خلايا متطابقة.","صحيح، مطابقة للأم.");
+addPT(285,"Genetics","An individual with the genotype tt is homozygous.","T","tt homozygous","متماثل اللواقح","الطراز tt متماثل اللواقح.","صحيح، الأليلان متشابهان.");
+addPT(286,"Genetics","A nucleosome consists of DNA wrapped around histone proteins.","T","nucleosome DNA histone","وحدة الكروماتين","النيوكليوسوم DNA حول هستون.","صحيح، الوحدة البنائية للكروماتين.");
+addPT(287,"Genetics","Meiosis produces two diploid daughter cells.","F","Meiosis two diploid","أربع خلايا أحادية (4 haploid)","الميوزي ينتج خليتين ثنائيتين.","خطأ، ينتج 4 أحادية.");
+addPT(288,"Genetics","Mitosis is the process that directly produces gametes in animals.","F","Mitosis gametes","الميوزي ينتج الأمشاج","الميتوزي ينتج الأمشاج مباشرة.","خطأ، الميوزي هو المسؤول.");
+addPT(289,"Genetics","Bacterial chromosomes are usually linear and arranged in pairs.","F","Bacterial linear","دائرية ومفردة","كروموسومات البكتيريا خطية وزوجية.","خطأ، دائرية ومفردة.");
+addPT(290,"Genetics","Crossing over occurs during prophase I.","T","Crossing over prophase I","في التمهيدي الأول","يحدث العبور في التمهيدي الأول.","صحيح، تبادل قطع وراثية.");
+addPT(291,"Genetics","Interphase consists of the G1, S and G2 phases.","T","Interphase G1 S G2","بالترتيب الصحيح","الطور البيني يشمل G1 وS وG2.","صحيح، بهذا الترتيب.");
+addPT(292,"Genetics","DNA is replicated during the metaphase of mitosis.","F","replicated metaphase","في طور S البيني","يتضاعف DNA في الاستوائي.","خطأ، في S phase.");
+addPT(293,"Genetics","Heterochromatin is loosely coiled and rich in active genes.","F","Heterochromatin active","مكثف وخامل (النشط Euchromatin)","الهيتروكروماتين مفكك ونشط.","خطأ، هذا وصف اليوكروماتين.");
+addPT(294,"Genetics","Telomeres are located at the center of chromosomes.","F","Telomeres center","في الأطراف/النهايات","التيلوميرات في مركز الكروموسوم.","خطأ، في الأطراف.");
+addPT(295,"Genetics","A karyotype displays chromosomes arranged by size and shape.","T","karyotype size shape","مرتبة بالحجم والشكل","النمط النووي يرتب الكروموسومات.","صحيح، خريطة بالحجم والشكل.");
+addPT(296,"Genetics","Histones are basic proteins.","T","Histones basic","بروتينات قاعدية","الهستونات بروتينات قاعدية.","صحيح، تنجذب لـ DNA السالب.");
+addPT(297,"Genetics","A normal human somatic cell contains 23 chromosomes.","F","somatic 23","الجسدية 46 (الأمشاج 23)","الخلية الجسدية تحوي 23 كروموسوماً.","خطأ، تحوي 46 كروموسوماً.");
+addPT(298,"Genetics","Sister chromatids are held together at the centromere.","T","chromatids centromere","عند السنترومير","يمسك السنترومير الكروماتيدين.","صحيح، في منطقة السنترومير.");
+addPT(299,"Genetics","Each chromosome contains many genes.","T","chromosome many genes","يحمل العديد من الجينات","كل كروموسوم يحوي جينات كثيرة.","صحيح، مرتبة على طوله.");
+addPT(300,"Genetics","Homologous chromosomes separate during anaphase I.","T","Homologous anaphase I","في الانفصالي الأول","تنفصل المتماثلة في الانفصالي الأول.","صحيح، والشقيقة في الثاني.");
+
+/* ================= SAFE STORAGE & STATE ================= */
+var STORAGE_KEY = "zoology_prep_v5_328";
+var memStore = null;
+var state = { answers: {}, bookmarks: {}, essay: {}, theme: "light" };
+var currentTab = "all";
+var currentTopic = "all";
+var currentBatch = "all";
+var shuffledIds = null;
+
+function readStorage() {
+  try {
+    var raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : memStore;
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+        state.bookmarks = parsed.bookmarks && typeof parsed.bookmarks === "object" ? parsed.bookmarks : {};
+        state.essay = parsed.essay && typeof parsed.essay === "object" ? parsed.essay : {};
+        state.theme = parsed.theme === "dark" ? "dark" : "light";
+      }
+    }
+  } catch (e) {
+    /* WebView fallback */
+  }
+}
+
+function writeStorage() {
+  var raw = JSON.stringify(state);
+  memStore = raw;
+  try {
+    if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, raw);
+  } catch (e) {
+    /* ignore */
+  }
+}
+
+function safeStr(v, fb) {
+  if (v === null || v === undefined) return fb || "";
+  var s = String(v).trim();
+  return s && s !== "undefined" && s !== "null" ? s : (fb || "");
+}
+
+function esc(s) {
+  return safeStr(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function applyTheme(t) {
+  state.theme = t === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  var btn = document.getElementById("themeToggle");
+  if (btn) btn.textContent = state.theme === "dark" ? "☀️ نهاري" : "🌙 ليلي";
+}
+
+function getFilteredList() {
+  var list = shuffledIds
+    ? shuffledIds.map(function(id){ return QUESTIONS.find(function(q){ return q.id === id; }); }).filter(Boolean)
+    : QUESTIONS.slice();
+
+  if (currentTab === "final_mcq" || currentTab === "final_essay" || currentTab === "p2_mcq" || currentTab === "p2_tf") {
+    list = list.filter(function(q){ return q.section === currentTab; });
+  } else if (currentTab === "bookmarks") {
+    list = list.filter(function(q){ return !!state.bookmarks[q.id]; });
+  } else if (currentTab === "mistakes") {
+    list = list.filter(function(q){ return (q.type === "mcq" || q.type === "tf") && state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans; });
+  }
+
+  if ((currentTab === "all" || currentTab === "p2_mcq" || currentTab === "p2_tf") && currentTopic !== "all") {
+    list = list.filter(function(q){ return q.topic === currentTopic; });
+  }
+
+  var qInput = document.getElementById("searchInput");
+  var term = safeStr(qInput ? qInput.value : "").toLowerCase();
+  if (term) {
+    list = list.filter(function(q){
+      return safeStr(q.id).toLowerCase().indexOf(term) !== -1 ||
+             safeStr(q.q).toLowerCase().indexOf(term) !== -1 ||
+             safeStr(q.tr).toLowerCase().indexOf(term) !== -1 ||
+             safeStr(q.kwQ).toLowerCase().indexOf(term) !== -1 ||
+             safeStr(q.kwA).toLowerCase().indexOf(term) !== -1 ||
+             safeStr(q.topic).toLowerCase().indexOf(term) !== -1;
+    });
+  }
+  return list;
+}
+
+function updateStatsAndTabs() {
+  var answered = 0, correct = 0, wrong = 0, essayDone = 0, bmCount = 0;
+  for (var i = 0; i < QUESTIONS.length; i++) {
+    var q = QUESTIONS[i];
+    if (state.bookmarks[q.id]) bmCount++;
+    if (q.type === "essay") {
+      if (state.essay[q.id] === "got") essayDone++;
+    } else if (state.answers[q.id] !== undefined) {
+      answered++;
+      if (state.answers[q.id] === q.ans) correct++;
+      else wrong++;
+    }
+  }
+  var totalDone = answered + essayDone;
+  var acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  var pct = Math.round((totalDone / QUESTIONS.length) * 100);
+
+  document.getElementById("statDone").textContent = totalDone + " / " + QUESTIONS.length;
+  document.getElementById("statCorrect").textContent = correct;
+  document.getElementById("statWrong").textContent = wrong;
+  document.getElementById("statAcc").textContent = acc + "%";
+  document.getElementById("statBm").textContent = bmCount;
+  document.getElementById("progressFill").style.width = pct + "%";
+
+  var tabs = [
+    { key: "all", label: "الكل (328)" },
+    { key: "final_mcq", label: "فاينال اختياري (25)" },
+    { key: "final_essay", label: "فاينال مقالي (3)" },
+    { key: "p2_mcq", label: "اختياري P2 (200)" },
+    { key: "p2_tf", label: "صح وخطأ P2 (100)" },
+    { key: "bookmarks", label: "المحفوظات (" + bmCount + ")" },
+    { key: "mistakes", label: "مراجعة الأخطاء (" + wrong + ")" }
+  ];
+  document.getElementById("tabsBar").innerHTML = tabs.map(function(t){
+    return '<button type="button" class="tab-btn' + (currentTab === t.key ? " active" : "") + '" data-tab="' + t.key + '">' + t.label + '</button>';
+  }).join("");
+}
+
+function renderTopicAndBatch(fullLen) {
+  var topicBar = document.getElementById("topicBar");
+  var showTopic = (currentTab === "all" || currentTab === "p2_mcq" || currentTab === "p2_tf");
+  if (!showTopic) {
+    topicBar.style.display = "none";
+  } else {
+    topicBar.style.display = "flex";
+    var topics = [
+      { k: "all", l: "الكل" },
+      { k: "Cell Biology", l: "Cell Biology" },
+      { k: "Proteins", l: "Proteins" },
+      { k: "Physiology", l: "Physiology" },
+      { k: "Genetics", l: "Genetics" }
+    ];
+    topicBar.innerHTML = topics.map(function(tp){
+      return '<button type="button" class="pill-btn' + (currentTopic === tp.k ? " active" : "") + '" data-topic="' + tp.k + '">' + tp.l + '</button>';
+    }).join("");
+  }
+
+  var batchBar = document.getElementById("batchBar");
+  if (fullLen <= 50) {
+    batchBar.style.display = "none";
+    batchBar.innerHTML = "";
+    currentBatch = "all";
+    return;
+  }
+  batchBar.style.display = "flex";
+  var batches = [{ key: "all", label: "الكل (" + fullLen + ")" }];
+  var offset = (currentTab === "p2_tf" && currentTopic === "all") ? 200 : 0;
+  for (var s = 0; s < fullLen; s += 50) {
+    var e = Math.min(s + 50, fullLen);
+    batches.push({ key: s + "-" + e, label: (s + 1 + offset) + "–" + (e + offset) });
+  }
+  batchBar.innerHTML = batches.map(function(b){
+    return '<button type="button" class="pill-btn' + (currentBatch === b.key ? " batch-active" : "") + '" data-batch="' + b.key + '">' + b.label + '</button>';
+  }).join("");
+}
+
+function renderHintHtml(q) {
+  var kwQ = esc(safeStr(q.kwQ, "السؤال"));
+  var kwA = esc(safeStr(q.kwA, "الإجابة الصحيحة"));
+  if (q.type === "tf") {
+    var ansLbl = q.ans === "T" ? "True (صح)" : "False (خطأ)";
+    var cls = q.ans === "T" ? "kw-a" : "kw-f";
+    return '💡 لو شفت كلمة <span class="kw-pill kw-q">«' + kwQ + '»</span> في السؤال ← اختار <span class="kw-pill ' + cls + '">«' + ansLbl + '»</span>' +
+      '<div style="margin-top:5px;font-size:12px;color:var(--text-muted);">📌 ' + kwA + '</div>';
+  }
+  if (q.type === "essay") {
+    return '💡 لو شفت كلمة <span class="kw-pill kw-q">«' + kwQ + '»</span> في السؤال ← اكتب النقاط: <span class="kw-pill kw-a">«' + kwA + '»</span>';
+  }
+  return '💡 لو شفت كلمة <span class="kw-pill kw-q">«' + kwQ + '»</span> في السؤال ← اختار <span class="kw-pill kw-a">«' + kwA + '»</span> في الإجابة';
+}
+
+function buildCardHtml(q) {
+  var isSaved = !!state.bookmarks[q.id];
+  var ua = state.answers[q.id];
+  var answered = ua !== undefined;
+  var secLabel = q.section === "final_mcq" ? "Final MCQ" : q.section === "final_essay" ? "Final Essay" : q.section === "p2_mcq" ? "P2 MCQ" : "P2 T/F";
+
+  var statusBadge = "";
+  if (q.type !== "essay" && answered) {
+    statusBadge = ua === q.ans
+      ? '<span class="badge badge-ok">صح ✅</span>'
+      : '<span class="badge badge-err">خطأ ❌</span>';
+  }
+
+  var bodyHtml = "";
+  if (q.type === "mcq") {
+    bodyHtml = '<div class="opts-grid">' + q.opts.map(function(opt, idx){
+      var cls = "opt-btn";
+      var icon = "";
+      if (answered) {
+        if (idx === q.ans) { cls += " correct"; icon = "✅"; }
+        else if (idx === ua) { cls += " wrong"; icon = "❌"; }
+        else { cls += " dimmed"; }
+      }
+      return '<button type="button" class="' + cls + '" data-qid="' + q.id + '" data-opt="' + idx + '"><span>' + esc(opt) + '</span><span>' + icon + '</span></button>';
+    }).join("") + '</div>';
+  } else if (q.type === "tf") {
+    var tfOpts = [{ v: "T", l: "True (صح)" }, { v: "F", l: "False (خطأ)" }];
+    bodyHtml = '<div class="opts-tf">' + tfOpts.map(function(ch){
+      var cls = "opt-btn tf-btn";
+      var icon = "";
+      if (answered) {
+        if (ch.v === q.ans) { cls += " correct"; icon = " ✅"; }
+        else if (ch.v === ua) { cls += " wrong"; icon = " ❌"; }
+        else { cls += " dimmed"; }
+      }
+      return '<button type="button" class="' + cls + '" data-qid="' + q.id + '" data-opt="' + ch.v + '">' + ch.l + icon + '</button>';
+    }).join("") + '</div>';
+  } else {
+    var m = state.essay[q.id];
+    bodyHtml =
+      '<div class="essay-actions">' +
+      '<button type="button" class="essay-toggle" data-toggle="model-' + q.id + '">👁️ إظهار / إخفاء نقاط الإجابة النموذجية</button>' +
+      '<div id="model-' + q.id + '" class="essay-model panel hidden">' + esc(q.model) + '</div>' +
+      '<div class="mastery-row">' +
+      '<button type="button" class="mastery-btn' + (m === "got" ? " got-active" : "") + '" data-essay="' + q.id + '" data-val="got">فهمته ✓</button>' +
+      '<button type="button" class="mastery-btn' + (m === "rev" ? " rev-active" : "") + '" data-essay="' + q.id + '" data-val="rev">لسه محتاج مراجعة</button>' +
+      '</div></div>';
+  }
+
+  var retryHtml = (currentTab === "mistakes" && answered && ua !== q.ans)
+    ? '<button type="button" class="retry-btn" data-retry="' + q.id + '">↺ إعادة حل هذا السؤال</button>'
+    : "";
+
+  var mistakesHintOpen = (currentTab === "mistakes") ? "" : " hidden";
+
+  return (
+    '<article class="q-card" id="card-' + q.id + '">' +
+      '<div class="q-head">' +
+        '<div class="badges">' +
+          '<span class="badge badge-id">#' + esc(q.id.toUpperCase()) + '</span>' +
+          '<span class="badge">' + secLabel + '</span>' +
+          '<span class="badge">' + esc(q.topic) + '</span>' +
+          statusBadge +
+        '</div>' +
+        '<button type="button" class="star-btn' + (isSaved ? " saved" : "") + '" data-bm="' + q.id + '" aria-label="حفظ السؤال">' + (isSaved ? "★" : "☆") + '</button>' +
+      '</div>' +
+      '<p class="q-stem">' + esc(q.q) + '</p>' +
+      bodyHtml +
+      retryHtml +
+      '<div class="help-bar">' +
+        '<button type="button" class="help-btn help-hint" data-toggle="hint-' + q.id + '">💡 هنت (ربط الكلمة)</button>' +
+        '<button type="button" class="help-btn help-tr" data-toggle="tr-' + q.id + '">🌐 ترجمة السؤال</button>' +
+        '<button type="button" class="help-btn help-exp" data-toggle="exp-' + q.id + '">📖 شرح الإجابة</button>' +
+      '</div>' +
+      '<div id="hint-' + q.id + '" class="panel panel-hint' + mistakesHintOpen + '">' + renderHintHtml(q) + '</div>' +
+      '<div id="tr-' + q.id + '" class="panel panel-tr hidden">🌐 ' + esc(safeStr(q.tr, "ترجمة السؤال غير متوفرة")) + '</div>' +
+      '<div id="exp-' + q.id + '" class="panel panel-exp hidden">📖 ' + esc(safeStr(q.exp, "")) + '</div>' +
+    '</article>'
+  );
+}
+
+function renderList() {
+  var list = getFilteredList();
+  renderTopicAndBatch(list.length);
+
+  var shown = list;
+  if (currentBatch !== "all" && currentBatch.indexOf("-") !== -1) {
+    var parts = currentBatch.split("-");
+    shown = list.slice(Number(parts[0]), Number(parts[1]));
+  }
+
+  document.getElementById("resultsCount").textContent = "عرض " + shown.length + " من " + list.length + " سؤال";
+  var qList = document.getElementById("qList");
+  if (shown.length === 0) {
+    qList.innerHTML = '<div class="empty-box">لا توجد أسئلة مطابقة حالياً.</div>';
+    return;
+  }
+  qList.innerHTML = shown.map(buildCardHtml).join("");
+}
+
+function refreshCard(qid) {
+  var q = QUESTIONS.find(function(item){ return item.id === qid; });
+  var el = document.getElementById("card-" + qid);
+  if (!q || !el) return;
+  var tmp = document.createElement("div");
+  tmp.innerHTML = buildCardHtml(q);
+  el.parentNode.replaceChild(tmp.firstChild, el);
+}
+
+function bindEvents() {
+  document.getElementById("themeToggle").addEventListener("click", function(){
+    applyTheme(state.theme === "dark" ? "light" : "dark");
+    writeStorage();
+  });
+
+  document.getElementById("tabsBar").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-tab]");
+    if (!btn) return;
+    currentTab = btn.getAttribute("data-tab");
+    currentBatch = "all";
+    shuffledIds = null;
+    if (currentTab !== "all" && currentTab !== "p2_mcq" && currentTab !== "p2_tf") currentTopic = "all";
+    updateStatsAndTabs();
+    renderList();
+  });
+
+  document.getElementById("topicBar").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-topic]");
+    if (!btn) return;
+    currentTopic = btn.getAttribute("data-topic");
+    currentBatch = "all";
+    shuffledIds = null;
+    renderList();
+  });
+
+  document.getElementById("batchBar").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-batch]");
+    if (!btn) return;
+    currentBatch = btn.getAttribute("data-batch");
+    renderList();
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById("searchInput").addEventListener("input", function(){
+    currentBatch = "all";
+    renderList();
+  });
+
+  document.getElementById("shuffleBtn").addEventListener("click", function(){
+    var list = getFilteredList().map(function(q){ return q.id; });
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    }
+    shuffledIds = list;
+    renderList();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    document.getElementById("confirmResetBar").classList.add("show");
+  });
+  document.getElementById("confirmResetNo").addEventListener("click", function(){
+    document.getElementById("confirmResetBar").classList.remove("show");
+  });
+  document.getElementById("confirmResetYes").addEventListener("click", function(){
+    state.answers = {};
+    state.bookmarks = {};
+    state.essay = {};
+    writeStorage();
+    document.getElementById("confirmResetBar").classList.remove("show");
+    updateStatsAndTabs();
+    renderList();
+  });
+
+  document.getElementById("qList").addEventListener("click", function(e){
+    var toggleBtn = e.target.closest("[data-toggle]");
+    if (toggleBtn) {
+      var targetId = toggleBtn.getAttribute("data-toggle");
+      var panel = document.getElementById(targetId);
+      if (panel) panel.classList.toggle("hidden");
+      return;
+    }
+
+    var bmBtn = e.target.closest("[data-bm]");
+    if (bmBtn) {
+      var bId = bmBtn.getAttribute("data-bm");
+      if (state.bookmarks[bId]) delete state.bookmarks[bId];
+      else state.bookmarks[bId] = 1;
+      writeStorage();
+      updateStatsAndTabs();
+      if (currentTab === "bookmarks") renderList();
+      else refreshCard(bId);
+      return;
+    }
+
+    var retryBtn = e.target.closest("[data-retry]");
+    if (retryBtn) {
+      var rId = retryBtn.getAttribute("data-retry");
+      delete state.answers[rId];
+      writeStorage();
+      updateStatsAndTabs();
+      renderList();
+      return;
+    }
+
+    var essayBtn = e.target.closest("[data-essay]");
+    if (essayBtn) {
+      var eId = essayBtn.getAttribute("data-essay");
+      state.essay[eId] = essayBtn.getAttribute("data-val");
+      writeStorage();
+      updateStatsAndTabs();
+      refreshCard(eId);
+      return;
+    }
+
+    var optBtn = e.target.closest("[data-opt]");
+    if (optBtn) {
+      var qId = optBtn.getAttribute("data-qid");
+      var rawOpt = optBtn.getAttribute("data-opt");
+      var qObj = QUESTIONS.find(function(item){ return item.id === qId; });
+      if (!qObj) return;
+      state.answers[qId] = qObj.type === "tf" ? rawOpt : Number(rawOpt);
+      writeStorage();
+      updateStatsAndTabs();
+      refreshCard(qId);
+    }
+  });
+}
+
+function init() {
+  readStorage();
+  applyTheme(state.theme);
+  bindEvents();
+  updateStatsAndTabs();
+  renderList();
+}
+
+try {
+  init();
+} catch (err) {
+  var box = document.createElement("div");
+  box.className = "err-box";
+  box.textContent = "Startup Error: " + (err && err.message ? err.message : String(err)) + " | Loaded: " + QUESTIONS.length;
+  document.body.insertBefore(box, document.body.firstChild);
+}
+})();
+</script>
+</body>
+</html>
